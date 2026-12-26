@@ -5,7 +5,8 @@
  "locale": "es",
  "label": "Español",
  "metadata": {
-  "title": "Las diez y diez"
+  "title": "Las diez y diez",
+  "summary": "Han matado a un relojero y el reloj roto miente. El caso lo resuelves tú."
  },
  "strings": {
   "tit": "Las diez y diez",

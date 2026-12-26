@@ -1,17 +1,23 @@
 <section id="sala" aria-labelledby="nombre-sala">
  <div class="estante">
-   <header class="cabecera"><span class="marca"><i></i>CBX</span><span>Comic Book Extended</span></header>
+   <header class="cabecera">
+     <span class="marca"><i></i>CBX</span>
+     <span class="nombre-formato" lang="en">Comic Book Extended</span>
+     <label class="idioma-lectura"><span>Idioma de lectura</span>
+       <select id="idioma-sala"></select>
+     </label>
+   </header>
    <div class="titular">
      <h1 id="nombre-sala">Elige una historia</h1>
-     <p>Toca las zonas iluminadas para investigar. Abre cualquier bocadillo para leerlo en grande y comparar idiomas.</p>
+     <p>Toca las zonas iluminadas para investigar. Pulsa un bocadillo para ampliar el texto y ver su nota si la hay.</p>
    </div>
    <div class="seleccion">
      <nav id="filtros" aria-label="Filtrar por tipo de lectura"></nav>
      <input type="search" id="buscar-obra" placeholder="Buscar título, género o detalle" aria-label="Buscar en la biblioteca" />
    </div>
    <div id="ejemplares"></div>
-   <div id="sin-obras" hidden>No hay historias que coincidan. <button type="button">Ver todas</button></div>
-   <p class="pie"><span id="cuenta" role="status"></span> · En «Más» puedes cambiar de vista o de idioma. La portada retoma tu última lectura.</p>
+   <div id="sin-obras" hidden><span>No hay historias que coincidan.</span> <button type="button">Ver todas</button></div>
+   <p class="pie"><span id="cuenta" role="status"></span> · <span id="ayuda-sala"></span></p>
    <p id="aviso-inicio" role="alert"></p>
  </div>
 </section>

@@ -1,0 +1,22 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.una-bala-de-agua",
+ "locale": "it",
+ "label": "Italiano",
+ "metadata": {
+  "title": "Un proiettile d’acqua",
+  "summary": "Un pistolero di sole ossa, un uccellino che muore di sete e l’ultima nuvola del deserto. Resta una sola cartuccia."
+ },
+ "strings": {
+  "titulo.portada": "Un proiettile d’acqua",
+  "titulo.hoja_1": "Sale",
+  "titulo.hoja_2": "La sete",
+  "titulo.hoja_3": "Una cartuccia",
+  "titulo.hoja_4": "Mano ferma",
+  "titulo.hoja_5": "Un altro bersaglio",
+  "titulo.hoja_6": "Il proiettile",
+  "titulo.hoja_7": "Due sorsi",
+  "titulo.hoja_8": "Primavera"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.capitana-cometa",
+ "locale": "ja",
+ "label": "日本語",
+ "metadata": {
+  "title": "キャプテン・コメット対月曜日",
+  "summary": "頭が目覚まし時計の悪党と、まだ朝ごはんを食べていないヒロイン。"
+ },
+ "strings": {
+  "tit": "キャプテン・コメット！",
+  "sub": "対…月曜日！",
+  "num": "第１号・朝食付き！",
+  "titulo.portada": "キャプテン・コメット対月曜日",
+  "n1": "お昼寝市、朝７時",
+  "d1": "起きろ！月曜だぞ！",
+  "d2": "コーヒー…コーヒー…",
+  "rin": "ジリリリ！",
+  "d3": "あと５分…",
+  "zum": "ビュン！",
+  "d4": "まだコーヒーも飲んでないのに！",
+  "titulo.ataque": "目覚め",
+  "pafo": "バキッ！",
+  "d5": "ハハッ！毎週戻ってくるぞ！",
+  "d6": "殴っても月曜はなくならないか…",
+  "titulo.combate": "キャプテン対目覚まし時計",
+  "d7": "朝ごはんにする？",
+  "d8": "僕と？僕を待ち望む人なんていないよ。",
+  "n2": "今じゃ彼に会うために行列ができる。",
+  "d9": "クロワッサン、もう一つ？",
+  "n3": "その陰で…",
+  "dom": "日曜の午後！",
+  "titulo.desayuno": "プランＢ",
+  "speaker.Capitana Cometa": "キャプテン・コメット",
+  "speaker.Ciudadanos": "市民",
+  "speaker.Doctor Lunes": "ドクター・マンデー"
+ }
+}

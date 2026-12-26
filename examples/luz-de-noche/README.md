@@ -5,7 +5,7 @@ Un cuento de una página que empieza viñeta a viñeta. Pulsa **Atender**, **Sin
 - [Leer Luz de noche en el navegador](https://cbx.iaen.es/leer/?abrir=comics/luz-de-noche.cbx). También puedes [generar la galería sin conexión](../../DEMOS.md#galería-sin-conexión) y elegir **Luz de noche**.
 - [Descargar la versión de una hoja](../../dist/luz-de-noche.html) y abrirla en el navegador. Es un solo archivo en español con la llamada completa y la señal del faro. Puedes silenciarla antes de responder con «Sonido». Pulsa «Ocultar» o Escape para ocultar el diálogo adicional.
 - [Ver la página rotulada en español](../../dist/luz-de-noche.png). Imagen fija sin el desenlace adicional.
-- [Abrir el paquete CBX](../../dist/luz-de-noche.cbx). Pulsa **Ver página** para reunir las cuatro viñetas o **Ver por viñetas** para volver al recorrido. Los diálogos se pueden leer en español e inglés. El título ilustrado se mantiene en español.
+- [Abrir el paquete CBX](../../dist/luz-de-noche.cbx). Pulsa **Ver página** para reunir las cuatro viñetas o **Ver por viñetas** para volver al recorrido. Los diálogos se pueden leer en los ocho idiomas de la colección. El título ilustrado se mantiene en español.
 
 ## Probar y editar
 
@@ -15,7 +15,7 @@ Desde la raíz del repositorio, [compila el lector](../../README.md#4-inicio-rá
 ./target/release/cbx-reader examples/luz-de-noche
 ```
 
-[comic.yaml](comic.yaml) define los cuatro marcos, el orden, los bocadillos y las zonas interactivas. Las posiciones de cada marco se expresan como porcentajes de la página. Las de los textos se expresan como porcentajes de su viñeta. Edita [es.json](locales/es.json) y [en.json](locales/en.json) para cambiar los diálogos. Las cajas de tipo `art_region` colocan el texto dentro de los globos dibujados.
+[comic.yaml](comic.yaml) define los cuatro marcos, el orden, los bocadillos y las zonas interactivas. Las posiciones de cada marco se expresan como porcentajes de la página. Las de los textos se expresan como porcentajes de su viñeta. Edita los archivos de [locales](locales) para cambiar los diálogos. Las cajas de tipo `art_region` colocan el texto dentro de los globos dibujados.
 
 ```bash
 ./target/release/cbx validate examples/luz-de-noche

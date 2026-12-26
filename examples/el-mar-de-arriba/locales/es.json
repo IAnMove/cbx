@@ -5,7 +5,8 @@
  "locale": "es",
  "label": "Español",
  "metadata": {
-  "title": "El mar de arriba"
+  "title": "El mar de arriba",
+  "summary": "En Puerto Hondo los barcos pasan sobre los tejados. Camino del cole, a Nela le cae una ballena en el paraguas."
  },
  "strings": {
   "titulo.portada": "El mar de arriba",
@@ -40,6 +41,7 @@
   "titulo.escuela": "Una hora tarde",
   "d6": "¿Le vale la suya?",
   "n14": "La mía trabajaba.",
-  "titulo.visita": "La reunión"
+  "titulo.visita": "La reunión",
+  "speaker.Maestra": "Maestra"
  }
 }

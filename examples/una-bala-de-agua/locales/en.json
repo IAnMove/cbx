@@ -5,7 +5,8 @@
  "locale": "en",
  "label": "English",
  "metadata": {
-  "title": "A Bullet of Water"
+  "title": "A Bullet of Water",
+  "summary": "A gunslinger made of bones, a bird dying of thirst and the last cloud in the desert. One round left."
  },
  "strings": {
   "titulo.portada": "A Bullet of Water",

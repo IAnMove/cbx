@@ -1,0 +1,42 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.example.luz-de-noche.interactiva",
+  "locale": "de",
+  "label": "Deutsch",
+  "direction": "ltr",
+  "metadata": {
+    "title": "Nachtlicht",
+    "summary": "Bei Einbruch der Nacht ruft eine winzige Stimme Inés über Funk. Stell den Sender ein und tipp zum Antworten auf den Leuchtturm."
+  },
+  "strings": {
+    "pagina.titulo": "Nachtlicht",
+    "radio.llamada": {
+      "text": "Lässt du mir das Licht an?",
+      "fontSizeScale": 1.18,
+      "note": "Inés ist die Leuchtturmwärterin. Tipp auf den Regler, damit das Rauschen aufhört."
+    },
+    "ines.pregunta": "Welches Schiff ruft da?",
+    "luna.ninguno": "Keins.",
+    "luna.noche": {
+      "text": "Meine erste Nacht allein.",
+      "fontSizeScale": 1.15
+    },
+    "faro.responder": "Antworten",
+    "ines.respuesta": {
+      "text": "Klar. Und morgen auch.",
+      "fontSizeScale": 1.12
+    },
+    "costa.llamada": "Annehmen",
+    "radio.dial": "Einstellen",
+    "radio.ruido": "Lässt du mir… das Licht…?",
+    "ines.silencio": "Kein Schiff. Nur ein Silberfaden auf dem Wasser.",
+    "ines.eco": "Mitten im Knistern ein letztes Wort. „An?“",
+    "ines.compania": "Ich bin da. Die ganze Nacht.",
+    "radio.chispa": {
+      "text": "KRSSS",
+      "altAsset": "assets/images/chispa-es.svg"
+    },
+    "speaker.Radio": "Funkgerät",
+    "speaker.Luna": "Mond"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.example.luz-de-noche.interactiva",
+  "locale": "fr",
+  "label": "Français",
+  "direction": "ltr",
+  "metadata": {
+    "title": "La veilleuse",
+    "summary": "À la tombée de la nuit, une toute petite voix appelle Inés à la radio. Règle la fréquence et touche le phare pour répondre."
+  },
+  "strings": {
+    "pagina.titulo": "La veilleuse",
+    "radio.llamada": {
+      "text": "Tu me laisses la lumière allumée ?",
+      "fontSizeScale": 1.18,
+      "note": "Inés est la gardienne du phare. Touche le cadran pour éliminer les parasites."
+    },
+    "ines.pregunta": "Quel navire m’appelle ?",
+    "luna.ninguno": "Aucun.",
+    "luna.noche": {
+      "text": "C’est ma première nuit toute seule.",
+      "fontSizeScale": 1.15
+    },
+    "faro.responder": "Répondre",
+    "ines.respuesta": {
+      "text": "Bien sûr. Et demain aussi.",
+      "fontSizeScale": 1.12
+    },
+    "costa.llamada": "Décrocher",
+    "radio.dial": "Régler",
+    "radio.ruido": "Tu me laisses… la lumière… ?",
+    "ines.silencio": "Pas un navire. Juste un fil d’argent sur l’eau.",
+    "ines.eco": "Dans les grésillements, un dernier mot. « Allumée ? »",
+    "ines.compania": "Je suis là. Toute la nuit.",
+    "radio.chispa": {
+      "text": "KRSSS",
+      "altAsset": "assets/images/chispa-es.svg"
+    },
+    "speaker.Radio": "Radio",
+    "speaker.Luna": "Lune"
+  }
+}

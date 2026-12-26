@@ -1,0 +1,42 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.example.luz-de-noche.interactiva",
+  "locale": "zh",
+  "label": "简体中文",
+  "direction": "ltr",
+  "metadata": {
+    "title": "小夜灯",
+    "summary": "夜幕降临，伊内丝的电台里传来一声细小的呼唤。调好频率，轻触灯塔回应吧。"
+  },
+  "strings": {
+    "pagina.titulo": "小夜灯",
+    "radio.llamada": {
+      "text": "能为我留盏灯吗？",
+      "fontSizeScale": 1.18,
+      "note": "伊内丝是灯塔看守人。轻触调频旋钮，消除杂音。"
+    },
+    "ines.pregunta": "哪艘船在呼叫？",
+    "luna.ninguno": "不是船。",
+    "luna.noche": {
+      "text": "今晚是我第一次独自过夜。",
+      "fontSizeScale": 1.15
+    },
+    "faro.responder": "回应",
+    "ines.respuesta": {
+      "text": "当然，明晚也给你留着。",
+      "fontSizeScale": 1.12
+    },
+    "costa.llamada": "接听",
+    "radio.dial": "调频",
+    "radio.ruido": "能为我……留盏……",
+    "ines.silencio": "一艘船也没有。水面上只有一缕银丝。",
+    "ines.eco": "杂音中，传来最后两个字。“灯吗？”",
+    "ines.compania": "我在这儿。整夜都在。",
+    "radio.chispa": {
+      "text": "KRSSS",
+      "altAsset": "assets/images/chispa-es.svg"
+    },
+    "speaker.Radio": "电台",
+    "speaker.Luna": "月亮"
+  }
+}

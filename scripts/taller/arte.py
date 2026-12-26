@@ -147,7 +147,7 @@ def esfera(cx, cy, r, hora, minuto, cara="#f4e4c1", borde="#b98338", tinta="#1a1
 
 # ---------- proyecto CBX ----------
 class Comic:
-    """Reúne viñetas, textos en dos idiomas y manifiesto."""
+    """Reúne viñetas y guion bilingüe, conservando las traducciones del taller."""
 
     def __init__(self, carpeta, id_, titulo, titulo_en, resumen, generos, vista, proporcion,
                  direccion="ltr", portada=None, fuentes=("ComicNeue-Bold",), estado=None, semilla=7):
@@ -248,12 +248,27 @@ class Comic:
                 del self.m[k]
         escribir = lambda ruta, d: (self.dir / ruta).write_text(
             json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        # No borrar el trabajo de traducción al regenerar la edición ilustrada.
+        metadatos = {}
+        disponibles = self.m["reading"]["locales"]
+        for ruta in sorted((self.dir / "locales").glob("*.json")):
+            pack = json.loads(ruta.read_text(encoding="utf-8"))
+            if pack.get("comicId", self.id) != self.id:
+                continue
+            codigo = pack["locale"]
+            if codigo in self.textos:
+                metadatos[codigo] = pack.get("metadata", {})
+                for k, valor in pack["strings"].items():
+                    if k.startswith("speaker."):
+                        self.textos[codigo].setdefault(k, valor)
+            elif codigo not in disponibles:
+                disponibles.append(codigo)
         escribir("comic.json", self.m)
         for cod, nombre in (("es", "Español"), ("en", "English")):
             escribir(f"locales/{cod}.json", {
                 "$schema": "../../../schemas/cbxl.schema.json", "cbxLocaleVersion": "1.0",
                 "comicId": self.id, "locale": cod, "label": nombre,
-                "metadata": {"title": self.titulos[cod]}, "strings": self.textos[cod]})
+                "metadata": {**metadatos.get(cod, {}), "title": self.titulos[cod]}, "strings": self.textos[cod]})
         n = sum(len(p["panels"]) for p in self.m["pages"])
         print(f"{self.titulos['es']}: {len(self.m['pages'])} páginas, {n} viñetas")
 

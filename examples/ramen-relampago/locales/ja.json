@@ -1,0 +1,41 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.ramen-relampago",
+ "locale": "ja",
+ "label": "日本語",
+ "metadata": {
+  "title": "稲妻ラーメン！",
+  "summary": "残るラーメンは一杯。箸の達人は二人。"
+ },
+ "strings": {
+  "tit": "稲妻ラーメン！",
+  "sub": "一杯の麺。二人の宿敵。礼儀はゼロ。",
+  "titulo.portada": "稲妻ラーメン！",
+  "n1": "23時59分。ドン味噌、残り一杯。",
+  "clac": "カッ！",
+  "d2": "先に見つけたのは俺だ！",
+  "d1": "そのスープは俺のもんだ。",
+  "titulo.ultimo": "最後の一杯",
+  "d3": "秘技！竜の麺！",
+  "d4": {
+   "text": "なると巻きシールド！",
+   "note": "この渦巻き模様の盾は、ラーメンにのっていた「なると巻き」のひと切れ。魚のすり身でできています。"
+  },
+  "boing": "ボヨ〜ン！",
+  "titulo.tecnica": "禁断の技",
+  "boom": "ズガァン！",
+  "titulo.rayo_p": "激突",
+  "d5": "どんぶりが。",
+  "no": "うわああっ！",
+  "d6": "ニャー。",
+  "sluuurp": "ズズズッ！",
+  "titulo.caida": "落下",
+  "d7": "塩が足りん。",
+  "d8": "…ピザにする？",
+  "d9": "半分こな。",
+  "fin": "完",
+  "titulo.final": "食通のひと言",
+  "speaker.Don Miso": "ドン味噌"
+ }
+}

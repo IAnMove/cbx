@@ -1,0 +1,22 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.una-bala-de-agua",
+ "locale": "fr",
+ "label": "Français",
+ "metadata": {
+  "title": "Une balle d’eau",
+  "summary": "Un pistolero tout en os, un oiseau qui meurt de soif et le dernier nuage du désert. Il ne reste qu’une cartouche."
+ },
+ "strings": {
+  "titulo.portada": "Une balle d’eau",
+  "titulo.hoja_1": "Le sel",
+  "titulo.hoja_2": "La soif",
+  "titulo.hoja_3": "Une cartouche",
+  "titulo.hoja_4": "La main sûre",
+  "titulo.hoja_5": "Une autre cible",
+  "titulo.hoja_6": "La balle",
+  "titulo.hoja_7": "Deux gorgées",
+  "titulo.hoja_8": "Le printemps"
+ }
+}

@@ -5,7 +5,8 @@
  "locale": "en",
  "label": "English",
  "metadata": {
-  "title": "The Sea Overhead"
+  "title": "The Sea Overhead",
+  "summary": "In Deep Harbour, ships sail over the rooftops. On the way to school, a whale lands on Nela’s umbrella."
  },
  "strings": {
   "titulo.portada": "The Sea Overhead",
@@ -40,6 +41,7 @@
   "titulo.escuela": "An Hour Late",
   "d6": "Would her mother do?",
   "n14": "Mine was at work.",
-  "titulo.visita": "The Meeting"
+  "titulo.visita": "The Meeting",
+  "speaker.Maestra": "Teacher"
  }
 }

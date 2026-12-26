@@ -7,7 +7,7 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-from catalogo import COMICS
+from catalogo import COMICS, traducciones
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
@@ -64,7 +64,8 @@ def package():
                     assets[name] = dict(mime=mime, xml=xml)
                 else:
                     assets[name] = dict(mime=mime, b64=b64(data))
-        book.update(slug=slug, mode=mode, position=position, guide=guide, assets=assets)
+        book.update(slug=slug, mode=mode, position=position, guide=guide,
+                    textos=traducciones(slug), assets=assets)
         result.append(book)
     return result, list(shared)
 

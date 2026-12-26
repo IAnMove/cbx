@@ -1,0 +1,39 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.capitana-cometa",
+ "locale": "de",
+ "label": "Deutsch",
+ "metadata": {
+  "title": "Kapitänin Komet gegen den Montag",
+  "summary": "Ein Schurke mit einem Wecker als Kopf und eine Heldin, die noch nicht gefrühstückt hat."
+ },
+ "strings": {
+  "tit": "Kapitänin Komet!",
+  "sub": "gegen… MONTAG!",
+  "num": "Nr. 1 · Mit Frühstück!",
+  "titulo.portada": "Kapitänin Komet gegen den Montag",
+  "n1": "Schlummerstadt, 7 Uhr",
+  "d1": "AUFSTEHEN! MONTAG!",
+  "d2": "Kaffee… Kaffee…",
+  "rin": "RRRING!",
+  "d3": "Noch fünf Minuten…",
+  "zum": "WUSCH!",
+  "d4": "Und ich ohne Kaffee!",
+  "titulo.ataque": "Aufwachen!",
+  "pafo": "ZACK!",
+  "d5": "Ha! Ich komme JEDE Woche wieder!",
+  "d6": "Einen Montag kann man nicht wegboxen…",
+  "titulo.combate": "Kapitänin gegen Wecker",
+  "d7": "Frühstück?",
+  "d8": "Mit mir? Auf mich freut sich doch keiner.",
+  "n2": "Jetzt stehen sie für ihn Schlange.",
+  "d9": "Noch ein Croissant?",
+  "n3": "Und im Schatten…",
+  "dom": "SONNTAGNACHMITTAG!",
+  "titulo.desayuno": "Plan B",
+  "speaker.Capitana Cometa": "Kapitänin Komet",
+  "speaker.Ciudadanos": "Stadtbewohner",
+  "speaker.Doctor Lunes": "Doktor Montag"
+ }
+}

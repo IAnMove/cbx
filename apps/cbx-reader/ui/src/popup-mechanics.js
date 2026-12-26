@@ -139,7 +139,7 @@ export function createPopupLayerElement(layer, tabId, callbacks = {}) {
     a11yBtn.type = "button";
     a11yBtn.className = "popup-a11y-btn";
     const syncBtnLabel = () => {
-      a11yBtn.textContent = label(locale, isOpen ? "close" : "open");
+      a11yBtn.textContent = label(locale, isOpen ? "closeFlap" : "openFlap");
       a11yBtn.setAttribute("aria-pressed", String(isOpen));
     };
     syncBtnLabel();

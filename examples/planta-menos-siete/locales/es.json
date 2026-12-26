@@ -5,7 +5,8 @@
  "locale": "es",
  "label": "Español",
  "metadata": {
-  "title": "Planta −7"
+  "title": "Planta −7",
+  "summary": "El edificio tiene tres sótanos. El ascensor marca el séptimo."
  },
  "strings": {
   "tit": "Planta −7",
@@ -52,6 +53,7 @@
   "n12b": "3:07. Alguien ficha la salida con mi nombre.",
   "n13": "El ascensor pregunta con mi voz. «¿A qué planta va usted?»",
   "n13b": "Desde abajo pulso el botón. Otro dedo aprieta el mío.",
-  "titulo.fin": "Planta baja"
+  "titulo.fin": "Planta baja",
+  "speaker.La otra": "La otra"
  }
 }

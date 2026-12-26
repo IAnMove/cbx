@@ -5,7 +5,8 @@
  "locale": "en",
  "label": "English",
  "metadata": {
-  "title": "Frequency Zero"
+  "title": "Frequency Zero",
+  "summary": "Ana just unplugged the radio. On the other end, her father has spent forty years trying to make it home in time for her birthday."
  },
  "strings": {
   "titulo.portada": "Frequency Zero",

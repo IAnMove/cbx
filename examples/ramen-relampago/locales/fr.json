@@ -1,0 +1,41 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.ramen-relampago",
+ "locale": "fr",
+ "label": "Français",
+ "metadata": {
+  "title": "Ramen éclair !",
+  "summary": "Il reste un seul bol de ramen pour deux maîtres des baguettes."
+ },
+ "strings": {
+  "tit": "Ramen éclair !",
+  "sub": "Un bol. Deux rivaux. Zéro savoir-vivre.",
+  "titulo.portada": "Ramen éclair !",
+  "n1": "23 h 59. Un dernier bol chez Don Miso.",
+  "clac": "CLAC !",
+  "d2": "Je l’ai vu en premier !",
+  "d1": "Ce bouillon est à moi.",
+  "titulo.ultimo": "Le dernier bol",
+  "d3": "Technique secrète ! NOUILLE DU DRAGON !",
+  "d4": {
+   "text": "Bouclier de NARUTOMAKI !",
+   "note": "Ce bouclier en spirale est une rondelle de narutomaki, une pâte de poisson qui garnit les ramen."
+  },
+  "boing": "BOÏNG !",
+  "titulo.tecnica": "Techniques interdites",
+  "boom": "CRACABOUM !",
+  "titulo.rayo_p": "Le choc",
+  "d5": "Le bol.",
+  "no": "NOOOON !",
+  "d6": "Miaou.",
+  "sluuurp": "SLUUURP !",
+  "titulo.caida": "La chute",
+  "d7": "Ça manque de sel.",
+  "d8": "…Pizza ?",
+  "d9": "Moitié-moitié.",
+  "fin": "FIN",
+  "titulo.final": "Critique gastronomique",
+  "speaker.Don Miso": "Don Miso"
+ }
+}

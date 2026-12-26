@@ -5,7 +5,8 @@
  "locale": "en",
  "label": "English",
  "metadata": {
-  "title": "The Final Round"
+  "title": "The Final Round",
+  "summary": "Vera’s last fight is in her hometown. She has just one request. Keep filming until the very last second."
  },
  "strings": {
   "titulo.portada": "The Final Round",
@@ -39,6 +40,8 @@
   "izquierda": "YOUR LEFT, DAMN IT!",
   "borro": "Shall I delete it, Vera?",
   "otra": "No. Play it again.",
-  "titulo.repetir": "Again"
+  "titulo.repetir": "Again",
+  "speaker.Mamá": "Mum",
+  "speaker.Árbitro": "Referee"
  }
 }

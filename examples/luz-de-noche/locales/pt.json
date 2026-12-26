@@ -1,0 +1,42 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.example.luz-de-noche.interactiva",
+  "locale": "pt",
+  "label": "Português",
+  "direction": "ltr",
+  "metadata": {
+    "title": "Luz da noite",
+    "summary": "Ao anoitecer, uma vozinha chama Inés pelo rádio. Sintonize o sinal e toque no farol para responder."
+  },
+  "strings": {
+    "pagina.titulo": "Luz da noite",
+    "radio.llamada": {
+      "text": "Deixa a luz acesa pra mim?",
+      "fontSizeScale": 1.18,
+      "note": "Inés toma conta do farol. Toque no seletor para tirar o chiado."
+    },
+    "ines.pregunta": "Que navio está chamando?",
+    "luna.ninguno": "Nenhum.",
+    "luna.noche": {
+      "text": "É minha primeira noite sozinha.",
+      "fontSizeScale": 1.15
+    },
+    "faro.responder": "Responder",
+    "ines.respuesta": {
+      "text": "Claro. Amanhã também.",
+      "fontSizeScale": 1.12
+    },
+    "costa.llamada": "Atender",
+    "radio.dial": "Sintonizar",
+    "radio.ruido": "Deixa a luz…?",
+    "ines.silencio": "Nenhum navio. Só um fio de prata na água.",
+    "ines.eco": "No meio do chiado, uma última palavra. “Acesa?”",
+    "ines.compania": "Tô aqui. A noite toda.",
+    "radio.chispa": {
+      "text": "KRSSS",
+      "altAsset": "assets/images/chispa-es.svg"
+    },
+    "speaker.Radio": "Rádio",
+    "speaker.Luna": "Lua"
+  }
+}

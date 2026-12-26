@@ -36,7 +36,7 @@ Si ya tienes el repositorio, ejecuta `./abrir-demos.sh --web` en Linux para crea
 
 ## 1. ¿Qué es CBX y qué problema resuelve?
 
-En una página escaneada, traducir un bocadillo obliga a retocar la imagen. CBX guarda cada diálogo por separado, con una clave, un estilo y una posición dentro de la viñeta. El lector puede sustituir el texto, ampliarlo o mostrar dos idiomas sobre la misma ilustración.
+En una página escaneada, traducir un bocadillo obliga a retocar la imagen. CBX guarda cada diálogo por separado, con una clave, un estilo y una posición dentro de la viñeta. Al elegir un idioma, los bocadillos se vuelven a rotular sobre el mismo dibujo. Tocar un bocadillo amplía el diálogo y muestra su nota en ese idioma, si la hay.
 
 El autor elige cómo presentar cada escena. Por ejemplo, puede encadenar diálogos, hacer que una pista aparezca al mover una linterna y recordar si el lector la encontró. La misma obra se puede leer por viñetas o por páginas.
 
@@ -86,13 +86,17 @@ En Linux, `./scripts/install_linux_desktop.sh` registra el lector compilado y la
 
 ## 5. Cómo abrir y usar `CBX Reader`
 
-Abre **Más** para elegir la vista, el segundo idioma o las herramientas de autor. Al reanudar una lectura, el lector puede recuperar la vista que usabas. Elige **Más → Escenario** para volver a la lectura por viñetas.
+Los once cómics incluyen español, inglés, francés, alemán, italiano, portugués de Brasil, japonés y chino simplificado. La web y el lector usan la primera lengua compatible del navegador. Si ninguna coincide, empiezan en español.
+
+Elige **Idioma de lectura** en la biblioteca, en la barra del lector o en **Más**. La selección se guarda en el dispositivo y se aplica a todos los cómics abiertos y a los que abras después. Si una obra externa carece de esa traducción, verás su idioma original y conservarás tu preferencia para las demás. Los títulos dibujados en las portadas forman parte del arte original.
+
+Abre **Más** para elegir la vista o las herramientas de autor. Al reanudar una lectura, el lector puede recuperar la vista que usabas. Elige **Más → Escenario** para volver a la lectura por viñetas.
 
 | Acción | Control |
 | --- | --- |
 | Avanzar y volver en Escenario | → y ←, o ↓ y ↑. Espacio también avanza. |
 | Pasar páginas | → avanza en obras de izquierda a derecha. En un manga de derecha a izquierda, ← avanza. |
-| Ampliar un bocadillo y ver su traducción | Tócalo o selecciónalo con Tab y pulsa Intro. Esc cierra la ventana. |
+| Ampliar un bocadillo y leer su nota | Tócalo o selecciónalo con Tab y pulsa Intro. Esc cierra la ventana. |
 | Buscar diálogos | Ctrl/Cmd + F. Elige **Solo lo leído** o **Toda la obra**. |
 | Añadir o quitar un marcador | Ctrl/Cmd + D |
 | Cambiar el idioma de lectura | L |

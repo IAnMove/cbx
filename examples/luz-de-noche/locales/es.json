@@ -4,6 +4,10 @@
   "locale": "es",
   "label": "Español",
   "direction": "ltr",
+  "metadata": {
+    "title": "Luz de noche",
+    "summary": "Una farera, una radio y una llamada desde muy arriba."
+  },
   "strings": {
     "pagina.titulo": "Luz de noche",
     "radio.llamada": {
@@ -31,6 +35,8 @@
     "radio.chispa": {
       "text": "KRSSS",
       "altAsset": "assets/images/chispa-es.svg"
-    }
+    },
+    "speaker.Radio": "Radio",
+    "speaker.Luna": "Luna"
   }
 }

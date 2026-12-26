@@ -1,0 +1,41 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.ramen-relampago",
+ "locale": "it",
+ "label": "Italiano",
+ "metadata": {
+  "title": "Ramen fulmine!",
+  "summary": "Resta una sola ciotola di ramen per due maestri delle bacchette."
+ },
+ "strings": {
+  "tit": "Ramen fulmine!",
+  "sub": "Una ciotola. Due rivali. Zero maniere.",
+  "titulo.portada": "Ramen fulmine!",
+  "n1": "23:59. Da Don Miso resta una sola ciotola.",
+  "clac": "CLAC!",
+  "d2": "L’ho vista prima io!",
+  "d1": "Su quel brodo c’è il mio nome.",
+  "titulo.ultimo": "L’ultima ciotola",
+  "d3": "Tecnica segreta! SPAGHETTO DEL DRAGO!",
+  "d4": {
+   "text": "Scudo di NARUTOMAKI!",
+   "note": "Lo scudo a spirale è una fetta di narutomaki, un impasto di pesce che guarnisce il ramen."
+  },
+  "boing": "BOING!",
+  "titulo.tecnica": "Tecniche proibite",
+  "boom": "KRA-BOOM!",
+  "titulo.rayo_p": "Lo scontro",
+  "d5": "La ciotola.",
+  "no": "NOOOO!",
+  "d6": "Miao.",
+  "sluuurp": "SLUUURP!",
+  "titulo.caida": "La caduta",
+  "d7": "Manca il sale.",
+  "d8": "…Pizza?",
+  "d9": "A metà.",
+  "fin": "FINE",
+  "titulo.final": "Critica gastronomica",
+  "speaker.Don Miso": "Don Miso"
+ }
+}

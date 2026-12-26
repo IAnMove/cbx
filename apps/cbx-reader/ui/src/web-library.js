@@ -2,6 +2,7 @@
  * Biblioteca del lector web: guarda los cómics en el dispositivo y los abre sin servidor.
  * Al importarse registra `window.cbxWeb`, que backend.js usa en lugar de Tauri.
  */
+import { diagnostic } from "./diagnostics.js";
 import { ComicPackage } from "./cbx-package.js";
 
 const open = new Map(); // tabId -> ComicPackage
@@ -26,7 +27,7 @@ async function books(mode, action) {
     const tx = d.transaction("books", mode);
     const rq = action(tx.objectStore("books"));
     tx.oncomplete = () => resolve(rq?.result);
-    tx.onerror = tx.onabort = () => reject(tx.error || new Error("No se pudo guardar"));
+    tx.onerror = tx.onabort = () => reject(tx.error || new Error(diagnostic("saveFailed")));
   });
 }
 
@@ -77,10 +78,10 @@ function pick(extensions) {
 
 async function download(url) {
   const path = new URL(url, location.href).href;
-  if (new URL(path).protocol !== location.protocol && !path.startsWith("https:")) throw new Error("Dirección no válida.");
+  if (new URL(path).protocol !== location.protocol && !path.startsWith("https:")) throw new Error(diagnostic("invalidUrl"));
   try {
     const res = await fetch(path);
-    if (!res.ok) throw new Error(`El servidor respondió ${res.status}`);
+    if (!res.ok) throw new Error(diagnostic("httpError", res.status));
     const blob = await res.blob(), old = await get(path);
     const record = { ...(old || {}), path, name: decodeURIComponent(path.split("/").pop().split("?")[0]), blob, added: old?.added || Date.now() };
     await put(record);
@@ -88,7 +89,7 @@ async function download(url) {
   } catch (err) {
     const saved = await get(path); // sin conexión
     if (saved) return saved;
-    throw new Error(`No se pudo descargar el cómic. ${err.message || err}`);
+    throw new Error(diagnostic("downloadFailed", err.message || err));
   }
 }
 
@@ -149,7 +150,7 @@ window.cbxWeb = {
   async openTab(path) {
     let record = await get(path);
     if (/^https?:/.test(path)) record = await download(path);
-    if (!record?.blob) throw new Error("El cómic ya no está en este dispositivo. Ábrelo de nuevo.");
+    if (!record?.blob) throw new Error(diagnostic("notOnDevice"));
     let pkg;
     try {
       pkg = await ComicPackage.open(record.blob, record.name);
@@ -161,6 +162,7 @@ window.cbxWeb = {
     const m = pkg.manifest, workKey = workKeyFor(m), tabId = `web${++serial}`;
     open.set(tabId, pkg);
     delete record.pending;
+    record.titles = Object.fromEntries([...pkg.packs].map(([lang, pack]) => [lang, pack.metadata?.title]));
     Object.assign(record, { title: m.metadata.title, comicId: m.id, workKey, opened: Date.now() });
     const cover = pkg.blobs.get(m.metadata.coverAsset || pkg.timeline.pages[0].panels[0]?.panel.layers[0]?.src);
     if (cover && cover.size < 4e6) record.cover = cover;
@@ -180,12 +182,12 @@ window.cbxWeb = {
   widgetHtml: (tabId, entry) => open.get(tabId)?.widgetHtml(entry) ?? null,
   loadLocale: (tabId, locale) => {
     const pack = open.get(tabId)?.packs.get(locale);
-    if (!pack) throw new Error(`Idioma no disponible: ${locale}`);
+    if (!pack) throw new Error(diagnostic("noLanguage", locale));
     return structuredClone(pack);
   },
   async importLocale(tabId, path) {
     const record = await get(path);
-    if (!record) throw new Error("No se pudo leer la traducción.");
+    if (!record) throw new Error(diagnostic("unreadableLocale"));
     return open.get(tabId).addLocale(record.blob, path);
   },
 
@@ -194,7 +196,7 @@ window.cbxWeb = {
     return [...stored, ...memory.values()]
       .filter((r) => r.workKey)
       .sort((a, b) => (b.opened || 0) - (a.opened || 0))
-      .map((r) => ({ title: r.title, path: r.path, comicId: r.comicId, workKey: r.workKey, cover: r.cover || null, progress: progress(r.workKey) }));
+      .map((r) => ({ title: r.title, titles: r.titles, path: r.path, comicId: r.comicId, workKey: r.workKey, cover: r.cover || null, progress: progress(r.workKey) }));
   },
   async remove(path) {
     memory.delete(path);

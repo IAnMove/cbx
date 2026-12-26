@@ -1,0 +1,22 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.una-bala-de-agua",
+ "locale": "zh",
+ "label": "简体中文",
+ "metadata": {
+  "title": "一颗水弹",
+  "summary": "一个骷髅枪手，一只快渴死的小鸟，还有沙漠上空最后一朵云。子弹只剩一发。"
+ },
+ "strings": {
+  "titulo.portada": "一颗水弹",
+  "titulo.hoja_1": "盐",
+  "titulo.hoja_2": "口渴",
+  "titulo.hoja_3": "一发子弹",
+  "titulo.hoja_4": "稳住",
+  "titulo.hoja_5": "另一个目标",
+  "titulo.hoja_6": "子弹",
+  "titulo.hoja_7": "两口水",
+  "titulo.hoja_8": "春天"
+ }
+}

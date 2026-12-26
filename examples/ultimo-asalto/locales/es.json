@@ -5,7 +5,8 @@
  "locale": "es",
  "label": "Español",
  "metadata": {
-  "title": "El último asalto"
+  "title": "El último asalto",
+  "summary": "Vera se despide del boxeo en su pueblo. Solo pide que alguien grabe hasta el último segundo."
  },
  "strings": {
   "titulo.portada": "El último asalto",
@@ -39,6 +40,8 @@
   "izquierda": "¡LA IZQUIERDA, COÑO!",
   "borro": "¿La borro, Vera?",
   "otra": "No. Ponla otra vez.",
-  "titulo.repetir": "Otra vez"
+  "titulo.repetir": "Otra vez",
+  "speaker.Mamá": "Mamá",
+  "speaker.Árbitro": "Árbitro"
  }
 }

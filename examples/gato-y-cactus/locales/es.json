@@ -5,7 +5,8 @@
  "locale": "es",
  "label": "Español",
  "metadata": {
-  "title": "Gato y Cactus"
+  "title": "Gato y Cactus",
+  "summary": "Un gato que quiere mimos y un cactus que pincha."
  },
  "strings": {
   "tit": "Gato y Cactus",
@@ -35,6 +36,10 @@
   "f1": "¡Te ha salido una flor!",
   "f2": "Ni una palabra.",
   "f3": "Ahora vamos a juego.",
-  "titulo.flor": "La flor"
+  "titulo.flor": "La flor",
+  "speaker.Cactus": "Cactus",
+  "speaker.Gato": "Gato",
+  "speaker.Helecho": "Helecho",
+  "speaker.Estrella": "Estrella"
  }
 }

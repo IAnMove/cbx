@@ -5,6 +5,10 @@
 .cabecera{padding:0 0 17px;border-bottom:1px solid #444557;text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:650;color:#ccc6bd}
 .marca {font-size:23px;font-weight:950;letter-spacing:-.03em;color:#ffca76;display:flex;align-items:center;gap:12px}
 .marca i {width:27px;height:24px;transform:skew(-10deg);background:linear-gradient(90deg,currentColor 0 37%,transparent 37% 46%,currentColor 46% 65%,transparent 65% 74%,currentColor 74%);display:block}
+.nombre-formato {margin-right:auto}
+.idioma-lectura {display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:normal;text-transform:none}
+#idioma-sala {padding:8px 12px;border:1px solid #777583;border-radius:20px;background:#0d101b;color:#fff6e2;font:600 14px system-ui,sans-serif;cursor:pointer}
+#idioma-sala:focus-visible {outline:3px solid #ffca76;outline-offset:3px}
 .titular{margin:28px 0 30px}
 .titular h1{font:normal clamp(38px,4.7vw,74px)/1.04 Georgia,serif;letter-spacing:-.05em;margin:0}
 .titular p{max-width:415px;line-height:1.55;font-size:15px;margin:0;color:#d4d1cc}
@@ -16,8 +20,9 @@
 #sala .portada{display:block;width:100%;position:relative;overflow:hidden;border-radius:4px;border:1px solid #565669;background:#090e1b;aspect-ratio:2.08}
 #sala .portada img{width:100%;height:100%;display:block;object-fit:cover}
 #sala .ficha{display:flex;gap:8px;align-items:center;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#ffce85;font-weight:700;margin:5px 0 0}
-#sala .ficha b{color:#c7c9d7;letter-spacing:0;font-weight:500;margin-left:auto}
-#sala h2{margin:0;letter-spacing:-.025em;font:600 clamp(24px,2.1vw,34px)/1.07 Georgia,serif}
+#sala .ficha b{color:#c7c9d7;letter-spacing:0;font-weight:500;margin-left:auto;text-transform:none;white-space:nowrap}
+#sala .ficha {flex-wrap:wrap}
+#sala h2{margin:0;letter-spacing:-.025em;font:600 clamp(24px,2.1vw,34px)/1.12 Georgia,serif;text-wrap:balance}
 #sala article p{margin:0;color:#d6d5dc;font-size:14px;line-height:1.5;flex:1}
 #sala .acciones{justify-content:flex-start;gap:12px;margin:3px 0}
 #sala .acciones button{padding:8px 17px;font-size:13px;font-weight:650;border-radius:22px;border:1px solid #666979}
@@ -35,7 +40,6 @@
 #sala #filtros button:hover, #buscar-obra:focus {border-color:#ffcf88}
 #buscar-obra {background:#0d101b;color:#fff;width:260px;max-width:100%;font-weight:400}
 #buscar-obra::placeholder {color:#b4b6c8}
-#sala .idiomas {position:absolute;bottom:10px;right:10px;border-radius:4px;padding:4px 7px;background:#10121eee;color:#fff8e9;font-size:10px;letter-spacing:.1em;font-weight:700}
 #sala .acciones {flex-wrap:wrap}
 #sala .acciones button {min-height:40px}
 #sin-obras {margin:42px auto;text-align:center}
@@ -48,4 +52,11 @@
   #buscar-obra {width:100%;font-size:16px}
   #sala #filtros button {padding:10px 12px}
   #sala .ficha {letter-spacing:.04em}
+}
+@media (max-width:700px) {
+  .nombre-formato {display:none}
+  #idioma-sala {font-size:16px}
+}
+@media (max-width:450px) {
+  .idioma-lectura span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }

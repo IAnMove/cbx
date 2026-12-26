@@ -1,4 +1,4 @@
-import { buildChoicesBar, buildEndBar } from "./reading-controls.js";
+import { buildChoicesBar, buildEndBar, label } from "./reading-controls.js";
 import {
   findNextVisibleBeatIndex,
   findPrevVisibleBeatIndex,
@@ -90,7 +90,6 @@ export function renderStageView(viewport, tab, appState, callbacks) {
         reducedMotion: true,
         locale: tab.locale,
         localePack: tab.localePack,
-        secondaryLocalePack: null,
         fallbackLocalePack: tab.fallbackLocalePack,
         currentStep: 99,
         revealedHotspotIds: new Set(),
@@ -123,7 +122,6 @@ export function renderStageView(viewport, tab, appState, callbacks) {
           reducedMotion: true,
           locale: tab.locale,
           localePack: tab.localePack,
-          secondaryLocalePack: null,
           fallbackLocalePack: tab.fallbackLocalePack,
           currentStep: 0,
           revealedHotspotIds: new Set(),
@@ -193,7 +191,6 @@ export function renderStageView(viewport, tab, appState, callbacks) {
       reducedMotion: appState.reducedMotion,
       locale: tab.locale,
       localePack: tab.localePack,
-      secondaryLocalePack: tab.secondaryLocalePack,
       fallbackLocalePack: tab.fallbackLocalePack,
       currentStep: tab.currentStep,
       revealedHotspotIds: tab.revealedHotspotIds,
@@ -202,8 +199,6 @@ export function renderStageView(viewport, tab, appState, callbacks) {
       isInert: false,
       inspectorOpen: appState.inspectorOpen,
       onHotspotActivate: callbacks.onHotspotActivate,
-      onShowBilingualTooltip: callbacks.onShowBilingualTooltip,
-      onHideBilingualTooltip: callbacks.onHideBilingualTooltip,
       onOpenReadableModal: callbacks.onOpenReadableModal,
       onExpandWidget: callbacks.onExpandWidget,
       onPlaySfx: callbacks.onPlaySfx,
@@ -235,8 +230,8 @@ export function renderStageView(viewport, tab, appState, callbacks) {
   upBtn.type = "button";
   upBtn.className = "stage-nav-btn up";
   upBtn.textContent = "↑";
-  upBtn.title = "Paso anterior (↑)";
-  upBtn.setAttribute("aria-label", "Paso anterior");
+  upBtn.title = label(tab.locale, "back") + " (↑)";
+  upBtn.setAttribute("aria-label", label(tab.locale, "back"));
   upBtn.disabled = tab.beatIndex === 0 && tab.currentStep === 0 && tab.history.length === 0;
   upBtn.addEventListener("click", () => callbacks.onStepBack());
   stage.appendChild(upBtn);
@@ -246,8 +241,8 @@ export function renderStageView(viewport, tab, appState, callbacks) {
     downBtn.type = "button";
     downBtn.className = "stage-nav-btn down";
     downBtn.textContent = "↓";
-    downBtn.title = "Siguiente diálogo / paso (↓ o Espacio)";
-    downBtn.setAttribute("aria-label", "Siguiente paso");
+    downBtn.title = label(tab.locale, "next") + " (↓)";
+    downBtn.setAttribute("aria-label", label(tab.locale, "next"));
     downBtn.addEventListener("click", () => callbacks.onAdvance());
     stage.appendChild(downBtn);
   }

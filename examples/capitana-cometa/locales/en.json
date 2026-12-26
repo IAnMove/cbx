@@ -5,7 +5,8 @@
  "locale": "en",
  "label": "English",
  "metadata": {
-  "title": "Captain Comet vs. Monday"
+  "title": "Captain Comet vs. Monday",
+  "summary": "A villain with an alarm clock for a head. A heroine who hasn’t had breakfast."
  },
  "strings": {
   "tit": "Captain Comet!",
@@ -30,6 +31,9 @@
   "d9": "Another croissant?",
   "n3": "In the shadows…",
   "dom": "SUNDAY AFTERNOON!",
-  "titulo.desayuno": "Plan B"
+  "titulo.desayuno": "Plan B",
+  "speaker.Capitana Cometa": "Captain Comet",
+  "speaker.Ciudadanos": "Townspeople",
+  "speaker.Doctor Lunes": "Doctor Monday"
  }
 }

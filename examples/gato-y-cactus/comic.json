@@ -19,7 +19,13 @@
   "defaultLocale": "es",
   "locales": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "pageAspectRatio": "16:5"
  },

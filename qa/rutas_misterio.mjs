@@ -73,12 +73,14 @@ function orders(items) {
   return items.flatMap(key => orders(items.filter(item => item !== key)).map(rest => [key, ...rest]));
 }
 
-test("Cada relato tiene las mismas claves en ambos idiomas, destinos válidos y zonas dentro de la viñeta", () => {
+test("Cada relato tiene las mismas claves en todos sus idiomas, destinos válidos y zonas dentro de la viñeta", () => {
   for (const [title, manifest] of manifests) {
     const { idToBeatRange } = buildTimeline(manifest);
     const es = read(title + "/locales/es.json").strings;
-    const en = read(title + "/locales/en.json").strings;
-    assert.deepEqual(Object.keys(es).sort(), Object.keys(en).sort(), title);
+    for (const lang of manifest.reading.locales) {
+      const strings = read(`${title}/locales/${lang}.json`).strings;
+      assert.deepEqual(Object.keys(es).sort(), Object.keys(strings).sort(), title + "/" + lang);
+    }
     for (const page of manifest.pages) {
       for (const panel of page.panels) {
         const items = [...panel.balloons, ...panel.layers, ...(panel.hotspots || []), ...(panel.choices?.options || [])];

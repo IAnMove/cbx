@@ -1,0 +1,41 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.ramen-relampago",
+ "locale": "zh",
+ "label": "简体中文",
+ "metadata": {
+  "title": "闪电拉面！",
+  "summary": "两位用筷高手，只剩最后一碗拉面。"
+ },
+ "strings": {
+  "tit": "闪电拉面！",
+  "sub": "一碗面。两个对手。零风度。",
+  "titulo.portada": "闪电拉面！",
+  "n1": "23:59。味噌大叔店里只剩一碗面。",
+  "clac": "啪！",
+  "d2": "我先看见的！",
+  "d1": "这碗汤写着我的名字。",
+  "titulo.ultimo": "最后一碗",
+  "d3": "秘技！神龙面！",
+  "d4": {
+   "text": "鸣门卷之盾！",
+   "note": "螺旋纹盾牌是从拉面里捞出来的一片鸣门卷，用鱼糜制成。"
+  },
+  "boing": "嘣！",
+  "titulo.tecnica": "禁招",
+  "boom": "轰隆！",
+  "titulo.rayo_p": "碰撞",
+  "d5": "碗。",
+  "no": "不——！",
+  "d6": "喵。",
+  "sluuurp": "吸溜！",
+  "titulo.caida": "坠落",
+  "d7": "缺点盐。",
+  "d8": "……披萨？",
+  "d9": "一人一半。",
+  "fin": "完",
+  "titulo.final": "美食点评",
+  "speaker.Don Miso": "味噌大叔"
+ }
+}

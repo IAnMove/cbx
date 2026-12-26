@@ -2,6 +2,8 @@
 
 [Abre la colección en el navegador](https://cbx.iaen.es/) o elige uno de los once paquetes de [dist](dist) desde el [lector web](https://cbx.iaen.es/leer/). Puedes leer en el móvil, la tableta o el ordenador. Para conocer las posibilidades del formato, visita la [página técnica](https://cbx.iaen.es/formato/).
 
+Puedes leer toda la colección en español, inglés, francés, alemán, italiano, portugués de Brasil, japonés y chino simplificado. Las ocho traducciones viajan dentro de cada archivo, con las notas, las pistas y las instrucciones de los juegos. Los textos dibujados en las portadas conservan el idioma original.
+
 ## Elige una historia
 
 Pulsa el título para empezar a leer. En la última columna encontrarás el paquete para descargar, la carpeta editable y los prompts de las ilustraciones. El material de creación puede revelar el final.
@@ -47,11 +49,12 @@ Para una historia de una sola página, elige **Luz de noche**. Toca el faro dond
 ## Controles de lectura
 
 - **Galería**. Busca por título o detalle, como «linterna», o abre el filtro **Empezados**. La portada retoma la lectura si el navegador conserva tu progreso. **Desde el inicio** abre una nueva partida.
-- **Diálogos**. Toca un bocadillo o selecciónalo con Tab y pulsa Intro. Verás el texto ampliado y, si está activado, el segundo idioma con las notas de traducción. Pulsa Esc para cerrar. En **Más** puedes elegir el segundo idioma o desactivarlo.
+- **Diálogos**. Toca un bocadillo o selecciónalo con Tab y pulsa Intro. Verás el texto ampliado y su nota en el idioma de lectura. Pulsa Esc para cerrar.
+- **Idioma**. Usa el selector de la biblioteca o **Más → Idioma de lectura**. La tecla L cambia al siguiente idioma. La preferencia se aplica también a las demás historias y se conserva al volver a abrir el lector.
 - **Navegación**. En Escenario avanza con ↓ o Espacio. En Página y Doble, usa → para avanzar y ← para volver. En **¡Ramen relámpago!** se invierten las flechas horizontales en esas dos vistas. En el móvil también puedes deslizar el dedo.
 - **Pistas**. Pulsa **Fijar la luz** para mantener la linterna centrada. Puedes ampliar los puzles y resolverlos con el teclado.
 - **Modo cine**. Pulsa **▶ Cine** o la tecla C y la historia avanza sola, a tu ritmo de lectura. Se detiene cuando hay que decidir o tocar algo. Esc lo para.
-- **Finales**. Vuelve a la decisión para elegir otra ruta. Usa **Biblioteca** u **Otras demos** para cambiar de historia.
+- **Finales**. Vuelve a la decisión para elegir otra ruta. Usa **Biblioteca** u **Otras historias** para cambiar de historia.
 
 <details>
 <summary>Soluciones de los minijuegos</summary>

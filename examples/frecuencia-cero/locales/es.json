@@ -5,7 +5,8 @@
  "locale": "es",
  "label": "Español",
  "metadata": {
-  "title": "Frecuencia cero"
+  "title": "Frecuencia cero",
+  "summary": "Ana acaba de desenchufar la radio. Al otro lado, su padre lleva cuarenta años intentando llegar a tiempo para su cumpleaños."
  },
  "strings": {
   "titulo.portada": "Frecuencia cero",

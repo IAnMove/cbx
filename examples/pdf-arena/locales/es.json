@@ -5,7 +5,8 @@
  "locale": "es",
  "label": "Español",
  "metadata": {
-  "title": "PDF Arena · El lector más lento"
+  "title": "PDF Arena · El lector más lento",
+  "summary": "El simcluster de X Tech España busca al lector más rápido del mundo. En la página 42 hay alguien que preferiría que fueras más despacio."
  },
  "strings": {
   "titulo.portada": "El lector más lento",
@@ -66,6 +67,7 @@
   "peticion": "Lola… ¿me lo pasas?",
   "pdf": "¿En PDF?",
   "fin": "En CBX. Esta vez conduzco yo.",
-  "titulo.otra": "Otra ronda"
+  "titulo.otra": "Otra ronda",
+  "speaker.Pliegue": "Pliegue"
  }
 }

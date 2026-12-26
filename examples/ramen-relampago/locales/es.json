@@ -5,7 +5,8 @@
  "locale": "es",
  "label": "Español",
  "metadata": {
-  "title": "¡Ramen relámpago!"
+  "title": "¡Ramen relámpago!",
+  "summary": "Queda un solo bol de ramen y dos maestros de los palillos."
  },
  "strings": {
   "tit": "¡Ramen relámpago!",
@@ -34,6 +35,7 @@
   "d8": "…¿Pizza?",
   "d9": "A medias.",
   "fin": "FIN",
-  "titulo.final": "Crítica gastronómica"
+  "titulo.final": "Crítica gastronómica",
+  "speaker.Don Miso": "Don Miso"
  }
 }

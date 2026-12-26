@@ -1,0 +1,39 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.capitana-cometa",
+ "locale": "it",
+ "label": "Italiano",
+ "metadata": {
+  "title": "Capitana Cometa contro il lunedì",
+  "summary": "Un cattivo con una sveglia al posto della testa e un’eroina ancora a digiuno."
+ },
+ "strings": {
+  "tit": "Capitana Cometa!",
+  "sub": "contro… IL LUNEDÌ!",
+  "num": "N. 1 · Colazione inclusa!",
+  "titulo.portada": "Capitana Cometa contro il lunedì",
+  "n1": "Pisolandia, ore 7",
+  "d1": "IN PIEDI! È LUNEDÌ!",
+  "d2": "Caffè… caffè…",
+  "rin": "DRIIIN!",
+  "d3": "Altri cinque minuti…",
+  "zum": "ZUUUM!",
+  "d4": "E io senza caffè!",
+  "titulo.ataque": "La sveglia",
+  "pafo": "PAAAF!",
+  "d5": "Ah! Torno OGNI settimana!",
+  "d6": "I pugni non risolvono il lunedì…",
+  "titulo.combate": "Capitana contro sveglia",
+  "d7": "Facciamo colazione?",
+  "d8": "Con me? Nessuno è felice di vedermi.",
+  "n2": "Ora fanno la fila per vederlo.",
+  "d9": "Un altro cornetto?",
+  "n3": "E nell’ombra…",
+  "dom": "DOMENICA POMERIGGIO!",
+  "titulo.desayuno": "Il piano B",
+  "speaker.Capitana Cometa": "Capitana Cometa",
+  "speaker.Ciudadanos": "Cittadini",
+  "speaker.Doctor Lunes": "Dottor Lunedì"
+ }
+}

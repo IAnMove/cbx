@@ -1,0 +1,39 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.capitana-cometa",
+ "locale": "fr",
+ "label": "Français",
+ "metadata": {
+  "title": "Capitaine Comète contre le lundi",
+  "summary": "Un méchant à tête de réveil et une héroïne qui n’a pas pris son petit déjeuner."
+ },
+ "strings": {
+  "tit": "Capitaine Comète !",
+  "sub": "contre… LE LUNDI !",
+  "num": "Nº 1 · Petit déj’ compris !",
+  "titulo.portada": "Capitaine Comète contre le lundi",
+  "n1": "Siesteville, 7 h",
+  "d1": "DEBOUT ! C’EST LUNDI !",
+  "d2": "Café… café…",
+  "rin": "DRIIING !",
+  "d3": "Encore cinq minutes…",
+  "zum": "FIOU !",
+  "d4": "Et moi, sans café !",
+  "titulo.ataque": "Le réveil",
+  "pafo": "PAAAF !",
+  "d5": "Ha ! Je reviens CHAQUE semaine !",
+  "d6": "Cogner sur un lundi, ça ne résout rien…",
+  "titulo.combate": "Capitaine contre réveil",
+  "d7": "Un petit déj’ ?",
+  "d8": "Avec moi ? Personne n’a hâte de me voir.",
+  "n2": "Maintenant, on fait la queue pour le voir.",
+  "d9": "Encore un croissant ?",
+  "n3": "Et dans l’ombre…",
+  "dom": "DIMANCHE APRÈS-MIDI !",
+  "titulo.desayuno": "Le plan B",
+  "speaker.Capitana Cometa": "Capitaine Comète",
+  "speaker.Ciudadanos": "Habitants",
+  "speaker.Doctor Lunes": "Docteur Lundi"
+ }
+}

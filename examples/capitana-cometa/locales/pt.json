@@ -1,0 +1,39 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.capitana-cometa",
+ "locale": "pt",
+ "label": "Português",
+ "metadata": {
+  "title": "Capitã Cometa contra a segunda-feira",
+  "summary": "Um vilão com um despertador no lugar da cabeça e uma heroína que ainda não tomou café da manhã."
+ },
+ "strings": {
+  "tit": "Capitã Cometa!",
+  "sub": "contra… A SEGUNDA!",
+  "num": "Nº 1 · Com café da manhã!",
+  "titulo.portada": "Capitã Cometa contra a segunda-feira",
+  "n1": "Vila Soneca, 7h",
+  "d1": "ACORDEM! É SEGUNDA!",
+  "d2": "Café… café…",
+  "rin": "TRIIIM!",
+  "d3": "Só mais cinco minutos…",
+  "zum": "VUUUSH!",
+  "d4": "E eu sem café!",
+  "titulo.ataque": "O despertar",
+  "pafo": "POOOW!",
+  "d5": "Ha! Eu volto TODA semana!",
+  "d6": "Não dá pra resolver a segunda no soco…",
+  "titulo.combate": "Capitã contra despertador",
+  "d7": "Vamos tomar café?",
+  "d8": "Comigo? Ninguém gosta de me ver chegar.",
+  "n2": "Agora fazem fila pra vê-lo.",
+  "d9": "Mais um croissant?",
+  "n3": "E nas sombras…",
+  "dom": "DOMINGO À TARDE!",
+  "titulo.desayuno": "O plano B",
+  "speaker.Capitana Cometa": "Capitã Cometa",
+  "speaker.Ciudadanos": "Moradores",
+  "speaker.Doctor Lunes": "Doutor Segunda-Feira"
+ }
+}

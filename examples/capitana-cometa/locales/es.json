@@ -5,7 +5,8 @@
  "locale": "es",
  "label": "Español",
  "metadata": {
-  "title": "Capitana Cometa contra el Lunes"
+  "title": "Capitana Cometa contra el Lunes",
+  "summary": "Un villano con cabeza de despertador y una heroína sin desayunar."
  },
  "strings": {
   "tit": "¡Capitana Cometa!",
@@ -30,6 +31,9 @@
   "d9": "¿Otro cruasán?",
   "n3": "Y en la sombra…",
   "dom": "¡DOMINGO POR LA TARDE!",
-  "titulo.desayuno": "El plan B"
+  "titulo.desayuno": "El plan B",
+  "speaker.Capitana Cometa": "Capitana Cometa",
+  "speaker.Ciudadanos": "Ciudadanos",
+  "speaker.Doctor Lunes": "Doctor Lunes"
  }
 }

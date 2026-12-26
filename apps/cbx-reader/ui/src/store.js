@@ -103,6 +103,12 @@ export function resolveLocalizedEntry(localePack, key, fallbackPack = null) {
   };
 }
 
+// El guion puede dar nombre a un personaje por idioma, p. ej. "speaker.Árbitro".
+export function speakerName(pack, name) {
+  const key = "speaker." + name;
+  return name && pack?.strings?.[key] != null ? resolveLocalizedEntry(pack, key).text : name;
+}
+
 export function createStore() {
   const listeners = new Set();
   const state = {

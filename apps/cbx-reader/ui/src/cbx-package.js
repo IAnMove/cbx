@@ -3,6 +3,8 @@
  * Reproduce la misma línea de lectura que cbx-core (ver qa de paridad en tests/package.test.js).
  */
 
+import { diagnostic } from "./diagnostics.js";
+
 const MIME = {
   svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp",
   gif: "image/gif", avif: "image/avif", mp3: "audio/mpeg", ogg: "audio/ogg", opus: "audio/ogg",
@@ -24,7 +26,7 @@ export function inflateRaw(src, size) {
   let pos = 0, bit = 0, hold = 0, o = 0;
   const bits = (n) => {
     while (bit < n) {
-      if (pos >= src.length) throw new Error("ZIP dañado");
+      if (pos >= src.length) throw new Error(diagnostic("invalidZip"));
       hold |= src[pos++] << bit;
       bit += 8;
     }
@@ -51,7 +53,7 @@ export function inflateRaw(src, size) {
       first = (first + c) << 1;
       code <<= 1;
     }
-    throw new Error("ZIP dañado");
+    throw new Error(diagnostic("invalidZip"));
   };
   const LB = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
   const LE = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
@@ -65,13 +67,13 @@ export function inflateRaw(src, size) {
       hold = bit = 0;
       const len = src[pos] | (src[pos + 1] << 8);
       pos += 4;
-      if (pos + len > src.length || o + len > size) throw new Error("ZIP dañado");
+      if (pos + len > src.length || o + len > size) throw new Error(diagnostic("invalidZip"));
       out.set(src.subarray(pos, pos + len), o);
       pos += len;
       o += len;
       continue;
     }
-    if (type === 3) throw new Error("ZIP dañado");
+    if (type === 3) throw new Error(diagnostic("invalidZip"));
     let lit, dist;
     if (type === 1) {
       lit = table(Array.from({ length: 288 }, (_, i) => (i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8)));
@@ -96,17 +98,17 @@ export function inflateRaw(src, size) {
       const s = decode(lit);
       if (s === 256) break;
       if (s < 256) {
-        if (o >= size) throw new Error("ZIP dañado");
+        if (o >= size) throw new Error(diagnostic("invalidZip"));
         out[o++] = s;
         continue;
       }
       let len = LB[s - 257] + bits(LE[s - 257]);
       const ds = decode(dist), d = DB[ds] + bits(DE[ds]);
-      if (d > o || o + len > size) throw new Error("ZIP dañado");
+      if (d > o || o + len > size) throw new Error(diagnostic("invalidZip"));
       while (len--) { out[o] = out[o - d]; o++; }
     }
   } while (!last);
-  if (o !== size) throw new Error("ZIP dañado");
+  if (o !== size) throw new Error(diagnostic("invalidZip"));
   return out;
 }
 
@@ -118,17 +120,17 @@ export class ZipReader {
     const tail = await bytesOf(blob.slice(tailStart));
     let e = tail.length - 22;
     while (e >= 0 && !(tail[e] === 0x50 && tail[e + 1] === 0x4b && tail[e + 2] === 5 && tail[e + 3] === 6)) e--;
-    if (e < 0) throw new Error("El archivo no es un .cbx ni un .cbz válido.");
+    if (e < 0) throw new Error(diagnostic("invalidArchive"));
     const dv = new DataView(tail.buffer);
     const total = dv.getUint16(e + 10, true), dirSize = dv.getUint32(e + 12, true), dirPos = dv.getUint32(e + 16, true);
-    if (dirPos === 0xffffffff || total === 0xffff) throw new Error("Los ZIP de más de 4 GB no se pueden abrir en el navegador.");
-    if (total > MAX_ENTRIES || dirPos + dirSize > blob.size) throw new Error("El archivo está incompleto o dañado.");
+    if (dirPos === 0xffffffff || total === 0xffff) throw new Error(diagnostic("zipLimit"));
+    if (total > MAX_ENTRIES || dirPos + dirSize > blob.size) throw new Error(diagnostic("incomplete"));
     const dir = await bytesOf(blob.slice(dirPos, dirPos + dirSize));
     const d = new DataView(dir.buffer), zip = new ZipReader(), txt = new TextDecoder();
     zip.blob = blob;
     zip.entries = new Map();
     for (let p = 0, i = 0; i < total; i++) {
-      if (p + 46 > dir.length || d.getUint32(p, true) !== 0x02014b50) throw new Error("El archivo está incompleto o dañado.");
+      if (p + 46 > dir.length || d.getUint32(p, true) !== 0x02014b50) throw new Error(diagnostic("incomplete"));
       const nl = d.getUint16(p + 28, true), xl = d.getUint16(p + 30, true), cl = d.getUint16(p + 32, true);
       const name = txt.decode(dir.subarray(p + 46, p + 46 + nl));
       if (!name.endsWith("/") && !name.includes("\\") && !name.split("/").includes("..")) {
@@ -149,15 +151,15 @@ export class ZipReader {
   /** Lo guardado sin comprimir se devuelve como vista del archivo: no ocupa memoria. */
   async blobOf(name) {
     const e = this.entries.get(name);
-    if (!e) throw new Error(`Falta «${name}» en el archivo.`);
-    if (e.flags & 1) throw new Error("Los archivos con contraseña no son compatibles.");
-    if (e.size > MAX_ENTRY) throw new Error(`«${name}» es demasiado grande.`);
+    if (!e) throw new Error(diagnostic("missingFile", name));
+    if (e.flags & 1) throw new Error(diagnostic("password"));
+    if (e.size > MAX_ENTRY) throw new Error(diagnostic("fileLimit", name));
     const head = new DataView(await this.blob.slice(e.at, e.at + 30).arrayBuffer());
-    if (head.byteLength < 30 || head.getUint32(0, true) !== 0x04034b50) throw new Error("El archivo está incompleto o dañado.");
+    if (head.byteLength < 30 || head.getUint32(0, true) !== 0x04034b50) throw new Error(diagnostic("incomplete"));
     const start = e.at + 30 + head.getUint16(26, true) + head.getUint16(28, true);
     const raw = this.blob.slice(start, start + e.csize, mimeOf(name));
     if (e.method === 0) return raw;
-    if (e.method !== 8) throw new Error("Compresión ZIP no compatible.");
+    if (e.method !== 8) throw new Error(diagnostic("compression"));
     return new Blob([await inflate(raw, e.size)], { type: mimeOf(name) });
   }
 
@@ -166,12 +168,16 @@ export class ZipReader {
   }
 
   async json(name) {
-    try {
-      return JSON.parse((await this.text(name)).replace(/^\uFEFF/, ""));
-    } catch (err) {
-      if (err instanceof SyntaxError) throw new Error(`«${name}» no contiene JSON válido.`);
-      throw err;
-    }
+    return parseJson(await this.text(name), name);
+  }
+}
+
+function parseJson(text, name) {
+  try {
+    return JSON.parse(text.replace(/^\uFEFF/, ""));
+  } catch (err) {
+    if (err instanceof SyntaxError) throw new Error(diagnostic("invalidJson", name));
+    throw err;
   }
 }
 
@@ -191,12 +197,12 @@ async function inflate(blob, size) {
     if (done) break;
     if (o + value.length > size) {
       reader.cancel().catch(() => {});
-      throw new Error("ZIP dañado");
+      throw new Error(diagnostic("invalidZip"));
     }
     out.set(value, o);
     o += value.length;
   }
-  if (o !== size) throw new Error("ZIP dañado");
+  if (o !== size) throw new Error(diagnostic("invalidZip"));
   return out;
 }
 
@@ -299,7 +305,7 @@ export function buildTimeline(manifest) {
     return out;
   };
   const build = (box, defaultBg, frameOf, pageFor) => {
-    if (!box.panels?.length) throw new Error(`«${box.id}» no tiene viñetas.`);
+    if (!box.panels?.length) throw new Error(diagnostic("emptyBox", box.id));
     const first = beats.length, all = [], bg = box.background ?? defaultBg;
     for (const group of groups(box.panels)) {
       const lead = group[0].p, index = beats.length, pageIndex = pages.length;
@@ -345,7 +351,7 @@ export function buildTimeline(manifest) {
       atmosphere: atmosphere(null, page.atmosphere), synthetic: false, panels,
     });
   }
-  if (!beats.length) throw new Error("El cómic no tiene viñetas.");
+  if (!beats.length) throw new Error(diagnostic("emptyComic"));
   const audioTracks = (manifest.audioTracks || []).map((t) => {
     const a = ids[t.range?.from]?.[0] ?? 0, b = ids[t.range?.to]?.[1] ?? beats.length - 1;
     return {
@@ -358,13 +364,13 @@ export function buildTimeline(manifest) {
 }
 
 // ---------- paquetes ----------
-const plainTitle = (name) => name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || "Cómic";
+const plainTitle = (name) => name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim() || diagnostic("comic");
 
 function cbzManifest(zip, fileName, size) {
   const images = [...zip.entries.keys()]
     .filter((n) => /\.(jpe?g|png|webp|gif|avif)$/i.test(n) && !/(^|\/)(__MACOSX|\.)/.test(n))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
-  if (!images.length) throw new Error("Este archivo no contiene un cómic que el lector reconozca.");
+  if (!images.length) throw new Error(diagnostic("unknownComic"));
   let h = 2166136261;
   for (const c of images.map((n) => n + zip.entries.get(n).size).join("|")) h = Math.imul(h ^ c.codePointAt(0), 16777619);
   return {
@@ -381,9 +387,9 @@ function cbzManifest(zip, fileName, size) {
 
 function checkLocale(pack, comicId) {
   if (pack?.cbxLocaleVersion !== "1.0" || !/^[A-Za-z0-9-]{2,35}$/.test(pack.locale || "") || typeof pack.strings !== "object") {
-    throw new Error("La traducción no tiene el formato CBXL 1.0.");
+    throw new Error(diagnostic("invalidCbxl"));
   }
-  if (comicId && pack.comicId && pack.comicId !== comicId) throw new Error("Esta traducción pertenece a otro cómic.");
+  if (comicId && pack.comicId && pack.comicId !== comicId) throw new Error(diagnostic("wrongComic"));
   return pack;
 }
 
@@ -397,18 +403,18 @@ export class ComicPackage {
     pkg.blobs = new Map();
     pkg.html = new Map();
     pkg.isCbz = !zip.has("comic.json");
-    if (pkg.isCbz && zip.has("comic.yaml")) throw new Error("Falta comic.json. Empaqueta el cómic con «cbx pack».");
-    if (pkg.isCbz && zip.has("locale.json")) throw new Error("Esto es una traducción. Abre primero el cómic y añádela desde «Más».");
+    if (pkg.isCbz && zip.has("comic.yaml")) throw new Error(diagnostic("missingManifest"));
+    if (pkg.isCbz && zip.has("locale.json")) throw new Error(diagnostic("translationOnly"));
     pkg.manifest = pkg.isCbz ? cbzManifest(zip, fileName, blob.size) : await zip.json("comic.json");
     const m = pkg.manifest;
-    if (m.cbxVersion !== "1.0" || !m.id || !m.metadata?.title) throw new Error("El cómic no es compatible con CBX 1.0.");
+    if (m.cbxVersion !== "1.0" || !m.id || !m.metadata?.title) throw new Error(diagnostic("invalidCbx"));
     m.reading = { direction: "ltr", defaultView: "stage", defaultLocale: "es", pageAspectRatio: "2:3", ...m.reading };
     pkg.timeline = buildTimeline(m);
     pkg.packs = new Map();
     pkg.locales = [];
     if (pkg.isCbz) {
-      pkg.packs.set("und", { locale: "und", label: "Original (CBZ)", strings: {} });
-      pkg.locales.push({ locale: "und", label: "Original (CBZ)", external: false });
+      pkg.packs.set("und", { locale: "und", label: diagnostic("originalCbz"), strings: {} });
+      pkg.locales.push({ locale: "und", label: diagnostic("originalCbz"), external: false });
     } else {
       for (const name of [...zip.entries.keys()].filter((n) => /^locales\/[^/]+\.json$/.test(n)).sort()) {
         const pack = checkLocale(await zip.json(name), m.id);
@@ -467,11 +473,11 @@ export class ComicPackage {
 
   async addLocale(blob, source) {
     let pack, zip = null;
-    if (/\.json$/i.test(source)) pack = JSON.parse(await blob.text());
+    if (/\.json$/i.test(source)) pack = parseJson(await blob.text(), source);
     else {
       zip = await ZipReader.open(blob);
       const name = zip.has("locale.json") ? "locale.json" : [...zip.entries.keys()].find((n) => /^locales\/[^/]+\.json$/.test(n));
-      if (!name) throw new Error("El archivo no contiene una traducción CBXL.");
+      if (!name) throw new Error(diagnostic("missingLocale"));
       pack = await zip.json(name);
     }
     checkLocale(pack, this.manifest.id);

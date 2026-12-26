@@ -40,7 +40,7 @@ async function open(t, slug) {
   }
   for (const {panels} of timeline.beats) for (const {panel: p} of panels) {
     for (const b of p.balloons || []) {
-      for (const lang of ["es", "en"]) assert.ok(pkg.packs.get(lang).strings[b.textKey]);
+      for (const lang of pkg.manifest.reading.locales) assert.ok(pkg.packs.get(lang).strings[b.textKey]);
     }
     for (const fx of p.sfx || []) assert.ok(pkg.blobs.get(fx.src)?.size, fx.src);
   }

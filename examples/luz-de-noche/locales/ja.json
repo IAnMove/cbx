@@ -1,0 +1,42 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.example.luz-de-noche.interactiva",
+  "locale": "ja",
+  "label": "日本語",
+  "direction": "ltr",
+  "metadata": {
+    "title": "おやすみの灯り",
+    "summary": "日が暮れると、イネスの無線機から小さな声が。周波数を合わせて、灯台をタップして返事をしよう。"
+  },
+  "strings": {
+    "pagina.titulo": "おやすみの灯り",
+    "radio.llamada": {
+      "text": "明かり、つけておいてくれる？",
+      "fontSizeScale": 1.18,
+      "note": "イネスは灯台守。ダイヤルをタップすると雑音が消えるよ。"
+    },
+    "ines.pregunta": "呼んだのはどの船？",
+    "luna.ninguno": "船じゃないよ。",
+    "luna.noche": {
+      "text": "ひとりで夜を過ごすの、初めてなの。",
+      "fontSizeScale": 1.15
+    },
+    "faro.responder": "返事をする",
+    "ines.respuesta": {
+      "text": "もちろん。明日もね。",
+      "fontSizeScale": 1.12
+    },
+    "costa.llamada": "受信する",
+    "radio.dial": "周波数を合わせる",
+    "radio.ruido": "明かり……つけておいて……",
+    "ines.silencio": "船は一隻もない。水面に銀の糸が一本だけ。",
+    "ines.eco": "雑音の中、最後にひと言。「くれる？」",
+    "ines.compania": "ここにいるよ。朝までずっと。",
+    "radio.chispa": {
+      "text": "KRSSS",
+      "altAsset": "assets/images/chispa-es.svg"
+    },
+    "speaker.Radio": "無線機",
+    "speaker.Luna": "月"
+  }
+}

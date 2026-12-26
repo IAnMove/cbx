@@ -12,7 +12,7 @@ reading:
   direction: ltr
   defaultView: stage
   defaultLocale: es
-  locales: ["es", "en"]
+  locales: ["es", "en", "fr", "de", "it", "pt", "ja", "zh"]
   pageAspectRatio: "2:3"
 
 initialState: { sintonizada: false, encendido: false }

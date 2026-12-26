@@ -59,7 +59,9 @@ export function readingTime(panels, state, step, pack, fallback) {
       if (!evaluateCondition(b.condition, state) || b.trigger === "hotspot") continue;
       const at = b.trigger === "step" ? b.stepIndex || 1 : 0;
       if (step !== null && at !== step) continue;
-      letters += (resolveLocalizedEntry(pack, b.textKey, fallback).text || "").length;
+      const text = resolveLocalizedEntry(pack, b.textKey, fallback).text || "";
+      // Un único ideograma puede representar una palabra completa.
+      letters += text.length + (text.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu)?.length || 0);
     }
   }
   return Math.max(2400, 1100 + letters * 58, camera * 0.85);

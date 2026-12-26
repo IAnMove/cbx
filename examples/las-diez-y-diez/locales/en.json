@@ -5,7 +5,8 @@
  "locale": "en",
  "label": "English",
  "metadata": {
-  "title": "Ten Past Ten"
+  "title": "Ten Past Ten",
+  "summary": "A watchmaker has been murdered and the broken clock is lying. It’s your case to solve."
  },
  "strings": {
   "tit": "Ten past ten",

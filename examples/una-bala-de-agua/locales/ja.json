@@ -1,0 +1,22 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.una-bala-de-agua",
+ "locale": "ja",
+ "label": "日本語",
+ "metadata": {
+  "title": "水の弾丸",
+  "summary": "骨だけのガンマン、のどが渇いて死にそうな小鳥、そして砂漠に残る最後の雲。弾はあと一発。"
+ },
+ "strings": {
+  "titulo.portada": "水の弾丸",
+  "titulo.hoja_1": "塩",
+  "titulo.hoja_2": "渇き",
+  "titulo.hoja_3": "一発の弾",
+  "titulo.hoja_4": "狙いを定めて",
+  "titulo.hoja_5": "別の標的",
+  "titulo.hoja_6": "弾丸",
+  "titulo.hoja_7": "ふたくち",
+  "titulo.hoja_8": "春"
+ }
+}

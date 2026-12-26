@@ -1,0 +1,42 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.example.luz-de-noche.interactiva",
+  "locale": "it",
+  "label": "Italiano",
+  "direction": "ltr",
+  "metadata": {
+    "title": "Luce di notte",
+    "summary": "Al calare della sera una vocina chiama Inés alla radio. Sintonizzati e tocca il faro per rispondere."
+  },
+  "strings": {
+    "pagina.titulo": "Luce di notte",
+    "radio.llamada": {
+      "text": "Mi lasci la luce accesa?",
+      "fontSizeScale": 1.18,
+      "note": "Inés è la guardiana del faro. Tocca la manopola per eliminare i fruscii."
+    },
+    "ines.pregunta": "Che nave chiama?",
+    "luna.ninguno": "Nessuna.",
+    "luna.noche": {
+      "text": "È la mia prima notte da sola.",
+      "fontSizeScale": 1.15
+    },
+    "faro.responder": "Rispondi",
+    "ines.respuesta": {
+      "text": "Certo. Anche domani.",
+      "fontSizeScale": 1.12
+    },
+    "costa.llamada": "Ascolta",
+    "radio.dial": "Sintonizza",
+    "radio.ruido": "Mi lasci… la luce…?",
+    "ines.silencio": "Neanche una nave. Solo un filo d’argento sull’acqua.",
+    "ines.eco": "Tra i crepitii, un’ultima parola. «Accesa?»",
+    "ines.compania": "Sono qui. Tutta la notte.",
+    "radio.chispa": {
+      "text": "KRSSS",
+      "altAsset": "assets/images/chispa-es.svg"
+    },
+    "speaker.Radio": "Radio",
+    "speaker.Luna": "Luna"
+  }
+}

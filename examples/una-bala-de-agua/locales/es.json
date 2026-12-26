@@ -5,7 +5,8 @@
  "locale": "es",
  "label": "Español",
  "metadata": {
-  "title": "Una bala de agua"
+  "title": "Una bala de agua",
+  "summary": "Un pistolero de hueso, un pájaro muerto de sed y la última nube del desierto. Solo queda un cartucho."
  },
  "strings": {
   "titulo.portada": "Una bala de agua",

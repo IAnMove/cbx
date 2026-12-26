@@ -1,0 +1,41 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.ramen-relampago",
+ "locale": "de",
+ "label": "Deutsch",
+ "metadata": {
+  "title": "Blitz-Ramen!",
+  "summary": "Zwei Meister der Essstäbchen. Nur noch eine Schüssel Ramen."
+ },
+ "strings": {
+  "tit": "Blitz-Ramen!",
+  "sub": "Eine Schüssel. Zwei Rivalen. Null Manieren.",
+  "titulo.portada": "Blitz-Ramen!",
+  "n1": "23:59 Uhr. Noch eine Schüssel bei Don Miso.",
+  "clac": "KLACK!",
+  "d2": "Hab ich zuerst gesehen!",
+  "d1": "Auf der Brühe steht mein Name.",
+  "titulo.ultimo": "Die letzte Schüssel",
+  "d3": "Geheimtechnik! DRACHENNUDEL!",
+  "d4": {
+   "text": "NARUTOMAKI-Schild!",
+   "note": "Der Spiralschild ist eine Scheibe Narutomaki, eine Fischpastete aus der Ramen-Schüssel."
+  },
+  "boing": "BOING!",
+  "titulo.tecnica": "Verbotene Techniken",
+  "boom": "KRRRAWUMM!",
+  "titulo.rayo_p": "Der Aufprall",
+  "d5": "Die Schüssel.",
+  "no": "NEEEIN!",
+  "d6": "Miau.",
+  "sluuurp": "SCHLÜÜÜRF!",
+  "titulo.caida": "Der Sturz",
+  "d7": "Salz fehlt.",
+  "d8": "… Pizza?",
+  "d9": "Halbe-halbe.",
+  "fin": "ENDE",
+  "titulo.final": "Der Restaurantkritiker",
+  "speaker.Don Miso": "Don Miso"
+ }
+}

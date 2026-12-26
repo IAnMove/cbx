@@ -35,7 +35,9 @@
     "radio.chispa": {
       "text": "KSHHH",
       "altAsset": "assets/images/chispa-en.svg"
-    }
+    },
+    "speaker.Radio": "Radio",
+    "speaker.Luna": "Moon"
   },
   "fontOverrides": {
     "carta": "assets/fonts/LiberationSerif-BoldItalic.ttf"

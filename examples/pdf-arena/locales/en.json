@@ -5,7 +5,8 @@
  "locale": "en",
  "label": "English",
  "metadata": {
-  "title": "PDF Arena · The Slowest Reader"
+  "title": "PDF Arena · The Slowest Reader",
+  "summary": "Spain’s tech crowd on X is looking for the fastest reader in the world. Someone on page 42 would rather you slowed down."
  },
  "strings": {
   "titulo.portada": "The slowest reader",
@@ -66,6 +67,7 @@
   "peticion": "Lola… can you send it to me?",
   "pdf": "As a PDF?",
   "fin": "CBX. This time I drive.",
-  "titulo.otra": "One more round"
+  "titulo.otra": "One more round",
+  "speaker.Pliegue": "Fold"
  }
 }

@@ -1,0 +1,41 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.ramen-relampago",
+ "locale": "pt",
+ "label": "Português",
+ "metadata": {
+  "title": "Lámen relâmpago!",
+  "summary": "Dois mestres dos hashis e uma última tigela de lámen."
+ },
+ "strings": {
+  "tit": "Lámen relâmpago!",
+  "sub": "Uma tigela. Dois rivais. Zero educação.",
+  "titulo.portada": "Lámen relâmpago!",
+  "n1": "23h59. Só resta uma tigela no Don Miso.",
+  "clac": "CLAC!",
+  "d2": "Eu vi primeiro!",
+  "d1": "Esse caldo tem meu nome.",
+  "titulo.ultimo": "A última tigela",
+  "d3": "Técnica secreta! MACARRÃO DRAGÃO!",
+  "d4": {
+   "text": "Escudo de NARUTOMAKI!",
+   "note": "O escudo em espiral é uma fatia de narutomaki, uma massa de peixe que vem no lámen."
+  },
+  "boing": "BOING!",
+  "titulo.tecnica": "Técnicas proibidas",
+  "boom": "CRACABUM!",
+  "titulo.rayo_p": "O choque",
+  "d5": "A tigela.",
+  "no": "NÃÃÃO!",
+  "d6": "Miau.",
+  "sluuurp": "SLUUURP!",
+  "titulo.caida": "A queda",
+  "d7": "Falta sal.",
+  "d8": "…Pizza?",
+  "d9": "Meio a meio.",
+  "fin": "FIM",
+  "titulo.final": "Crítica gastronômica",
+  "speaker.Don Miso": "Don Miso"
+ }
+}

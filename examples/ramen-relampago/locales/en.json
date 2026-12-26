@@ -5,7 +5,8 @@
  "locale": "en",
  "label": "English",
  "metadata": {
-  "title": "Lightning Ramen!"
+  "title": "Lightning Ramen!",
+  "summary": "One last bowl of ramen. Two masters of the chopsticks."
  },
  "strings": {
   "tit": "Lightning Ramen!",
@@ -34,6 +35,7 @@
   "d8": "…Pizza?",
   "d9": "We split it.",
   "fin": "THE END",
-  "titulo.final": "Food critic"
+  "titulo.final": "Food critic",
+  "speaker.Don Miso": "Don Miso"
  }
 }

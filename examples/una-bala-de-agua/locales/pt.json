@@ -1,0 +1,22 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.una-bala-de-agua",
+ "locale": "pt",
+ "label": "Português",
+ "metadata": {
+  "title": "Uma bala de água",
+  "summary": "Um pistoleiro feito de ossos, um passarinho morrendo de sede e a última nuvem do deserto. Só resta uma bala."
+ },
+ "strings": {
+  "titulo.portada": "Uma bala de água",
+  "titulo.hoja_1": "Sal",
+  "titulo.hoja_2": "A sede",
+  "titulo.hoja_3": "Um cartucho",
+  "titulo.hoja_4": "Mão firme",
+  "titulo.hoja_5": "Outro alvo",
+  "titulo.hoja_6": "A bala",
+  "titulo.hoja_7": "Dois goles",
+  "titulo.hoja_8": "Primavera"
+ }
+}

@@ -5,7 +5,8 @@
  "locale": "en",
  "label": "English",
  "metadata": {
-  "title": "Cat and Cactus"
+  "title": "Cat and Cactus",
+  "summary": "A cat who wants cuddles and a very prickly cactus."
  },
  "strings": {
   "tit": "Cat and Cactus",
@@ -35,6 +36,10 @@
   "f1": "You grew a flower!",
   "f2": "Not a word.",
   "f3": "Now we match.",
-  "titulo.flor": "The flower"
+  "titulo.flor": "The flower",
+  "speaker.Cactus": "Cactus",
+  "speaker.Gato": "Cat",
+  "speaker.Helecho": "Fern",
+  "speaker.Estrella": "Star"
  }
 }

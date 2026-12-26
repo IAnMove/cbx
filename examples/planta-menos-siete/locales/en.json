@@ -5,7 +5,8 @@
  "locale": "en",
  "label": "English",
  "metadata": {
-  "title": "Floor −7"
+  "title": "Floor −7",
+  "summary": "The building has three basement levels. The elevator says you’re seven floors down."
  },
  "strings": {
   "tit": "Floor −7",
@@ -52,6 +53,7 @@
   "n12b": "3:07 a.m. Someone clocks out under my name.",
   "n13": "The lift speaks in my voice. “Which floor?”",
   "n13b": "I press the button from below. Another finger presses back.",
-  "titulo.fin": "Ground floor"
+  "titulo.fin": "Ground floor",
+  "speaker.La otra": "The other woman"
  }
 }

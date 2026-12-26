@@ -1,0 +1,22 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.una-bala-de-agua",
+ "locale": "de",
+ "label": "Deutsch",
+ "metadata": {
+  "title": "Eine Kugel aus Wasser",
+  "summary": "Ein Revolverheld aus Knochen, ein halb verdursteter Vogel und die letzte Wolke der Wüste. Noch eine Patrone."
+ },
+ "strings": {
+  "titulo.portada": "Eine Kugel aus Wasser",
+  "titulo.hoja_1": "Salz",
+  "titulo.hoja_2": "Durst",
+  "titulo.hoja_3": "Eine Patrone",
+  "titulo.hoja_4": "Ruhige Hand",
+  "titulo.hoja_5": "Ein anderes Ziel",
+  "titulo.hoja_6": "Die Kugel",
+  "titulo.hoja_7": "Zwei Schlucke",
+  "titulo.hoja_8": "Frühling"
+ }
+}

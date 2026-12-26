@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from catalogo import COMICS  # noqa: E402
+from catalogo import COMICS, traducciones as textos_catalogo  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 UI, WEB, DIST = ROOT / "apps/cbx-reader/ui", ROOT / "apps/cbx-reader/web", ROOT / "dist"
@@ -35,6 +35,11 @@ def lector(destino):
         shutil.copy(archivo, libros / archivo.name)
         with zipfile.ZipFile(archivo) as z:
             m = json.loads(z.read("comic.json"))
+            titulos = {}
+            for nombre in z.namelist():
+                if nombre.startswith("locales/") and nombre.endswith(".json"):
+                    pack = json.loads(z.read(nombre))
+                    titulos[pack["locale"]] = pack.get("metadata", {}).get("title") or m["metadata"]["title"]
             portada = m["metadata"].get("coverAsset") or m["pages"][0]["panels"][0]["layers"][0]["src"]
             original = z.read(portada)
         # Miniatura ligera: algunas portadas pesan varios megas.
@@ -56,6 +61,7 @@ def lector(destino):
             shutil.copy(t, libros / t.name)
         catalogo.append(dict(archivo=archivo.name, portada=f"{slug}.jpg", titulo=m["metadata"]["title"], genero=genero,
                              encuadre=encuadre, resumen=resumen, guia=guia, vista=m["reading"].get("defaultView", "stage"),
+                             textos=textos_catalogo(slug), titulos=titulos,
                              idiomas=idiomas, traducciones=traducciones, paginas=len(m.get("pages", []) or m["scenes"])))
     (libros / "catalogo.json").write_text(json.dumps(catalogo, ensure_ascii=False, indent=1), encoding="utf-8")
     return catalogo

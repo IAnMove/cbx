@@ -1,0 +1,39 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.capitana-cometa",
+ "locale": "zh",
+ "label": "简体中文",
+ "metadata": {
+  "title": "彗星队长大战星期一",
+  "summary": "一个脑袋是闹钟的反派，碰上一位还没吃早饭的女英雄。"
+ },
+ "strings": {
+  "tit": "彗星队长！",
+  "sub": "大战……星期一！",
+  "num": "第1期 · 早餐全包！",
+  "titulo.portada": "彗星队长大战星期一",
+  "n1": "午睡城，早上七点",
+  "d1": "起床！星期一啦！",
+  "d2": "咖啡……咖啡……",
+  "rin": "叮铃铃！",
+  "d3": "再睡五分钟……",
+  "zum": "嗖！",
+  "d4": "我还没喝咖啡呢！",
+  "titulo.ataque": "起床时间",
+  "pafo": "砰！",
+  "d5": "哈！我每周都会回来！",
+  "d6": "拳头打不走星期一啊……",
+  "titulo.combate": "队长对决闹钟",
+  "d7": "一起吃早饭？",
+  "d8": "跟我？从来没人盼着我来。",
+  "n2": "现在大家排着队来见他。",
+  "d9": "再来个羊角包？",
+  "n3": "而在暗处……",
+  "dom": "星期天下午！",
+  "titulo.desayuno": "B计划",
+  "speaker.Capitana Cometa": "彗星队长",
+  "speaker.Ciudadanos": "市民",
+  "speaker.Doctor Lunes": "星期一博士"
+ }
+}
