@@ -2,18 +2,18 @@
 
 CBX es un formato abierto de cómic digital. Un archivo `.cbx` reúne ilustraciones, textos traducibles, sonido y decisiones que pueden cambiar el desenlace. Una traducción adicional se distribuye como archivo `.cbxl`.
 
-**[Leer los once cómics](https://ianmove.github.io/cbx/)** · [Cómo funciona el formato](https://ianmove.github.io/cbx/formato/) · [Especificación v1.0](SPEC_CBX_V1.md) · [Licencia](LICENSE)
+**[Leer los once cómics](https://cbx.iaen.es/)** · [Cómo funciona el formato](https://cbx.iaen.es/formato/) · [Especificación v1.0](SPEC_CBX_V1.md) · [Licencia](LICENSE)
 
 ## Demos interactivas
 
-En [**PDF Arena · El lector más lento**](https://ianmove.github.io/cbx/leer/?abrir=comics/pdf-arena.cbx), los lectores de PDF compiten en un circuito de papel. En mitad de la carrera, un zorro de origami se queda atrás. ¿Pasas página o te paras a tenderle un puente?
+En [**PDF Arena · El lector más lento**](https://cbx.iaen.es/leer/?abrir=comics/pdf-arena.cbx), los lectores de PDF compiten en un circuito de papel. En mitad de la carrera, un zorro de origami se queda atrás. ¿Pasas página o te paras a tenderle un puente?
 
-- **Para ver con sonido**, pulsa **▶ Cine** en [Una bala de agua](https://ianmove.github.io/cbx/leer/?abrir=comics/una-bala-de-agua.cbx), un western sin diálogos con música original, o en [El último asalto](https://ianmove.github.io/cbx/leer/?abrir=comics/ultimo-asalto.cbx), la despedida de una boxeadora. En el móvil encontrarás **Cine** dentro de **Más**.
-- **Para decidir el final**, escucha la radio y busca con la linterna en [Frecuencia cero](https://ianmove.github.io/cbx/leer/?abrir=comics/frecuencia-cero.cbx), investiga el crimen de [Las diez y diez](https://ianmove.github.io/cbx/leer/?abrir=comics/las-diez-y-diez.cbx) o baja en el ascensor de [Planta −7](https://ianmove.github.io/cbx/leer/?abrir=comics/planta-menos-siete.cbx).
-- **Para leer en vertical**, desliza el dedo hacia arriba en [El mar de arriba](https://ianmove.github.io/cbx/leer/?abrir=comics/el-mar-de-arriba.cbx). Los barcos pasan sobre los tejados y Nela acaba de pescar una ballena con el paraguas.
-- **Para una lectura breve**, elige una tira de [Gato y Cactus](https://ianmove.github.io/cbx/leer/?abrir=comics/gato-y-cactus.cbx) o atiende la llamada del faro en [Luz de noche](https://ianmove.github.io/cbx/leer/?abrir=comics/luz-de-noche.cbx).
+- **Para ver con sonido**, pulsa **▶ Cine** en [Una bala de agua](https://cbx.iaen.es/leer/?abrir=comics/una-bala-de-agua.cbx), un western sin diálogos con música original, o en [El último asalto](https://cbx.iaen.es/leer/?abrir=comics/ultimo-asalto.cbx), la despedida de una boxeadora. En el móvil encontrarás **Cine** dentro de **Más**.
+- **Para decidir el final**, escucha la radio y busca con la linterna en [Frecuencia cero](https://cbx.iaen.es/leer/?abrir=comics/frecuencia-cero.cbx), investiga el crimen de [Las diez y diez](https://cbx.iaen.es/leer/?abrir=comics/las-diez-y-diez.cbx) o baja en el ascensor de [Planta −7](https://cbx.iaen.es/leer/?abrir=comics/planta-menos-siete.cbx).
+- **Para leer en vertical**, desliza el dedo hacia arriba en [El mar de arriba](https://cbx.iaen.es/leer/?abrir=comics/el-mar-de-arriba.cbx). Los barcos pasan sobre los tejados y Nela acaba de pescar una ballena con el paraguas.
+- **Para una lectura breve**, elige una tira de [Gato y Cactus](https://cbx.iaen.es/leer/?abrir=comics/gato-y-cactus.cbx) o atiende la llamada del faro en [Luz de noche](https://cbx.iaen.es/leer/?abrir=comics/luz-de-noche.cbx).
 
-[**¡Ramen relámpago!**](https://ianmove.github.io/cbx/leer/?abrir=comics/ramen-relampago.cbx) y [**Capitana Cometa contra el Lunes**](https://ianmove.github.io/cbx/leer/?abrir=comics/capitana-cometa.cbx) empiezan en **Escenario** en la web, Android y el lector de escritorio. En **Más → Doble** puedes ver el manga de derecha a izquierda. En Capitana, fíjate en cómo tiembla la viñeta cuando suena el despertador y prueba **Más → Página** para ver la composición completa.
+[**¡Ramen relámpago!**](https://cbx.iaen.es/leer/?abrir=comics/ramen-relampago.cbx) y [**Capitana Cometa contra el Lunes**](https://cbx.iaen.es/leer/?abrir=comics/capitana-cometa.cbx) empiezan en **Escenario** en la web, Android y el lector de escritorio. En **Más → Doble** puedes ver el manga de derecha a izquierda. En Capitana, fíjate en cómo tiembla la viñeta cuando suena el despertador y prueba **Más → Página** para ver la composición completa.
 
 Si ya tienes el repositorio, ejecuta `./abrir-demos.sh --web` en Linux para crear y abrir la galería. La primera ejecución necesita Cargo y Python 3.10 o posterior. La [guía de demos](DEMOS.md) explica cómo usarla sin conexión, comprobar los efectos y generar el lector web y el APK.
 
@@ -60,7 +60,7 @@ El autor elige cómo presentar cada escena. Por ejemplo, puede encadenar diálog
 
 ## 4. Inicio rápido
 
-Los once cómics de [dist](dist) ya están empaquetados. Puedes [abrir el lector web](https://ianmove.github.io/cbx/leer/) y elegir uno de ellos desde tu dispositivo. Para trabajar desde el código fuente, ejecuta los comandos de esta guía en la raíz del repositorio.
+Los once cómics de [dist](dist) ya están empaquetados. Puedes [abrir el lector web](https://cbx.iaen.es/leer/) y elegir uno de ellos desde tu dispositivo. Para trabajar desde el código fuente, ejecuta los comandos de esta guía en la raíz del repositorio.
 
 ### Previsualizar una obra en el navegador
 
@@ -231,7 +231,7 @@ Para comprobar la cámara, la rotulación y el audio en un dispositivo, sigue la
 
 ## 10. Página web interactiva y documentación
 
-- [Colección de cómics](https://ianmove.github.io/cbx/) y [presentación técnica del formato](https://ianmove.github.io/cbx/formato/).
+- [Colección de cómics](https://cbx.iaen.es/) y [presentación técnica del formato](https://cbx.iaen.es/formato/).
 - [Especificación CBX v1.0](SPEC_CBX_V1.md) y esquemas de [cómics](schemas/cbx.schema.json) y [traducciones](schemas/cbxl.schema.json).
 - [Plan de CBX Studio](STUDIO_PLAN.md), propuesta para un futuro editor visual.
 - [Licencia](LICENSE). La especificación y los esquemas se publican bajo CC BY 4.0 y el software bajo MIT. Las fuentes tipográficas incluyen sus propias licencias.

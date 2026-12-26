@@ -2,7 +2,7 @@
 
 Un cuento de una página que empieza viñeta a viñeta. Pulsa **Atender**, **Sintonizar**, **Siguiente viñeta**, **Siguiente diálogo** y **Siguiente viñeta**. Para contestar, toca el faro o selecciona **Responder** con el teclado. El haz de luz y la respuesta se ven también con el sonido silenciado. En la última viñeta, la señal de cuatro segundos da paso a la nana. Si avanzas sin sintonizar la radio, Inés oye otro fragmento y responde de otra forma.
 
-- [Leer Luz de noche en el navegador](https://ianmove.github.io/cbx/leer/?abrir=comics/luz-de-noche.cbx). También puedes [generar la galería sin conexión](../../DEMOS.md#galería-sin-conexión) y elegir **Luz de noche**.
+- [Leer Luz de noche en el navegador](https://cbx.iaen.es/leer/?abrir=comics/luz-de-noche.cbx). También puedes [generar la galería sin conexión](../../DEMOS.md#galería-sin-conexión) y elegir **Luz de noche**.
 - [Descargar la versión de una hoja](../../dist/luz-de-noche.html) y abrirla en el navegador. Es un solo archivo en español con la llamada completa y la señal del faro. Puedes silenciarla antes de responder con «Sonido». Pulsa «Ocultar» o Escape para ocultar el diálogo adicional.
 - [Ver la página rotulada en español](../../dist/luz-de-noche.png). Imagen fija sin el desenlace adicional.
 - [Abrir el paquete CBX](../../dist/luz-de-noche.cbx). Pulsa **Ver página** para reunir las cuatro viñetas o **Ver por viñetas** para volver al recorrido. Los diálogos se pueden leer en español e inglés. El título ilustrado se mantiene en español.

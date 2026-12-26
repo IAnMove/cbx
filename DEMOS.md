@@ -1,6 +1,6 @@
 # Once historias para probar CBX
 
-[Abre la colección en el navegador](https://ianmove.github.io/cbx/) o elige uno de los once paquetes de [dist](dist) desde el [lector web](https://ianmove.github.io/cbx/leer/). Puedes leer en el móvil, la tableta o el ordenador. Para conocer las posibilidades del formato, visita la [página técnica](https://ianmove.github.io/cbx/formato/).
+[Abre la colección en el navegador](https://cbx.iaen.es/) o elige uno de los once paquetes de [dist](dist) desde el [lector web](https://cbx.iaen.es/leer/). Puedes leer en el móvil, la tableta o el ordenador. Para conocer las posibilidades del formato, visita la [página técnica](https://cbx.iaen.es/formato/).
 
 ## Elige una historia
 
@@ -8,24 +8,24 @@ Pulsa el título para empezar a leer. En la última columna encontrarás el paqu
 
 | Leer en el navegador | Qué probar | Archivos |
 |---|---|---|
-| [PDF Arena · El lector más lento](https://ianmove.github.io/cbx/leer/?abrir=comics/pdf-arena.cbx) | En la carrera de lectores de PDF, pasa página o quédate a tender un puente para el zorro. | [CBX](dist/pdf-arena.cbx) · [Fuentes](examples/pdf-arena) · [Arte](examples/pdf-arena/fuentes/arte/PROMPTS.md) |
-| [Una bala de agua](https://ianmove.github.io/cbx/leer/?abrir=comics/una-bala-de-agua.cbx) | Un pistolero de hueso, un martín pescador sediento y una nube encadenada. Prueba **Cine** con el sonido activado. | [CBX](dist/una-bala-de-agua.cbx) · [Fuentes](examples/una-bala-de-agua) · [Arte](examples/una-bala-de-agua/fuentes/arte/PROMPTS.md) |
-| [El último asalto](https://ianmove.github.io/cbx/leer/?abrir=comics/ultimo-asalto.cbx) | Vera vuelve al ring por última vez. Escucha el gong y sigue el combate en **Cine**. | [CBX](dist/ultimo-asalto.cbx) · [Fuentes](examples/ultimo-asalto) · [Arte](examples/ultimo-asalto/fuentes/arte/PROMPTS.md) |
-| [El mar de arriba](https://ianmove.github.io/cbx/leer/?abrir=comics/el-mar-de-arriba.cbx) | Sube con Nela hasta el mar. Desliza despacio y escucha las dos voces de ballena. | [CBX](dist/el-mar-de-arriba.cbx) · [Fuentes](examples/el-mar-de-arriba) · [Arte](examples/el-mar-de-arriba/fuentes/arte/PROMPTS.md) |
-| [Frecuencia cero](https://ianmove.github.io/cbx/leer/?abrir=comics/frecuencia-cero.cbx) | Una radio desenchufada empieza a sonar. Investiga el armario con la linterna antes de decidir. Tres finales. | [CBX](dist/frecuencia-cero.cbx) · [Fuentes](examples/frecuencia-cero) · [Arte](examples/frecuencia-cero/fuentes/arte/PROMPTS.md) |
-| [Las diez y diez](https://ianmove.github.io/cbx/leer/?abrir=comics/las-diez-y-diez.cbx) | Registra la tienda, pasa la luz negra por el reloj, abre la caja fuerte, interroga a los tres sospechosos y acusa. Cuatro finales. | [CBX](dist/las-diez-y-diez.cbx) · [Fuentes](examples/las-diez-y-diez) · [Arte](examples/las-diez-y-diez/fuentes/arte/PROMPTS.md) |
-| [Planta −7](https://ianmove.github.io/cbx/leer/?abrir=comics/planta-menos-siete.cbx) | Baja en el ascensor y busca dos pistas antes de elegir. Prueba también a dejarlas pasar. | [CBX](dist/planta-menos-siete.cbx) · [Fuentes](examples/planta-menos-siete) · [Arte](examples/planta-menos-siete/fuentes/arte/PROMPTS.md) |
-| [¡Ramen relámpago!](https://ianmove.github.io/cbx/leer/?abrir=comics/ramen-relampago.cbx) | Lee las diagonales de derecha a izquierda. Abre el grito del narutomaki para consultar su nota. | [CBX](dist/ramen-relampago.cbx) · [Fuentes](examples/ramen-relampago) · [Arte](examples/ramen-relampago/fuentes/arte/PROMPTS.md) |
-| [Capitana Cometa contra el Lunes](https://ianmove.github.io/cbx/leer/?abrir=comics/capitana-cometa.cbx) | Superhéroes con trama de imprenta y onomatopeyas. Compara **Página** con **Escenario**. | [CBX](dist/capitana-cometa.cbx) · [Fuentes](examples/capitana-cometa) · [Arte](examples/capitana-cometa/fuentes/arte/PROMPTS.md) |
-| [Gato y Cactus](https://ianmove.github.io/cbx/leer/?abrir=comics/gato-y-cactus.cbx) | Seis tiras de prensa de tres viñetas. Prueba las pausas de los chistes en Escenario. | [CBX](dist/gato-y-cactus.cbx) · [Fuentes](examples/gato-y-cactus) · [Arte](examples/gato-y-cactus/fuentes/arte/PROMPTS.md) |
-| [Luz de noche](https://ianmove.github.io/cbx/leer/?abrir=comics/luz-de-noche.cbx) | Compara la respuesta de Inés con y sin sintonizar la radio. Escucha qué ocurre al responder. | [CBX](dist/luz-de-noche.cbx) · [Fuentes](examples/luz-de-noche) · [Arte](examples/luz-de-noche/fuentes/PROMPTS.md) |
+| [PDF Arena · El lector más lento](https://cbx.iaen.es/leer/?abrir=comics/pdf-arena.cbx) | En la carrera de lectores de PDF, pasa página o quédate a tender un puente para el zorro. | [CBX](dist/pdf-arena.cbx) · [Fuentes](examples/pdf-arena) · [Arte](examples/pdf-arena/fuentes/arte/PROMPTS.md) |
+| [Una bala de agua](https://cbx.iaen.es/leer/?abrir=comics/una-bala-de-agua.cbx) | Un pistolero de hueso, un martín pescador sediento y una nube encadenada. Prueba **Cine** con el sonido activado. | [CBX](dist/una-bala-de-agua.cbx) · [Fuentes](examples/una-bala-de-agua) · [Arte](examples/una-bala-de-agua/fuentes/arte/PROMPTS.md) |
+| [El último asalto](https://cbx.iaen.es/leer/?abrir=comics/ultimo-asalto.cbx) | Vera vuelve al ring por última vez. Escucha el gong y sigue el combate en **Cine**. | [CBX](dist/ultimo-asalto.cbx) · [Fuentes](examples/ultimo-asalto) · [Arte](examples/ultimo-asalto/fuentes/arte/PROMPTS.md) |
+| [El mar de arriba](https://cbx.iaen.es/leer/?abrir=comics/el-mar-de-arriba.cbx) | Sube con Nela hasta el mar. Desliza despacio y escucha las dos voces de ballena. | [CBX](dist/el-mar-de-arriba.cbx) · [Fuentes](examples/el-mar-de-arriba) · [Arte](examples/el-mar-de-arriba/fuentes/arte/PROMPTS.md) |
+| [Frecuencia cero](https://cbx.iaen.es/leer/?abrir=comics/frecuencia-cero.cbx) | Una radio desenchufada empieza a sonar. Investiga el armario con la linterna antes de decidir. Tres finales. | [CBX](dist/frecuencia-cero.cbx) · [Fuentes](examples/frecuencia-cero) · [Arte](examples/frecuencia-cero/fuentes/arte/PROMPTS.md) |
+| [Las diez y diez](https://cbx.iaen.es/leer/?abrir=comics/las-diez-y-diez.cbx) | Registra la tienda, pasa la luz negra por el reloj, abre la caja fuerte, interroga a los tres sospechosos y acusa. Cuatro finales. | [CBX](dist/las-diez-y-diez.cbx) · [Fuentes](examples/las-diez-y-diez) · [Arte](examples/las-diez-y-diez/fuentes/arte/PROMPTS.md) |
+| [Planta −7](https://cbx.iaen.es/leer/?abrir=comics/planta-menos-siete.cbx) | Baja en el ascensor y busca dos pistas antes de elegir. Prueba también a dejarlas pasar. | [CBX](dist/planta-menos-siete.cbx) · [Fuentes](examples/planta-menos-siete) · [Arte](examples/planta-menos-siete/fuentes/arte/PROMPTS.md) |
+| [¡Ramen relámpago!](https://cbx.iaen.es/leer/?abrir=comics/ramen-relampago.cbx) | Lee las diagonales de derecha a izquierda. Abre el grito del narutomaki para consultar su nota. | [CBX](dist/ramen-relampago.cbx) · [Fuentes](examples/ramen-relampago) · [Arte](examples/ramen-relampago/fuentes/arte/PROMPTS.md) |
+| [Capitana Cometa contra el Lunes](https://cbx.iaen.es/leer/?abrir=comics/capitana-cometa.cbx) | Superhéroes con trama de imprenta y onomatopeyas. Compara **Página** con **Escenario**. | [CBX](dist/capitana-cometa.cbx) · [Fuentes](examples/capitana-cometa) · [Arte](examples/capitana-cometa/fuentes/arte/PROMPTS.md) |
+| [Gato y Cactus](https://cbx.iaen.es/leer/?abrir=comics/gato-y-cactus.cbx) | Seis tiras de prensa de tres viñetas. Prueba las pausas de los chistes en Escenario. | [CBX](dist/gato-y-cactus.cbx) · [Fuentes](examples/gato-y-cactus) · [Arte](examples/gato-y-cactus/fuentes/arte/PROMPTS.md) |
+| [Luz de noche](https://cbx.iaen.es/leer/?abrir=comics/luz-de-noche.cbx) | Compara la respuesta de Inés con y sin sintonizar la radio. Escucha qué ocurre al responder. | [CBX](dist/luz-de-noche.cbx) · [Fuentes](examples/luz-de-noche) · [Arte](examples/luz-de-noche/fuentes/PROMPTS.md) |
 
 ## Cómo comprobar los efectos
 
 **Capitana Cometa** y **¡Ramen relámpago!** empiezan en **Escenario** en la web, Android y el lector de escritorio. Los archivos `.cbx` incluyen esa preferencia. Si continúas una partida que guardaste en otra vista, pulsa **Más → Escenario**.
 
-1. Abre [Capitana Cometa contra el Lunes](https://ianmove.github.io/cbx/leer/?abrir=comics/capitana-cometa.cbx). Pulsa **Siguiente** o **▶ Cine**. En pantallas pequeñas, abre **Más → ▶ Cine**. La cámara se aleja para mostrar Ciudad Siesta. Cuando aparece «¡RIIING!», suena el despertador y tiembla la viñeta. Más adelante, un destello acompaña al golpe «¡PAAAF!».
-2. Abre [¡Ramen relámpago!](https://ianmove.github.io/cbx/leer/?abrir=comics/ramen-relampago.cbx). El choque de palillos suena al entrar en «¡CLAC!». Al llegar al escudo de narutomaki, toca el grito para leer la nota. Cierra la nota y avanza un diálogo para oír «¡BOING!».
+1. Abre [Capitana Cometa contra el Lunes](https://cbx.iaen.es/leer/?abrir=comics/capitana-cometa.cbx). Pulsa **Siguiente** o **▶ Cine**. En pantallas pequeñas, abre **Más → ▶ Cine**. La cámara se aleja para mostrar Ciudad Siesta. Cuando aparece «¡RIIING!», suena el despertador y tiembla la viñeta. Más adelante, un destello acompaña al golpe «¡PAAAF!».
+2. Abre [¡Ramen relámpago!](https://cbx.iaen.es/leer/?abrir=comics/ramen-relampago.cbx). El choque de palillos suena al entrar en «¡CLAC!». Al llegar al escudo de narutomaki, toca el grito para leer la nota. Cierra la nota y avanza un diálogo para oír «¡BOING!».
 3. En **Más → Página** puedes ver la composición completa de Capitana. Prueba **Más → Doble** en Ramen para leer las diagonales de derecha a izquierda. En estas vistas los efectos de sonido de cada página se reproducen en orden.
 
 **Cine y banda sonora.** En **Una bala de agua**, activa **▶ Cine** desde la portada. Deja que la cámara recorra los dieciséis planos sin pulsar **Siguiente**. La música original, *Polvareda*, arranca con los pasos en el desierto. En **El último asalto** también puedes ver el combate de principio a fin en **Cine**. Fíjate en el sonido de la campana cuando aparece «¡TAN!».
@@ -93,7 +93,7 @@ En Linux, **Sonido básico** indica que el lector usa `paplay` para efectos cort
 
 ## En el móvil, la tableta y la web
 
-El [lector web](https://ianmove.github.io/cbx/leer/) permite abrir cómics `.cbx` y `.cbz`, añadir traducciones `.cbxl` y guardar las obras en el dispositivo. Para leer sin conexión, abre primero las obras que quieras guardar. En iPhone y iPad puedes abrir el lector en Safari y usar **Compartir → Añadir a pantalla de inicio**.
+El [lector web](https://cbx.iaen.es/leer/) permite abrir cómics `.cbx` y `.cbz`, añadir traducciones `.cbxl` y guardar las obras en el dispositivo. Para leer sin conexión, abre primero las obras que quieras guardar. En iPhone y iPad puedes abrir el lector en Safari y usar **Compartir → Añadir a pantalla de inicio**.
 
 ### Generar el lector web
 
