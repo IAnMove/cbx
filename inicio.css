@@ -32,10 +32,9 @@ header nav a { padding: 10px 0; text-decoration-thickness: 2px; text-underline-o
 .titular h1 { font-size: clamp(54px, 8.4vw, 108px); }
 .titular p { background: #fff; border: var(--linea); padding: 14px 18px; max-width: 34em; justify-self: start; }
 .caso { grid-row: span 2; background: #10131f; min-height: 420px; display: block; text-decoration: none; }
-.caso img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; position: absolute; inset: 0; transition: transform .5s; }
+.caso img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; position: absolute; inset: 0; transition: transform .5s; }
 .caso:hover img { transform: scale(1.03); }
-.cartela { position: absolute; left: 14px; right: 14px; bottom: 14px; background: #fff; border: var(--linea); padding: 12px 16px; font: 700 19px/1.3 "Comic Neue", sans-serif; }
-.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.trio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .trio a { aspect-ratio: 1; display: block; }
 .trio img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
 .trio a:hover img { transform: scale(1.06); }
@@ -45,6 +44,10 @@ section { padding: clamp(56px, 8vw, 100px) 0 0; }
 
 .quiosco { display: grid; grid-template-columns: repeat(12, 1fr); gap: 30px 22px; }
 .numero { grid-column: span 4; display: flex; flex-direction: column; text-decoration: none; background: #fff; border: var(--linea); transition: transform .15s, box-shadow .15s; }
+@media (min-width:861px) {
+  .estrenos .numero:nth-child(-n+2) { grid-column: span 6; }
+  .estrenos .numero:nth-child(-n+2) img { aspect-ratio: 1.94; }
+}
 .numero > a:first-child { display: flex; flex-direction: column; flex: 1; text-decoration: none; }
 .numero .descarga { padding: 11px 18px; border-top: 2px solid var(--tinta); font-size: 15px; color: var(--mar); }
 .numero .descarga:hover { background: var(--sol); color: var(--tinta); }
@@ -82,18 +85,21 @@ footer a { padding: 6px 0; }
   .numero { grid-column: span 6; }
 }
 @media (min-width: 686px) and (max-width: 950px) {
-  .caso img { object-position: 64% 30%; }
+  .plana { grid-template-columns: 1.25fr 1fr; }
+  .caso img { object-fit: contain; object-position: center; background: #fa3921; }
   .titular { padding: 22px; gap: 18px; }
   .titular .boton { padding-inline: 14px; font-size: 18px; }
 }
 @media (max-width: 685px) {
   .plana { grid-template-columns: 1fr; }
-  .caso { grid-row: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  .caso { grid-row: auto; min-height: 0; aspect-ratio: 2 / 3; }
+  .trio { gap: 5px; }
 }
 @media (max-width: 560px) {
   body { font-size: 17px; }
   .numero { grid-column: 1 / -1; }
   header nav { gap: 2px 14px; font-size: 15px; }
+  header nav a:last-child { display: none; }
   .boton { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

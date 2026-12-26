@@ -1,5 +1,85 @@
 [
  {
+  "archivo": "pdf-arena.cbx",
+  "portada": "pdf-arena.jpg",
+  "titulo": "PDF Arena · El lector más lento",
+  "genero": "Sátira interactiva",
+  "encuadre": "50% 65%",
+  "resumen": "El simcluster de X Tech España busca al lector más rápido del mundo. En la página 42 hay alguien que preferiría que fueras más despacio.",
+  "guia": "En la página 42 puedes pulsar Siguiente para batir el récord o doblar el papel y esperar a que cruce Pliegue.",
+  "vista": "stage",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "traducciones": [],
+  "paginas": 12
+ },
+ {
+  "archivo": "una-bala-de-agua.cbx",
+  "portada": "una-bala-de-agua.jpg",
+  "titulo": "Una bala de agua",
+  "genero": "Western sin palabras",
+  "encuadre": "50% 54%",
+  "resumen": "Un pistolero de hueso, un pájaro muerto de sed y la última nube del desierto. Solo queda un cartucho.",
+  "guia": "Pulsa Cine con el sonido encendido. Fíjate en el reflejo de la nube y escucha cuándo calla la guitarra.",
+  "vista": "stage",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "traducciones": [],
+  "paginas": 9
+ },
+ {
+  "archivo": "ultimo-asalto.cbx",
+  "portada": "ultimo-asalto.jpg",
+  "titulo": "El último asalto",
+  "genero": "Boxeo a dos tintas",
+  "encuadre": "50% 69%",
+  "resumen": "Vera se despide del boxeo en su pueblo. Solo pide que alguien grabe hasta el último segundo.",
+  "guia": "Activa Cine y escucha la campana. Fíjate en la guardia de Vera y en el móvil de su hermano.",
+  "vista": "stage",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "traducciones": [],
+  "paginas": 9
+ },
+ {
+  "archivo": "el-mar-de-arriba.cbx",
+  "portada": "el-mar-de-arriba.jpg",
+  "titulo": "El mar de arriba",
+  "genero": "Fantasía en acuarela",
+  "encuadre": "50% 63%",
+  "resumen": "En Puerto Hondo los barcos pasan sobre los tejados. Camino del cole, a Nela le cae una ballena en el paraguas.",
+  "guia": "Desliza hacia arriba con el sonido encendido o elige Cine en Más.",
+  "vista": "scroll",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "traducciones": [],
+  "paginas": 13
+ },
+ {
+  "archivo": "frecuencia-cero.cbx",
+  "portada": "frecuencia-cero.jpg",
+  "titulo": "Frecuencia cero",
+  "genero": "Ciencia ficción interactiva",
+  "encuadre": "51% 42%",
+  "resumen": "Ana acaba de desenchufar la radio. Al otro lado, su padre lleva cuarenta años intentando llegar a tiempo para su cumpleaños.",
+  "guia": "Escucha el altavoz, explora el armario con la linterna y decide cómo responder. Hay tres finales.",
+  "vista": "stage",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "traducciones": [],
+  "paginas": 16
+ },
+ {
   "archivo": "las-diez-y-diez.cbx",
   "portada": "las-diez-y-diez.jpg",
   "titulo": "Las diez y diez",
