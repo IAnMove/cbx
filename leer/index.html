@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CBX Reader</title>
+  <meta name="description" content="Lector de cómics interactivos .cbx y .cbz. Funciona en el navegador y sin conexión." />
+  <!-- Los minijuegos van en marcos sandbox con su propia política, más estricta. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' https: blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'" />
+  <meta name="theme-color" content="#05070e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CBX Reader" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./app.webmanifest" />
+  <link rel="icon" href="./iconos/192.png" />
+  <link rel="apple-touch-icon" href="./iconos/180.png" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/stage.css" />
+  <link rel="stylesheet" href="./styles/balloons.css" />
+</head>
+<body>
+  <div id="app">
+    <nav id="tabbar" class="tabbar" aria-label="Pestañas de cómics"></nav>
+    <header id="toolbar" class="toolbar hidden"></header>
+    <div id="status-banner" class="status-banner hidden" role="alert"></div>
+    <main class="workspace">
+      <section id="viewport" class="viewport"></section>
+      <aside id="inspector" class="inspector-sidebar hidden"></aside>
+      <div id="popover" class="popover hidden"></div>
+    </main>
+    <footer id="timeline" class="timeline-strip hidden"></footer>
+    <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true"></div>
+    <div id="bilingual-tooltip" class="bilingual-tooltip hidden"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <noscript>El lector necesita JavaScript.</noscript>
+  <script type="module" src="./src/web-library.js"></script>
+  <script type="module" src="./src/app.js"></script>
+  <script>
+    // En la app Android los archivos ya son locales: no hace falta servicio sin conexión.
+    if ("serviceWorker" in navigator && location.hostname !== "cbx.local") {
+      addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

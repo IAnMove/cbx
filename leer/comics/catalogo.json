@@ -1,0 +1,98 @@
+[
+ {
+  "archivo": "las-diez-y-diez.cbx",
+  "portada": "las-diez-y-diez.jpg",
+  "titulo": "Las diez y diez",
+  "genero": "Crimen interactivo",
+  "encuadre": "50% 45%",
+  "resumen": "Han matado a un relojero y el reloj roto miente. El caso lo resuelves tú.",
+  "guia": "Registra la tienda, interroga a tres sospechosos y reconstruye el crimen en el tablero. Hay cuatro finales.",
+  "vista": "stage",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "traducciones": [],
+  "paginas": 25
+ },
+ {
+  "archivo": "planta-menos-siete.cbx",
+  "portada": "planta-menos-siete.jpg",
+  "titulo": "Planta −7",
+  "genero": "Terror en vertical",
+  "encuadre": "50% 28%",
+  "resumen": "El edificio tiene tres sótanos. El ascensor marca el séptimo.",
+  "guia": "Baja en el ascensor. Examina la pared con la linterna antes de decidir a quién dejas entrar.",
+  "vista": "scroll",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "traducciones": [],
+  "paginas": 9
+ },
+ {
+  "archivo": "ramen-relampago.cbx",
+  "portada": "ramen-relampago.jpg",
+  "titulo": "¡Ramen relámpago!",
+  "genero": "Manga de acción",
+  "encuadre": "50% 48%",
+  "resumen": "Queda un solo bol de ramen y dos maestros de los palillos.",
+  "guia": "Escucha el choque de palillos en la tercera viñeta. Para leer de derecha a izquierda, elige «Doble» en «Más».",
+  "vista": "stage",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "traducciones": [],
+  "paginas": 6
+ },
+ {
+  "archivo": "capitana-cometa.cbx",
+  "portada": "capitana-cometa.jpg",
+  "titulo": "Capitana Cometa contra el Lunes",
+  "genero": "Superhéroes retro",
+  "encuadre": "50% 68%",
+  "resumen": "Un villano con cabeza de despertador y una heroína sin desayunar.",
+  "guia": "Avanza viñeta a viñeta o pulsa «Cine». Oirás el golpe justo cuando aparezca el ¡PAAAF! También puedes elegir «Página» en «Más».",
+  "vista": "stage",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "traducciones": [],
+  "paginas": 4
+ },
+ {
+  "archivo": "gato-y-cactus.cbx",
+  "portada": "gato-y-cactus.jpg",
+  "titulo": "Gato y Cactus",
+  "genero": "Tiras de humor",
+  "encuadre": "90% 50%",
+  "resumen": "Un gato que quiere mimos y un cactus que pincha.",
+  "guia": "Seis tiras de tres viñetas. Lee los remates a tu ritmo, viñeta a viñeta o de un vistazo.",
+  "vista": "paged",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "traducciones": [],
+  "paginas": 7
+ },
+ {
+  "archivo": "luz-de-noche.cbx",
+  "portada": "luz-de-noche.jpg",
+  "titulo": "Luz de noche",
+  "genero": "Viñeta a viñeta",
+  "encuadre": "50% 50%",
+  "resumen": "Una farera, una radio y una llamada desde muy arriba.",
+  "guia": "Atiende la llamada del faro y responde a la Luna. Prueba otra vez sin sintonizar la radio.",
+  "vista": "stage",
+  "idiomas": [
+   "es",
+   "en"
+  ],
+  "traducciones": [],
+  "paginas": 1
+ }
+]
