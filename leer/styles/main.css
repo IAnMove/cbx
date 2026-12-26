@@ -898,7 +898,7 @@ body {
 
 /* En pantallas estrechas los botones comparten la fila y pueden pasar
    a otra si coinciden «Ver página», avance y pausa. */
-@media (max-width: 430px) {
+@media (max-width: 500px) {
   .toolbar {
     flex-wrap: wrap;
     justify-content: center;
@@ -911,7 +911,7 @@ body {
     flex: none;
     gap: 4px;
   }
-  #toolbar .toolbar-group .btn {
+  #toolbar .toolbar-group button.btn {
     font-size: 13px;
     padding-inline: 5px;
   }
@@ -923,13 +923,18 @@ body {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .cinema .toolbar-title {
+  .cinema .toolbar:has(#btn-sheet-view) .toolbar-title {
     display: none;
   }
   #btn-sheet-view {
     flex: 1 1 min-content;
     max-width: 120px;
     line-height: 1.15;
+  }
+}
+@media (max-width: 365px) {
+  .cinema .toolbar-title {
+    display: none;
   }
 }
 
