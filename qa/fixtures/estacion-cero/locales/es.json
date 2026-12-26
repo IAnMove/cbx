@@ -1,0 +1,26 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.demo.estacion-cero",
+  "locale": "es",
+  "label": "Español",
+  "direction": "ltr",
+  "strings": {
+    "pagina1": "La llamada",
+    "pagina2": "Un poco de sol",
+    "inicio": "Hace diez años que nadie vive en Estación Cero.",
+    "aviso": "Esta noche llamó a mi puerta.",
+    "radio": "Aquí Inés. ¿Quién anda ahí?",
+    "golpes": "Toc. Toc. Toc.",
+    "grabacion": "Rebobina la grabación. Sigue la cápsula.",
+    "rumbo": "Va directa al invernadero.",
+    "linterna": "Pasa la luz por la mirilla.",
+    "hojas": "Dos hojitas tiemblan bajo el hielo.",
+    "frio": "Le falta el sol. Enciéndelo.",
+    "calentar": "Dar calor",
+    "palabras": "Ya estás en casa.",
+    "espera": "Toc, toc, toc. El brote sigue esperando el sol.",
+    "final": "Seis años después nació la primera manzana.",
+    "partir": "Partirla",
+    "semillas": "Tres pepitas cayeron en mi plato. Toc. Toc. Toc."
+  }
+}

@@ -1,0 +1,24 @@
+[package]
+name = "cbx-reader"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "cbx_reader_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+cbx-core = { path = "../../../crates/cbx-core" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+notify = "6.1"
+http = "1.1"
+dirs = "5.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.10", features = ["v4"] }
+base64 = "0.22"

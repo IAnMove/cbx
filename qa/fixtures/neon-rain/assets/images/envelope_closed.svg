@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <rect width="600" height="450" fill="#1e1b4b"/>
+  <rect x="70" y="90" width="460" height="270" rx="12" fill="#d97706" stroke="#fef3c7" stroke-width="5"/>
+  <polygon points="70,90 300,245 530,90" fill="#b45309" stroke="#fef3c7" stroke-width="4"/>
+  <circle cx="300" cy="245" r="28" fill="#dc2626"/>
+  <text x="300" y="410" text-anchor="middle" fill="#fde68a" font-family="monospace" font-size="24">TOCA PARA ABRIR EL SOBRE</text>
+</svg>

@@ -1,0 +1,19 @@
+[package]
+name = "cbx-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "cbx"
+path = "src/main.rs"
+
+[dependencies]
+cbx-core = { path = "../cbx-core" }
+clap = { version = "4.5", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+tiny_http = "0.12"
+
+[dev-dependencies]
+tempfile = "3.13"

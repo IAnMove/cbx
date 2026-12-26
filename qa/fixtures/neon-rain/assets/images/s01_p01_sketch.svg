@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#f8fafc"/>
+  <g fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="8 6">
+    <line x1="0" y1="0" x2="640" y2="360"/><line x1="1280" y1="0" x2="640" y2="360"/>
+    <line x1="0" y1="720" x2="640" y2="360"/><line x1="1280" y1="720" x2="640" y2="360"/>
+    <circle cx="640" cy="360" r="14"/>
+  </g>
+  <g fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round">
+    <polygon points="0,0 440,120 440,560 0,720"/>
+    <polygon points="1280,0 820,120 820,560 1280,720"/>
+    <rect x="440" y="120" width="380" height="440"/>
+    <rect x="570" y="340" width="120" height="220"/>
+    <rect x="330" y="160" width="10" height="420"/>
+  </g>
+  <text x="40" y="685" fill="#2563eb" font-family="monospace" font-size="24">DIRECTOR'S CUT — BLUE PENCIL LAYOUT / PERSPECTIVE GRID</text>
+</svg>

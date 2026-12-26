@@ -1,0 +1,40 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.gato-y-cactus",
+ "locale": "en",
+ "label": "English",
+ "metadata": {
+  "title": "Cat and Cactus"
+ },
+ "strings": {
+  "tit": "Cat and Cactus",
+  "sub": "Six strips and a coffee",
+  "titulo.portada": "Cat and Cactus",
+  "a1": "I need a hug.",
+  "a2": "I wouldn’t.",
+  "a3": "Ouch!",
+  "a4": "Worth it.",
+  "titulo.abrazo": "The hug",
+  "r1": "Watering day!",
+  "r2": "You watered me in March.",
+  "r3": "It’s October.",
+  "r4": "I need space.",
+  "titulo.riego": "Watering day",
+  "h1": "Hi! I need light, mist, cuddles and a little Mozart.",
+  "h2": "A new record.",
+  "titulo.helecho": "The new guy",
+  "s1": "My chair’s here!",
+  "s2": "It’s perfect.",
+  "s3": "So is mine.",
+  "titulo.sillon": "The armchair",
+  "e1": "Do the stars watch us?",
+  "e2": "They’ve got better things to do.",
+  "e3": "Shh… Here comes the bit with the box.",
+  "titulo.estrellas": "The stars",
+  "f1": "You grew a flower!",
+  "f2": "Not a word.",
+  "f3": "Now we match.",
+  "titulo.flor": "The flower"
+ }
+}

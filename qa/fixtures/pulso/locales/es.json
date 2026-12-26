@@ -1,0 +1,33 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.demo.pulso",
+  "locale": "es",
+  "label": "Español",
+  "direction": "ltr",
+  "strings": {
+    "taller": "El taller",
+    "mecanismo": "Tres latidos",
+    "final": "El silbido",
+    "inicio": "Mi abuelo me dejó un juguete sin terminar.",
+    "segunda_vuelta": "Cuando el abuelo silbaba, esperaba mi respuesta.",
+    "bajar": "Bajo la chapa, un corazón.",
+    "abrir": "Abrir",
+    "latir": "Latir 1/3",
+    "segundo": "Latir 2/3",
+    "tercero": "Latir 3/3",
+    "despertar": "Despertar",
+    "repetir": "Repetir",
+    "tres": "Toca el corazón tres veces.",
+    "dos": "¡Toc! Una luz. Faltan dos.",
+    "uno": "¡Toc! Dos luces. Una más.",
+    "listo": "¡Toc! Ya late por sí solo.",
+    "ayuda": "Aún duerme. Abre el pecho para darle los latidos que faltan.",
+    "recuerdo": "Y volví a oír el silbido del abuelo.",
+    "respuesta": "Esta vez le contesté silbando.",
+    "canto": {
+      "text": "¡Pío!",
+      "altAsset": "assets/images/pio.svg",
+      "note": "El pájaro imita el silbido del abuelo."
+    }
+  }
+}

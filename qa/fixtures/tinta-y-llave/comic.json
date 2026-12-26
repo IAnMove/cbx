@@ -1,0 +1,587 @@
+{
+  "$schema": "../../../schemas/cbx.schema.json",
+  "cbxVersion": "1.0",
+  "id": "org.cbx.demo.tinta-y-llave",
+  "metadata": {
+    "title": "Tinta y llave",
+    "summary": "Una mañana que no llega, una carta de lacre y una biblioteca que guarda un sol. Elige dónde amanece.",
+    "genres": [
+      "fantasía",
+      "misterio"
+    ],
+    "coverAsset": "assets/images/01-guardia.svg"
+  },
+  "reading": {
+    "direction": "ltr",
+    "defaultView": "paged",
+    "defaultLocale": "es",
+    "locales": [
+      "es",
+      "en"
+    ],
+    "pageAspectRatio": "4:3"
+  },
+  "initialState": {
+    "pista": false,
+    "abierto": false,
+    "final": "pendiente",
+    "llave": false
+  },
+  "pages": [
+    {
+      "id": "hoja_guardia",
+      "titleKey": "titulo.guardia",
+      "template": "splash",
+      "margin": 0,
+      "gutter": 0,
+      "atmosphere": {
+        "ambilight": "#193549"
+      },
+      "panels": [
+        {
+          "id": "guardia",
+          "slot": 0,
+          "aspectRatio": "4:3",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "fondo_guardia",
+              "type": "image",
+              "src": "assets/images/01-guardia.svg"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "guardia.inicio",
+              "textKey": "guardia.inicio",
+              "kind": "caption",
+              "rect": {
+                "x": 5,
+                "y": 6,
+                "w": 39,
+                "h": 24
+              },
+              "style": {
+                "bgColor": "#fff1cd",
+                "textColor": "#23142b",
+                "borderColor": "#6d3c28",
+                "align": "center",
+                "minFontSize": 11,
+                "maxFontSize": 24
+              },
+              "condition": {
+                "var": "llave",
+                "op": "eq",
+                "value": false
+              }
+            },
+            {
+              "id": "guardia.llave",
+              "textKey": "guardia.llave",
+              "kind": "caption",
+              "rect": {
+                "x": 5,
+                "y": 6,
+                "w": 39,
+                "h": 24
+              },
+              "style": {
+                "bgColor": "#fff1cd",
+                "textColor": "#23142b",
+                "borderColor": "#6d3c28",
+                "align": "center",
+                "minFontSize": 11,
+                "maxFontSize": 24
+              },
+              "condition": {
+                "var": "llave",
+                "op": "eq",
+                "value": true
+              }
+            },
+            {
+              "id": "guardia.buho",
+              "textKey": "guardia.buho",
+              "kind": "speech",
+              "rect": {
+                "x": 29,
+                "y": 79,
+                "w": 67,
+                "h": 17
+              },
+              "style": {
+                "bgColor": "#fff1cd",
+                "textColor": "#23142b",
+                "borderColor": "#6d3c28",
+                "align": "center",
+                "minFontSize": 11,
+                "maxFontSize": 24
+              },
+              "speaker": "Tinta",
+              "tailTip": [
+                59,
+                47
+              ],
+              "trigger": "step",
+              "stepIndex": 1
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "buscar_llave",
+              "shape": "rect",
+              "rect": {
+                "x": 21,
+                "y": 32,
+                "w": 20,
+                "h": 36
+              },
+              "visual": "pulse",
+              "glowColor": "#ffda8b",
+              "labelKey": "buscar_llave",
+              "condition": {
+                "var": "llave",
+                "op": "eq",
+                "value": false
+              },
+              "actions": [
+                {
+                  "type": "set",
+                  "var": "llave",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hoja_carta",
+      "titleKey": "titulo.carta",
+      "template": "splash",
+      "margin": 0,
+      "gutter": 0,
+      "atmosphere": {
+        "ambilight": "#193549"
+      },
+      "panels": [
+        {
+          "id": "carta",
+          "slot": 0,
+          "aspectRatio": "4:3",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "biblioteca",
+              "type": "image",
+              "src": "assets/images/02-carta.svg"
+            },
+            {
+              "id": "carta",
+              "type": "interactive_popup",
+              "mechanic": "flap",
+              "src": "assets/images/cerrada.svg",
+              "openSrc": "assets/images/abierta.svg",
+              "rect": {
+                "x": 15,
+                "y": 46,
+                "w": 70,
+                "h": 49
+              },
+              "onCompleteActions": [
+                {
+                  "type": "set",
+                  "var": "pista",
+                  "value": true
+                }
+              ]
+            }
+          ],
+          "balloons": [
+            {
+              "id": "carta.cerrada",
+              "textKey": "carta.cerrada",
+              "kind": "caption",
+              "rect": {
+                "x": 5,
+                "y": 6,
+                "w": 38,
+                "h": 29
+              },
+              "style": {
+                "bgColor": "#fff1cd",
+                "textColor": "#23142b",
+                "borderColor": "#6d3c28",
+                "align": "center",
+                "minFontSize": 11,
+                "maxFontSize": 24
+              },
+              "condition": {
+                "var": "pista",
+                "op": "eq",
+                "value": false
+              }
+            },
+            {
+              "id": "carta.abierta",
+              "textKey": "carta.abierta",
+              "kind": "caption",
+              "rect": {
+                "x": 5,
+                "y": 6,
+                "w": 38,
+                "h": 29
+              },
+              "style": {
+                "bgColor": "#fff1cd",
+                "textColor": "#23142b",
+                "borderColor": "#6d3c28",
+                "align": "center",
+                "minFontSize": 11,
+                "maxFontSize": 24
+              },
+              "condition": {
+                "var": "pista",
+                "op": "eq",
+                "value": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hoja_cierre",
+      "titleKey": "titulo.cierre",
+      "template": "splash",
+      "margin": 0,
+      "gutter": 0,
+      "atmosphere": {
+        "ambilight": "#642439"
+      },
+      "panels": [
+        {
+          "id": "cierre",
+          "slot": 0,
+          "aspectRatio": "4:3",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "tomo",
+              "type": "image",
+              "src": "assets/images/03-cierre.svg"
+            },
+            {
+              "id": "astros",
+              "type": "widget",
+              "entry": "assets/widgets/astros/index.html",
+              "poster": "assets/images/postergame.svg",
+              "allowedStateKeys": [
+                "abierto",
+                "pista"
+              ],
+              "rect": {
+                "x": 13,
+                "y": 14,
+                "w": 74,
+                "h": 44
+              },
+              "params": {}
+            }
+          ],
+          "balloons": [],
+          "choices": {
+            "promptKey": "cerrojo",
+            "options": [
+              {
+                "id": "leer",
+                "labelKey": "leer",
+                "condition": {
+                  "var": "abierto",
+                  "op": "eq",
+                  "value": true
+                },
+                "goto": "libro"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoja_libro",
+      "titleKey": "titulo.libro",
+      "template": "splash",
+      "margin": 0,
+      "gutter": 0,
+      "atmosphere": {
+        "ambilight": "#743f28"
+      },
+      "panels": [
+        {
+          "id": "libro",
+          "slot": 0,
+          "aspectRatio": "4:3",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "fondo_libro",
+              "type": "image",
+              "src": "assets/images/04-libro.svg"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "libro.voz",
+              "textKey": "libro.voz",
+              "kind": "speech",
+              "rect": {
+                "x": 12,
+                "y": 5,
+                "w": 76,
+                "h": 20
+              },
+              "style": {
+                "bgColor": "#fff1cd",
+                "textColor": "#23142b",
+                "borderColor": "#6d3c28",
+                "align": "center",
+                "minFontSize": 11,
+                "maxFontSize": 24
+              },
+              "speaker": "Sol",
+              "tailTip": [
+                49,
+                34
+              ],
+              "condition": {
+                "var": "llave",
+                "op": "eq",
+                "value": false
+              }
+            },
+            {
+              "id": "libro.llave",
+              "textKey": "libro.llave",
+              "kind": "speech",
+              "rect": {
+                "x": 12,
+                "y": 5,
+                "w": 76,
+                "h": 20
+              },
+              "style": {
+                "bgColor": "#fff1cd",
+                "textColor": "#23142b",
+                "borderColor": "#6d3c28",
+                "align": "center",
+                "minFontSize": 11,
+                "maxFontSize": 24
+              },
+              "speaker": "Sol",
+              "tailTip": [
+                49,
+                34
+              ],
+              "condition": {
+                "var": "llave",
+                "op": "eq",
+                "value": true
+              }
+            }
+          ],
+          "choices": {
+            "promptKey": "decision",
+            "options": [
+              {
+                "id": "elegir_cielo",
+                "labelKey": "volar",
+                "actions": [
+                  {
+                    "type": "set",
+                    "var": "final",
+                    "value": "cielo"
+                  }
+                ],
+                "goto": "cielo"
+              },
+              {
+                "id": "elegir_paginas",
+                "labelKey": "quedarse",
+                "actions": [
+                  {
+                    "type": "set",
+                    "var": "final",
+                    "value": "paginas"
+                  }
+                ],
+                "goto": "paginas"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoja_cielo",
+      "titleKey": "titulo.cielo",
+      "template": "splash",
+      "margin": 0,
+      "gutter": 0,
+      "atmosphere": {
+        "ambilight": "#bb563e"
+      },
+      "panels": [
+        {
+          "id": "cielo",
+          "slot": 0,
+          "aspectRatio": "4:3",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "fondo_cielo",
+              "type": "image",
+              "src": "assets/images/05-cielo.svg"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "fin.aire",
+              "textKey": "fin.aire",
+              "kind": "caption",
+              "rect": {
+                "x": 10,
+                "y": 5,
+                "w": 80,
+                "h": 20
+              },
+              "style": {
+                "bgColor": "#fff1cd",
+                "textColor": "#23142b",
+                "borderColor": "#6d3c28",
+                "align": "center",
+                "minFontSize": 11,
+                "maxFontSize": 24
+              },
+              "condition": {
+                "var": "llave",
+                "op": "eq",
+                "value": false
+              }
+            },
+            {
+              "id": "fin.aire_llave",
+              "textKey": "fin.aire_llave",
+              "kind": "caption",
+              "rect": {
+                "x": 10,
+                "y": 5,
+                "w": 80,
+                "h": 20
+              },
+              "style": {
+                "bgColor": "#fff1cd",
+                "textColor": "#23142b",
+                "borderColor": "#6d3c28",
+                "align": "center",
+                "minFontSize": 11,
+                "maxFontSize": 24
+              },
+              "condition": {
+                "var": "llave",
+                "op": "eq",
+                "value": true
+              }
+            }
+          ],
+          "condition": {
+            "var": "final",
+            "op": "eq",
+            "value": "cielo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hoja_paginas",
+      "titleKey": "titulo.paginas",
+      "template": "splash",
+      "margin": 0,
+      "gutter": 0,
+      "atmosphere": {
+        "ambilight": "#1c473d"
+      },
+      "panels": [
+        {
+          "id": "paginas",
+          "slot": 0,
+          "aspectRatio": "4:3",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "fondo_paginas",
+              "type": "image",
+              "src": "assets/images/06-paginas.svg"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "fin.tinta",
+              "textKey": "fin.tinta",
+              "kind": "caption",
+              "rect": {
+                "x": 8,
+                "y": 5,
+                "w": 84,
+                "h": 20
+              },
+              "style": {
+                "bgColor": "#fff1cd",
+                "textColor": "#23142b",
+                "borderColor": "#6d3c28",
+                "align": "center",
+                "minFontSize": 11,
+                "maxFontSize": 24
+              },
+              "condition": {
+                "var": "llave",
+                "op": "eq",
+                "value": false
+              }
+            },
+            {
+              "id": "fin.tinta_llave",
+              "textKey": "fin.tinta_llave",
+              "kind": "caption",
+              "rect": {
+                "x": 8,
+                "y": 5,
+                "w": 84,
+                "h": 20
+              },
+              "style": {
+                "bgColor": "#fff1cd",
+                "textColor": "#23142b",
+                "borderColor": "#6d3c28",
+                "align": "center",
+                "minFontSize": 11,
+                "maxFontSize": 24
+              },
+              "condition": {
+                "var": "llave",
+                "op": "eq",
+                "value": true
+              }
+            }
+          ],
+          "condition": {
+            "var": "final",
+            "op": "eq",
+            "value": "paginas"
+          }
+        }
+      ]
+    }
+  ]
+}

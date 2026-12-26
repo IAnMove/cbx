@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#fefce8"/>
+  <g fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="6 5">
+    <circle cx="320" cy="310" r="88"/><line x1="320" y1="220" x2="320" y2="400"/><line x1="232" y1="310" x2="408" y2="310"/>
+    <circle cx="985" cy="345" r="76"/><line x1="985" y1="265" x2="985" y2="425"/>
+  </g>
+  <g fill="none" stroke="#0f172a" stroke-width="3">
+    <path d="M160 720 L210 420 L430 420 L480 720"/>
+    <path d="M840 720 L885 450 L1080 450 L1130 720"/>
+    <polyline points="820,0 760,180 830,185 730,390"/>
+  </g>
+  <text x="40" y="685" fill="#1d4ed8" font-family="monospace" font-size="24">DIRECTOR'S CUT — CHARACTER CONSTRUCTION SKETCH</text>
+</svg>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBX Reader — Comic Book Extended</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/stage.css" />
+  <link rel="stylesheet" href="./styles/balloons.css" />
+</head>
+<body>
+  <div id="app">
+    <nav id="tabbar" class="tabbar" aria-label="Pestañas de cómics"></nav>
+    <header id="toolbar" class="toolbar hidden"></header>
+    <div id="status-banner" class="status-banner hidden" role="alert"></div>
+    <main class="workspace">
+      <section id="viewport" class="viewport"></section>
+      <aside id="inspector" class="inspector-sidebar hidden"></aside>
+      <div id="popover" class="popover hidden"></div>
+    </main>
+    <footer id="timeline" class="timeline-strip hidden"></footer>
+    <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true"></div>
+    <div id="bilingual-tooltip" class="bilingual-tooltip hidden"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

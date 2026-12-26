@@ -1,0 +1,12 @@
+Use the built-in image_gen tool exactly once to make this image, at the highest quality and largest landscape size available. Do not use subagents, do not write code. After generating, copy the resulting PNG to ./reparto.png in the current directory and finish.
+
+PROMPT:
+Character model sheet for a premium European graphic novel (Franco-Belgian noir album quality), 1934 Art Deco detective story. Landscape 3:2. Masterful confident hand-inked brush line with varied weight, rich spotted blacks, painterly gouache and watercolour colouring, subtle paper grain, dramatic warm amber key light against petrol-blue shadow. Realistic adult proportions, distinctive highly expressive faces, period-accurate clothing. NOT vector art, NOT flat cartoon, NOT 3D, NOT anime, NOT photo.
+Six original characters standing in a row, three-quarter length, evenly spaced, clearly separated, plain warm grey-cream paper background, all faces fully visible:
+1. VERA, police inspector, about 38, brown olive skin, chin-length sharp black bob, crimson felt fedora with black band, camel trench coat, white shirt, narrow crimson tie, sharp tired intelligent dark eyes, strong nose, dark red lips.
+2. OLMO, police sergeant, about 52, big heavy man, thick chestnut walrus moustache, ruddy skin, navy police greatcoat with two rows of brass buttons, navy peaked cap.
+3. CLARA, 26, the victim's niece, long wavy copper-red hair, freckles, pale skin, green eyes, emerald green wool dress with wide neckline, thin gold chain with a small gold pendant, worried.
+4. ELSA, wealthy collector, about 65, silver hair in a high elegant bun, sharp cheekbones, small beauty mark beside the mouth, three-strand pearl necklace, turquoise drop earrings, burgundy velvet gown, dark plum fur stole, haughty half smile.
+5. BRUNO, apprentice watchmaker, 24, lean, messy brown curls under a brown flat cap with a watchmaker's brass loupe strapped on it, light freckles, white shirt with rolled sleeves, brown waistcoat with watch chain, small navy bow tie, oil-stained fingers, charming but guarded.
+6. AURELIO, old watchmaker, about 72, bald crown with white side hair, full white beard, round gold spectacles, mauve-plum jacket over brown waistcoat, kind.
+No text, no letters, no labels, no numbers, no watermark, no signature.

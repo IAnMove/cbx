@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CBX Reader",
+  "version": "0.1.0",
+  "identifier": "org.cbx.reader",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "CBX Reader",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 360,
+        "minHeight": 540,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' cbx: http://cbx.localhost; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: cbx: http://cbx.localhost; media-src 'self' blob: cbx: http://cbx.localhost; font-src 'self' data: cbx: http://cbx.localhost; frame-src 'self' cbx: http://cbx.localhost; connect-src 'self' cbx: http://cbx.localhost;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/icon.png"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["cbx"],
+        "mimeType": "application/vnd.cbx+zip",
+        "description": "Comic Book Extended"
+      },
+      {
+        "ext": ["cbxl"],
+        "mimeType": "application/vnd.cbxl+zip",
+        "description": "CBX Locale Pack"
+      },
+      {
+        "ext": ["cbz"],
+        "mimeType": "application/vnd.comicbook+zip",
+        "description": "Comic Book Archive"
+      }
+    ]
+  }
+}

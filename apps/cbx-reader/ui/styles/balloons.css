@@ -1,0 +1,279 @@
+/* Hotspots & Glowing Interactive Characters */
+.cbx-hotspot {
+  position: absolute;
+  z-index: 26;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.cbx-hotspot.visual-glow {
+  border-radius: 14px;
+  box-shadow: 0 0 18px 4px var(--glow-color, #38bdf8), inset 0 0 14px var(--glow-color, #38bdf8);
+  animation: hotspotGlow 2.1s ease-in-out infinite;
+}
+
+.cbx-hotspot.visual-pulse::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 99px;
+  border: 3px solid var(--glow-color, #38bdf8);
+  animation: hotspotPulse 1.6s ease-out infinite;
+}
+
+.cbx-hotspot.visual-outline {
+  border: 2px solid var(--glow-color, #38bdf8);
+  border-radius: 10px;
+  box-shadow: 0 0 12px var(--glow-color, #38bdf8);
+}
+
+.layer-glow-active img {
+  animation: layerDropGlow 2s ease-in-out infinite;
+}
+
+@keyframes hotspotGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes layerDropGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px var(--glow-color, #38bdf8));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px var(--glow-color, #38bdf8)) brightness(1.12);
+  }
+}
+
+@keyframes hotspotPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.1);
+    opacity: 0;
+  }
+}
+
+.hotspot-pill {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(9, 13, 24, 0.88);
+  color: #e0f2fe;
+  border: 1px solid var(--glow-color, #38bdf8);
+  border-radius: 99px;
+  padding: 2px 8px;
+  font-size: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Balloons Overlay */
+.balloons-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  pointer-events: none;
+}
+
+.cbx-balloon {
+  position: absolute;
+  pointer-events: auto;
+  user-select: text;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  transform-origin: center center;
+}
+
+.cbx-balloon-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cbx-balloon-text {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 84%;
+  overflow: hidden;
+  font-family: var(--font-comic);
+  font-weight: 700;
+  line-height: 1.16;
+  color: #0f172a;
+  text-align: center;
+  text-wrap: balance;
+  word-wrap: break-word;
+}
+
+.cbx-balloon.kind-art_region .cbx-balloon-text {
+  line-height: 1.1;
+}
+
+.cbx-balloon.kind-caption .cbx-balloon-text {
+  color: #0f172a;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.24;
+}
+
+.cbx-balloon.kind-sfx .cbx-balloon-text {
+  overflow: visible;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.17em var(--sfx-outline, #0f172a);
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  filter: drop-shadow(0.05em 0.06em 0 var(--sfx-depth, rgba(2, 6, 23, 0.6)));
+}
+
+.cbx-balloon.kind-whisper .cbx-balloon-text {
+  font-style: italic;
+  color: #1e293b;
+}
+
+/* Expressive Micro-Effects (bounded duration to avoid continuous visual fatigue) */
+.cbx-balloon.effect-tremble {
+  animation: balloonTremble 0.22s 4;
+}
+
+.cbx-balloon.effect-pulse {
+  animation: balloonPulse 1.6s ease-in-out 2;
+}
+
+.cbx-balloon.effect-slam {
+  animation: balloonSlam 0.42s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.balloon-expand-btn {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  z-index: 4;
+  border: 1px solid #0f172a;
+  background: #38bdf8;
+  color: #020617;
+  font-size: 9px;
+  font-weight: 800;
+  border-radius: 4px;
+  padding: 1px 5px;
+  cursor: pointer;
+}
+
+@keyframes balloonTremble {
+  0% { translate: 0 0; }
+  25% { translate: -3px 2px; }
+  50% { translate: 3px -2px; }
+  75% { translate: -2px -2px; }
+  100% { translate: 0 0; }
+}
+
+@keyframes balloonPulse {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.06; }
+}
+
+/* `rotate` y `scale` van aparte de `transform`: el efecto conserva la inclinación del rótulo. */
+@keyframes balloonSlam {
+  0% { scale: 2.1; opacity: 0; }
+  55% { scale: 0.92; opacity: 1; }
+  78% { scale: 1.05; }
+  100% { scale: 1; opacity: 1; }
+}
+
+@keyframes balloonIn {
+  0% { scale: 0.7; opacity: 0; }
+  100% { scale: 1; opacity: 1; }
+}
+.balloons-layer .cbx-balloon.just-in { animation: balloonIn 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.25); }
+
+/* Bilingual Peek Floating Card */
+.bilingual-tooltip {
+  position: fixed;
+  z-index: 95;
+  max-width: 340px;
+  background: rgba(9, 13, 24, 0.96);
+  border: 1px solid var(--accent-pink);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #f8fafc;
+  font-size: 13px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.bilingual-tooltip .lang-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--accent-pink);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.bilingual-tooltip .translator-note {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #94a3b8;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  padding-top: 4px;
+}
+
+
+
+.cbx-hotspot.polygon .hotspot-pill {
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  white-space: normal;
+  width: max-content;
+  max-width: 76%;
+  line-height: 1.15;
+  padding: 3px 6px;
+}
+.cbx-balloon[role=button] { cursor: zoom-in; }
+.cbx-balloon[role=button]:focus-visible,
+.cbx-hotspot:focus-visible,
+.scrub-overlay:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px #051020;
+}
+.cbx-balloon.overflows::after {
+  content: "＋";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  border-radius: 50%;
+  background: #10233c;
+  color: #fff;
+  padding: 0 3px;
+  font: bold 14px/20px system-ui;
+  z-index: 3;
+}
+.readable-dialogue { display: grid; gap: 8px; overflow-wrap: anywhere; }
+.readable-dialogue p { margin: 0; font-size: clamp(20px, 4vw, 25px); line-height: 1.45; }
+.readable-dialogue strong { margin-top: 8px; font-size: 13px; color: var(--accent); }
+.readable-dialogue aside { padding-top: 10px; border-top: 1px solid var(--border-subtle); color: #cbd5e1; line-height: 1.55; }
+.bilingual-tooltip { max-width: min(340px, calc(100vw - 24px)); }

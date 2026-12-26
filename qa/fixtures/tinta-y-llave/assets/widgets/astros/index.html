@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El sello del alba</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;background:radial-gradient(ellipse at 50% 30%,#34203d,#140f29 85%);color:#fff4c9;border:2px solid #ffc669;border-radius:4vmin;display:grid;grid-template-rows:minmax(1.2em,23%) minmax(42px,51%) minmax(1.2em,26%);font:600 clamp(11px,min(7vh,4.15vw),24px)/1.12 system-ui;text-align:center;padding:1vh 2vw;}
+#hint,output{align-self:center}
+output{color:#8df9df}
+main{display:flex;justify-content:center;gap:4vw}
+button{color:inherit;border:2px solid #ca975f;background:linear-gradient(#2c3050,#29203f);border-radius:8vmin;width:29%;min-width:0;padding:1px;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;cursor:pointer;touch-action:manipulation}
+button:hover,button:focus-visible{outline:2px solid #fff4bf;outline-offset:2px}
+button[aria-pressed=true]{background:#145a57;border-color:#76dfcc}
+button:active{background:#734053}
+svg{height:54%;width:80%;min-height:0}
+.success{background:#145a57;color:#fff4c9;border-radius:20px}
+button[aria-disabled=true]{cursor:default}
+button span{white-space:nowrap;font-size:.95em}
+@media (max-height:120px){button{gap:1px}button span{font-size:10px}}
+@media (max-width:220px){main{gap:2vw}button{width:32%}button span{font-size:9px}}
+</style>
+<body>
+<div id="hint">Toca los tres astros en orden.</div>
+<main aria-labelledby="hint"><button type="button" aria-pressed="false" data-astro="2"><svg viewBox="-58 -58 116 116" aria-hidden="true"><g transform="translate(0 0) rotate(0) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><g transform="translate(0 0) rotate(30) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><g transform="translate(0 0) rotate(60) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><g transform="translate(0 0) rotate(90) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><g transform="translate(0 0) rotate(120) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><g transform="translate(0 0) rotate(150) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><g transform="translate(0 0) rotate(180) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><g transform="translate(0 0) rotate(210) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><g transform="translate(0 0) rotate(240) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><g transform="translate(0 0) rotate(270) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><g transform="translate(0 0) rotate(300) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><g transform="translate(0 0) rotate(330) scale(1)"><path d="M-6 -33L0 -53L6 -33Z" fill="#efbb67" stroke="none" stroke-width="1"/></g><circle cx="0" cy="0" r="27" fill="#fff2bf" stroke="none" stroke-width="1"/></svg><span>Sol</span></button>
+<button type="button" aria-pressed="false" data-astro="0"><svg viewBox="-58 -58 116 116" aria-hidden="true"><path d="M24 -36 A45 45 0 1 0 41 23 A44 44 0 0 1 24 -36" fill="#fff2bf" stroke="none" stroke-width="1"/><g transform="translate(23 -13) rotate(0) scale(0.85)"><path d="M0 -25 Q2 -2 17 0 Q2 2 0 25 Q-2 2 -17 0 Q-2 -2 0 -25" fill="#fff2bf" stroke="none" stroke-width="1"/></g></svg><span>Luna</span></button>
+<button type="button" aria-pressed="false" data-astro="1"><svg viewBox="-58 -58 116 116" aria-hidden="true"><path d="M0 -52L14 -16L50 -15L22 9L32 46L0 25L-32 46L-22 9L-50 -15L-14 -16Z" fill="#fff2bf" stroke="none" stroke-width="1"/></svg><span>Estrella</span></button></main>
+<output aria-live="polite">La carta guarda el orden.</output>
+<script>
+const controls = [...document.querySelectorAll("button")];
+const statusLine = document.querySelector("output");
+const heading = document.getElementById("hint");
+let strings = {}, count = 0, hasLetter = false;
+const t = name => strings["widget." + name] || "";
+const tell = (type,payload) => parent.postMessage({cbxBridge:"1.0",type:"cbx:"+type,payload},"*");
+function draw(message) {
+  controls.forEach(button => {
+    const n = Number(button.dataset.astro);
+    const chosen = n < count;
+    button.setAttribute("aria-pressed", String(chosen));
+    button.setAttribute("aria-disabled", String(count === 3));
+    button.querySelector("span").textContent = (chosen ? (n + 1) + " · " : "") + t(n);
+  });
+  statusLine.classList.toggle("success", count === 3);
+  statusLine.textContent = message;
+}
+window.addEventListener("message", ev => {
+  if (ev.source !== parent || ev.data?.type !== "cbx:init" || ev.data.cbxBridge !== "1.0") return;
+  const {strings:pack, locale, state} = ev.data.payload;
+  strings = pack;
+  document.documentElement.lang = locale;
+  document.title = t("title");
+  heading.textContent = t("order");
+  hasLetter = state.pista === true;
+  count = state.abierto === true ? 3 : 0;
+  draw(count === 3 ? t("done") : t(hasLetter ? "hint" : "night"));
+});
+controls.forEach((button,index) => {
+  button.addEventListener("keydown", event => {
+    const delta = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1}[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    controls[(index + delta + controls.length) % controls.length].focus();
+  });
+  button.addEventListener("click", () => {
+    if (!t("order") || count >= 3) return;
+    const picked = Number(button.dataset.astro);
+    if (picked < count) return draw(t("repeat"));
+    if (picked !== count) return draw(t("retry").replace("{astro}", t(count)));
+    count++;
+    if (count < 3) return draw(hasLetter ? t("hint") : t("progress").replace("{n}", count));
+    draw(t("done"));
+    tell("haptic",{pattern:"light_tap"});
+    tell("set_state",{key:"abierto",value:true});
+    tell("complete",{});
+  });
+});
+</script>
+</body>
+</html>

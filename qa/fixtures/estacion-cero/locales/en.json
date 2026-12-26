@@ -1,0 +1,31 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.demo.estacion-cero",
+  "locale": "en",
+  "label": "English",
+  "direction": "ltr",
+  "metadata": {
+    "title": "Station Zero",
+    "subtitle": "Three knocks in the void",
+    "summary": "Three knocks on Inés’s radio. The signal comes from an empty station. Rewind the footage and look beneath the ice."
+  },
+  "strings": {
+    "pagina1": "The call",
+    "pagina2": "A little sunshine",
+    "inicio": "No one’s lived on Station Zero for ten years.",
+    "aviso": "Tonight it knocked on my door.",
+    "radio": "Inés here. Who’s there?",
+    "golpes": "Tap. Tap. Tap.",
+    "grabacion": "Rewind the footage. Follow the capsule.",
+    "rumbo": "Straight for the greenhouse.",
+    "linterna": "Shine a light on the porthole.",
+    "hojas": "Two tiny leaves tremble under the ice.",
+    "frio": "It needs sunlight. Switch it on.",
+    "calentar": "Warm up",
+    "palabras": "You’re home now.",
+    "espera": "Tap, tap, tap. The seedling is still waiting for the sun.",
+    "final": "Six years later, our first apple.",
+    "partir": "Slice it",
+    "semillas": "Three pips fell onto my plate. Tap. Tap. Tap."
+  }
+}

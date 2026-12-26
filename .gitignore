@@ -1,0 +1,30 @@
+# Rust / Cargo build outputs
+/target/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.bak
+*.tmp
+*.orig
+*.corrupt.*.bin
+*.lock
+!Cargo.lock
+
+# Local temporary scratch directories
+/tmp/
+.cbx-tmp/
+/publicacion/
+/dist/web/
+/dist/demos.html
+/dist/*.apk
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.keystore
+*.jks
+*.pem
+local.properties

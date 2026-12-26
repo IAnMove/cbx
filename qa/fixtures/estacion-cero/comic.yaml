@@ -1,0 +1,270 @@
+$schema: "../../../schemas/cbx.schema.json"
+cbxVersion: "1.0"
+id: "org.cbx.demo.estacion-cero"
+metadata:
+  title: "Estación Cero"
+  subtitle: "Tres golpes en el vacío"
+  summary: "Tres golpes en la radio de Inés. La señal viene de una estación vacía. Recorre la grabación y busca bajo el hielo."
+  genres: ["ciencia ficción", "aventura"]
+  coverAsset: "assets/images/portada.svg"
+reading:
+  direction: ltr
+  defaultView: stage
+  defaultLocale: es
+  locales: ["es", "en"]
+  pageAspectRatio: "32:49"
+initialState:
+  calor: false
+  cosechada: false
+audioTracks:
+  - id: motores
+    src: "assets/audio/orbita.wav"
+    kind: ambient
+    loop: true
+    volume: 0.43
+    fadeInMs: 850
+    fadeOutMs: 1200
+    range: { from: orbital, to: rescate }
+pages:
+  - id: llamada
+    titleKey: "pagina1"
+    template: custom
+    margin: 0
+    gutter: 0
+    background: "#0a1429"
+    atmosphere: { ambilight: "#134c66" }
+    panels:
+      - id: orbital
+        aspectRatio: "2:1"
+        reveal: cut
+        frame:
+          rect: { x: 1, y: 1, w: 98, h: 32 }
+          border: { style: none, width: 0 }
+        layers:
+          - id: cielo
+            type: image
+            src: assets/images/orbita.svg
+            altSrc: { sketch: assets/images/orbita-boceto.svg, inks: assets/images/orbita-tinta.svg }
+            parallaxDepth: -0.5
+          - id: estacion
+            type: image
+            src: assets/images/anillo.svg
+            altSrc: { sketch: assets/images/anillo-boceto.svg, inks: assets/images/anillo-tinta.svg }
+            parallaxDepth: 0.76
+        balloons:
+          - id: apertura
+            textKey: "inicio"
+            kind: caption
+            rect: { x: 4, y: 6, w: 42, h: 28 }
+            style: { bgColor: "#fff1cb", maxFontSize: 33 }
+          - id: aviso
+            textKey: "aviso"
+            kind: caption
+            rect: { x: 5, y: 68, w: 42, h: 23 }
+            style: { bgColor: "#baf4e6", maxFontSize: 26 }
+      - id: radio
+        aspectRatio: "2:1"
+        reveal: cut
+        atmosphere: { ambilight: "#27586e", haptics: light_tap }
+        frame:
+          rect: { x: 1, y: 34, w: 98, h: 32 }
+          border: { style: none, width: 0 }
+        layers:
+          - id: mandos
+            type: image
+            src: assets/images/cabina.svg
+            altSrc: { sketch: assets/images/cabina-boceto.svg, inks: assets/images/cabina-tinta.svg }
+            parallaxDepth: -0.4
+          - id: piloto
+            type: image
+            src: assets/images/ines.svg
+            altSrc: { sketch: assets/images/ines-boceto.svg, inks: assets/images/ines-tinta.svg }
+            parallaxDepth: 0.28
+        sfx:
+          - { id: pulsos, src: assets/audio/golpes.wav, trigger: step, stepIndex: 1 }
+        balloons:
+          - id: pregunta
+            speaker: Inés
+            textKey: "radio"
+            kind: speech
+            rect: { x: 4, y: 7, w: 35, h: 28 }
+            tailTip: [46, 57]
+            style: { maxFontSize: 32 }
+          - id: golpes
+            textKey: "golpes"
+            kind: caption
+            trigger: step
+            stepIndex: 1
+            effect: slam
+            rect: { x: 4, y: 71, w: 39, h: 22 }
+            style: { bgColor: "#ffc15a", maxFontSize: 30, align: center }
+      - id: registro
+        aspectRatio: "2:1"
+        reveal: cut
+        frame:
+          rect: { x: 1, y: 67, w: 98, h: 32 }
+          border: { style: none, width: 0 }
+        layers:
+          - id: camara
+            type: video
+            src: assets/video/registro.webm
+            poster: assets/images/registro.svg
+            playback: scrub
+            scrubAxis: x
+            muted: true
+        balloons:
+          - id: rebobinar
+            textKey: "grabacion"
+            kind: caption
+            rect: { x: 4, y: 5, w: 55, h: 24 }
+            style: { bgColor: "#baf4e6", maxFontSize: 31 }
+          - id: rumbo
+            textKey: "rumbo"
+            kind: caption
+            trigger: step
+            stepIndex: 1
+            rect: { x: 56, y: 63, w: 38, h: 23 }
+            style: { bgColor: "#fff1cb", maxFontSize: 28 }
+
+  - id: semilla
+    titleKey: "pagina2"
+    template: custom
+    margin: 0
+    gutter: 0
+    background: "#0a1429"
+    atmosphere: { ambilight: "#294d5a" }
+    panels:
+      - id: escarcha
+        aspectRatio: "2:1"
+        reveal: cut
+        atmosphere: { ambilight: "#254f77" }
+        frame:
+          rect: { x: 1, y: 1, w: 98, h: 32 }
+          border: { style: none, width: 0 }
+        layers:
+          - id: cristal
+            type: interactive_popup
+            mechanic: flashlight
+            src: assets/images/hielo.svg
+            revealSrc: assets/images/brote.svg
+            radius: 25
+        balloons:
+          - id: linterna
+            textKey: "linterna"
+            kind: caption
+            rect: { x: 3, y: 5, w: 31, h: 32 }
+            style: { bgColor: "#baf4e6", maxFontSize: 30 }
+          - id: hojas
+            textKey: "hojas"
+            kind: caption
+            trigger: step
+            stepIndex: 1
+            rect: { x: 68, y: 5, w: 29, h: 32 }
+            style: { bgColor: "#fff1cb", maxFontSize: 28 }
+      - id: rescate
+        aspectRatio: "2:1"
+        reveal: cut
+        frame:
+          rect: { x: 1, y: 34, w: 98, h: 32 }
+          border: { style: none, width: 0 }
+        layers:
+          - id: termostato
+            type: image
+            src: assets/images/caldera.svg
+            altSrc: { sketch: assets/images/caldera-boceto.svg, inks: assets/images/caldera-tinta.svg }
+          - id: luz
+            type: image
+            src: assets/images/calor.svg
+            condition: { var: calor, op: eq, value: true }
+        hotspots:
+          - id: sol
+            shape: rect
+            rect: { x: 10, y: 34, w: 30, h: 60 }
+            visual: pulse
+            glowColor: "#fff1cb"
+            cursor: action
+            labelKey: "calentar"
+            condition: { var: calor, op: eq, value: false }
+            sfx: assets/audio/deshielo.wav
+            actions:
+              - { type: set, var: calor, value: true }
+        balloons:
+          - id: frio
+            textKey: "frio"
+            condition: { var: calor, op: eq, value: false }
+            kind: caption
+            rect: { x: 3, y: 4, w: 43, h: 26 }
+            style: { bgColor: "#baf4e6", maxFontSize: 30 }
+          - id: palabras
+            textKey: "palabras"
+            speaker: Inés
+            kind: speech
+            rect: { x: 45, y: 72, w: 44, h: 24 }
+            condition: { var: calor, op: eq, value: true }
+            effect: typewriter
+            style: { bgColor: "#fff1cb", maxFontSize: 31 }
+      - id: huerto
+        aspectRatio: "2:1"
+        reveal: cut
+        atmosphere: { ambilight: "#42512d", particles: embers }
+        frame:
+          rect: { x: 1, y: 67, w: 98, h: 32 }
+          border: { style: none, width: 0 }
+        layers:
+          - id: cupula
+            type: image
+            src: assets/images/invernadero.svg
+            altSrc: { sketch: assets/images/invernadero-boceto.svg, inks: assets/images/invernadero-tinta.svg }
+            parallaxDepth: -0.4
+          - id: fruto
+            type: image
+            src: assets/images/manzano.svg
+            altSrc: { sketch: assets/images/manzano-boceto.svg, inks: assets/images/manzano-tinta.svg }
+            parallaxDepth: 0.6
+            condition: { var: calor, op: eq, value: true }
+        hotspots:
+          # En página o al saltar la caldera, también se puede encender desde la estación.
+          - id: sol_remoto
+            shape: rect
+            rect: { x: 3, y: 41, w: 28, h: 46 }
+            visual: pulse
+            glowColor: "#baf4e6"
+            labelKey: "calentar"
+            condition: { var: calor, op: eq, value: false }
+            sfx: assets/audio/deshielo.wav
+            actions:
+              - { type: set, var: calor, value: true }
+          - id: manzana
+            shape: rect
+            rect: { x: 74, y: 30, w: 22, h: 38 }
+            visual: pulse
+            glowColor: "#fff1cb"
+            labelKey: "partir"
+            condition:
+              all:
+                - { var: calor, op: eq, value: true }
+                - { var: cosechada, op: neq, value: true }
+            sfx: assets/audio/cosecha.wav
+            actions:
+              - { type: set, var: cosechada, value: true }
+        balloons:
+          - id: espera
+            textKey: "espera"
+            kind: caption
+            condition: { var: calor, op: eq, value: false }
+            rect: { x: 3, y: 5, w: 49, h: 29 }
+            style: { bgColor: "#baf4e6", maxFontSize: 30 }
+          - id: final
+            textKey: "final"
+            kind: caption
+            condition: { var: calor, op: eq, value: true }
+            rect: { x: 3, y: 5, w: 39, h: 29 }
+            style: { bgColor: "#fff1cb", maxFontSize: 33 }
+          - id: semillas
+            textKey: "semillas"
+            kind: caption
+            trigger: hotspot
+            hotspotId: manzana
+            condition: { var: calor, op: eq, value: true }
+            rect: { x: 3, y: 65, w: 45, h: 28 }
+            style: { bgColor: "#baf4e6", maxFontSize: 30 }

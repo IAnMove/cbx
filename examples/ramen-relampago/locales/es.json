@@ -1,0 +1,39 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.ramen-relampago",
+ "locale": "es",
+ "label": "Español",
+ "metadata": {
+  "title": "¡Ramen relámpago!"
+ },
+ "strings": {
+  "tit": "¡Ramen relámpago!",
+  "sub": "Un bol. Dos rivales. Cero modales.",
+  "titulo.portada": "¡Ramen relámpago!",
+  "n1": "23:59. Queda un bol en Don Miso.",
+  "clac": "¡CLAC!",
+  "d2": "¡Lo vi primero!",
+  "d1": "Ese caldo lleva mi nombre.",
+  "titulo.ultimo": "El último bol",
+  "d3": "¡Técnica secreta! ¡FIDEO DRAGÓN!",
+  "d4": {
+   "text": "¡Escudo de NARUTOMAKI!",
+   "note": "La espiral del escudo es una rodaja de pasta de pescado del propio ramen."
+  },
+  "boing": "¡BOING!",
+  "titulo.tecnica": "Técnicas prohibidas",
+  "boom": "¡KRAKA-BUM!",
+  "titulo.rayo_p": "El choque",
+  "d5": "El bol.",
+  "no": "¡NOOOO!",
+  "d6": "Miau.",
+  "sluuurp": "¡SLUUURP!",
+  "titulo.caida": "La caída",
+  "d7": "Le falta sal.",
+  "d8": "…¿Pizza?",
+  "d9": "A medias.",
+  "fin": "FIN",
+  "titulo.final": "Crítica gastronómica"
+ }
+}

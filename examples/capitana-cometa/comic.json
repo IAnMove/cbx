@@ -1,0 +1,923 @@
+{
+ "$schema": "../../schemas/cbx.schema.json",
+ "cbxVersion": "1.0",
+ "id": "org.cbx.demo.capitana-cometa",
+ "metadata": {
+  "title": "Capitana Cometa contra el Lunes",
+  "summary": "Las siete de la mañana. El Doctor Lunes despierta a Ciudad Siesta y a Capitana Cometa se le enfría el café. Una aventura con sabor a tebeo de los sesenta.",
+  "genres": [
+   "superhéroes",
+   "humor",
+   "retro"
+  ],
+  "coverAsset": "assets/images/portada.webp",
+  "license": "CC-BY-4.0"
+ },
+ "reading": {
+  "direction": "ltr",
+  "defaultView": "stage",
+  "defaultLocale": "es",
+  "locales": [
+   "es",
+   "en"
+  ],
+  "pageAspectRatio": "2:3"
+ },
+ "fonts": [
+  {
+   "id": "comicneue",
+   "family": "Comic Neue",
+   "src": "assets/fonts/ComicNeue-Bold.ttf",
+   "weight": "400",
+   "style": "normal"
+  },
+  {
+   "id": "bangers",
+   "family": "Bangers",
+   "src": "assets/fonts/Bangers.ttf",
+   "weight": "400",
+   "style": "normal"
+  }
+ ],
+ "pages": [
+  {
+   "id": "portada",
+   "titleKey": "titulo.portada",
+   "template": "splash",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#fff6df",
+   "atmosphere": {
+    "ambilight": "#b5762a"
+   },
+   "panels": [
+    {
+     "id": "cub_v",
+     "aspectRatio": "2:3",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "cub",
+       "type": "image",
+       "src": "assets/images/portada.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "tit",
+       "textKey": "tit",
+       "kind": "sfx",
+       "rect": {
+        "x": 2,
+        "y": 1.5,
+        "w": 96,
+        "h": 13
+       },
+       "fontId": "bangers",
+       "style": {
+        "minFontSize": 14,
+        "maxFontSize": 110,
+        "align": "center",
+        "bgColor": "#17131f",
+        "textColor": "#e8322f",
+        "borderColor": "#fff",
+        "rotation": -3
+       },
+       "effect": "slam"
+      },
+      {
+       "id": "sub",
+       "textKey": "sub",
+       "kind": "caption",
+       "rect": {
+        "x": 5,
+        "y": 15,
+        "w": 42,
+        "h": 6
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffd21f",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       }
+      },
+      {
+       "id": "num",
+       "textKey": "num",
+       "kind": "caption",
+       "rect": {
+        "x": 45,
+        "y": 92,
+        "w": 51,
+        "h": 6
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffd21f",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       }
+      }
+     ],
+     "transition": "zoom"
+    }
+   ]
+  },
+  {
+   "id": "ataque",
+   "titleKey": "titulo.ataque",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#fff6df",
+   "atmosphere": {
+    "ambilight": "#365985"
+   },
+   "panels": [
+    {
+     "id": "cielo",
+     "aspectRatio": "94:58",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "cielo_i",
+       "type": "image",
+       "src": "assets/images/cielo.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "n1",
+       "textKey": "n1",
+       "kind": "caption",
+       "rect": {
+        "x": 2,
+        "y": 3,
+        "w": 34,
+        "h": 20
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffd21f",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       }
+      },
+      {
+       "id": "d1",
+       "textKey": "d1",
+       "kind": "shout",
+       "rect": {
+        "x": 58,
+        "y": 61,
+        "w": 40,
+        "h": 35
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffffff",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       },
+       "speaker": "Doctor Lunes",
+       "tailTip": [
+        55,
+        29
+       ]
+      }
+     ],
+     "camera": {
+      "from": {
+       "x": 52,
+       "y": 22,
+       "zoom": 1.7
+      },
+      "durationMs": 4500
+     },
+     "transition": "fade",
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 3,
+       "y": 2,
+       "w": 94,
+       "h": 39
+      },
+      "border": {
+       "width": 4,
+       "color": "#17131f",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "zombis",
+     "aspectRatio": "46:43",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "zombis_i",
+       "type": "image",
+       "src": "assets/images/zombis.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "d2",
+       "textKey": "d2",
+       "kind": "speech",
+       "rect": {
+        "x": 13,
+        "y": 2,
+        "w": 74,
+        "h": 21
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffffff",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       },
+       "speaker": "Ciudadanos",
+       "tailTip": [
+        50,
+        36
+       ]
+      }
+     ],
+     "transition": "slide",
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 3,
+       "y": 42.5,
+       "w": 46,
+       "h": 27
+      },
+      "border": {
+       "width": 4,
+       "color": "#17131f",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "cama",
+     "aspectRatio": "46:43",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "cama_i",
+       "type": "image",
+       "src": "assets/images/cama.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "rin",
+       "textKey": "rin",
+       "kind": "sfx",
+       "rect": {
+        "x": 3,
+        "y": 4,
+        "w": 58,
+        "h": 24
+       },
+       "fontId": "bangers",
+       "style": {
+        "minFontSize": 14,
+        "maxFontSize": 110,
+        "align": "center",
+        "bgColor": "#e8322f",
+        "textColor": "#ffd21f",
+        "borderColor": "#17131f",
+        "rotation": -8
+       },
+       "effect": "tremble"
+      },
+      {
+       "id": "d3",
+       "textKey": "d3",
+       "kind": "whisper",
+       "rect": {
+        "x": 32,
+        "y": 69,
+        "w": 64,
+        "h": 27
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffffff",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       },
+       "speaker": "Capitana Cometa",
+       "tailTip": [
+        45,
+        58
+       ],
+       "trigger": "step",
+       "stepIndex": 1
+      }
+     ],
+     "atmosphere": {
+      "haptics": [
+       22,
+       65,
+       22
+      ]
+     },
+     "sfx": [
+      {
+       "id": "s_timbre",
+       "src": "assets/audio/timbre.mp3",
+       "volume": 0.5
+      }
+     ],
+     "transition": "shake",
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 51,
+       "y": 42.5,
+       "w": 46,
+       "h": 27
+      },
+      "border": {
+       "width": 4,
+       "color": "#17131f",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "vuela",
+     "aspectRatio": "94:41",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "vuela_i",
+       "type": "image",
+       "src": "assets/images/vuela.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "zum",
+       "textKey": "zum",
+       "kind": "sfx",
+       "rect": {
+        "x": 2,
+        "y": 4,
+        "w": 36,
+        "h": 40
+       },
+       "fontId": "bangers",
+       "style": {
+        "minFontSize": 14,
+        "maxFontSize": 110,
+        "align": "center",
+        "bgColor": "#e8322f",
+        "textColor": "#ffd21f",
+        "borderColor": "#17131f",
+        "rotation": -10
+       }
+      },
+      {
+       "id": "d4",
+       "textKey": "d4",
+       "kind": "speech",
+       "rect": {
+        "x": 60,
+        "y": 65,
+        "w": 37,
+        "h": 31
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffffff",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       },
+       "speaker": "Capitana Cometa",
+       "tailTip": [
+        68,
+        51
+       ]
+      }
+     ],
+     "sfx": [
+      {
+       "id": "s_zum",
+       "src": "assets/audio/zum.mp3",
+       "volume": 0.8
+      }
+     ],
+     "transition": "slide",
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 3,
+       "y": 71,
+       "w": 94,
+       "h": 27
+      },
+      "border": {
+       "width": 4,
+       "color": "#17131f",
+       "style": "solid"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "combate",
+   "titleKey": "titulo.combate",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#fff6df",
+   "atmosphere": {
+    "ambilight": "#9d342a"
+   },
+   "panels": [
+    {
+     "id": "paf",
+     "aspectRatio": "94:64",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "paf_i",
+       "type": "image",
+       "src": "assets/images/paf.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "pafo",
+       "textKey": "pafo",
+       "kind": "sfx",
+       "rect": {
+        "x": 3,
+        "y": 5,
+        "w": 43,
+        "h": 30
+       },
+       "fontId": "bangers",
+       "style": {
+        "minFontSize": 14,
+        "maxFontSize": 110,
+        "align": "center",
+        "bgColor": "#e8322f",
+        "textColor": "#ffd21f",
+        "borderColor": "#17131f",
+        "rotation": -10
+       },
+       "effect": "slam"
+      }
+     ],
+     "atmosphere": {
+      "haptics": [
+       65
+      ]
+     },
+     "sfx": [
+      {
+       "id": "s_paf",
+       "src": "assets/audio/paf.mp3",
+       "volume": 1
+      }
+     ],
+     "transition": "flash",
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 3,
+       "y": 2,
+       "w": 94,
+       "h": 45
+      },
+      "border": {
+       "width": 4,
+       "color": "#17131f",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "rie",
+     "aspectRatio": "46:74",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "rie_i",
+       "type": "image",
+       "src": "assets/images/rie.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "d5",
+       "textKey": "d5",
+       "kind": "shout",
+       "rect": {
+        "x": 4,
+        "y": 2,
+        "w": 92,
+        "h": 21
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffffff",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       },
+       "speaker": "Doctor Lunes",
+       "tailTip": [
+        44,
+        50
+       ]
+      }
+     ],
+     "transition": "slide",
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 3,
+       "y": 48.5,
+       "w": 46,
+       "h": 49.5
+      },
+      "border": {
+       "width": 4,
+       "color": "#17131f",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "idea",
+     "aspectRatio": "46:74",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "idea_i",
+       "type": "image",
+       "src": "assets/images/idea.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "d6",
+       "textKey": "d6",
+       "kind": "thought",
+       "rect": {
+        "x": 5,
+        "y": 2,
+        "w": 90,
+        "h": 19
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffffff",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       },
+       "speaker": "Capitana Cometa",
+       "tailTip": [
+        56,
+        28
+       ]
+      }
+     ],
+     "transition": "fade",
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 51,
+       "y": 48.5,
+       "w": 46,
+       "h": 49.5
+      },
+      "border": {
+       "width": 4,
+       "color": "#17131f",
+       "style": "solid"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "desayuno",
+   "titleKey": "titulo.desayuno",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#fff6df",
+   "atmosphere": {
+    "ambilight": "#b5762a"
+   },
+   "panels": [
+    {
+     "id": "mesa",
+     "aspectRatio": "94:52",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "mesa_i",
+       "type": "image",
+       "src": "assets/images/desayuno.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "d7",
+       "textKey": "d7",
+       "kind": "speech",
+       "rect": {
+        "x": 2,
+        "y": 2,
+        "w": 40,
+        "h": 19
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffffff",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       },
+       "speaker": "Capitana Cometa",
+       "tailTip": [
+        30,
+        30
+       ]
+      },
+      {
+       "id": "d8",
+       "textKey": "d8",
+       "kind": "speech",
+       "rect": {
+        "x": 53,
+        "y": 69,
+        "w": 45,
+        "h": 28
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffffff",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       },
+       "speaker": "Doctor Lunes",
+       "tailTip": [
+        71,
+        59
+       ],
+       "trigger": "step",
+       "stepIndex": 1
+      }
+     ],
+     "transition": "iris",
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 3,
+       "y": 2,
+       "w": 94,
+       "h": 35
+      },
+      "border": {
+       "width": 4,
+       "color": "#17131f",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "fiesta",
+     "aspectRatio": "94:51",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "fiesta_i",
+       "type": "image",
+       "src": "assets/images/fiesta.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "n2",
+       "textKey": "n2",
+       "kind": "caption",
+       "rect": {
+        "x": 2,
+        "y": 72,
+        "w": 43,
+        "h": 25
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffd21f",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       }
+      },
+      {
+       "id": "d9",
+       "textKey": "d9",
+       "kind": "speech",
+       "rect": {
+        "x": 34,
+        "y": 3,
+        "w": 34,
+        "h": 24
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffffff",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       },
+       "speaker": "Doctor Lunes",
+       "tailTip": [
+        67,
+        35
+       ]
+      }
+     ],
+     "sfx": [
+      {
+       "id": "s_fanfarria",
+       "src": "assets/audio/fanfarria.mp3",
+       "volume": 0.6
+      }
+     ],
+     "transition": "zoom",
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 3,
+       "y": 38.5,
+       "w": 94,
+       "h": 34
+      },
+      "border": {
+       "width": 4,
+       "color": "#17131f",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "domingo",
+     "aspectRatio": "94:36",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "domingo_i",
+       "type": "image",
+       "src": "assets/images/domingo.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "n3",
+       "textKey": "n3",
+       "kind": "caption",
+       "rect": {
+        "x": 2,
+        "y": 5,
+        "w": 32,
+        "h": 33
+       },
+       "fontId": "comicneue",
+       "style": {
+        "minFontSize": 10,
+        "maxFontSize": 25,
+        "align": "center",
+        "bgColor": "#ffd21f",
+        "textColor": "#17131f",
+        "borderColor": "#17131f",
+        "borderWidth": 3
+       }
+      },
+      {
+       "id": "dom",
+       "textKey": "dom",
+       "kind": "sfx",
+       "rect": {
+        "x": 4,
+        "y": 60,
+        "w": 92,
+        "h": 35
+       },
+       "fontId": "bangers",
+       "style": {
+        "minFontSize": 14,
+        "maxFontSize": 110,
+        "align": "center",
+        "bgColor": "#e8322f",
+        "textColor": "#ffd21f",
+        "borderColor": "#17131f",
+        "rotation": -2
+       },
+       "trigger": "step",
+       "stepIndex": 1,
+       "effect": "slam"
+      }
+     ],
+     "atmosphere": {
+      "ambilight": "#56296b"
+     },
+     "sfx": [
+      {
+       "id": "s_domingo",
+       "src": "assets/audio/domingo.mp3",
+       "volume": 1,
+       "trigger": "step",
+       "stepIndex": 1
+      }
+     ],
+     "camera": {
+      "from": {
+       "x": 50,
+       "y": 38,
+       "zoom": 2.2
+      },
+      "durationMs": 5000
+     },
+     "transition": "fade",
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 3,
+       "y": 74,
+       "w": 94,
+       "h": 24
+      },
+      "border": {
+       "width": 4,
+       "color": "#17131f",
+       "style": "solid"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

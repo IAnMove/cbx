@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="128" viewBox="0 0 144 128">
+<title>Estrella fugaz</title>
+<path d="M7 118Q39 60 97 43Q61 71 7 118" fill="#ffb535" stroke="#432333" stroke-width="2"/>
+<path d="M21 98Q46 79 93 47L88 43Q45 57 21 98" fill="#fff5bf"/>
+<path d="M94 3Q100 36 137 44Q104 50 96 92Q92 51 51 46Q87 40 94 3Z" fill="#ffcf50" stroke="#302239" stroke-width="4" stroke-linejoin="round"/>
+<path d="M94 23L100 40L116 45L99 50L95 68L90 51L72 46L90 40Z" fill="#fff6e3"/>
+<path d="M32 40L37 53L51 56L38 60L34 73L29 59L15 56L29 52Z" fill="#fff7c0"/>
+</svg>

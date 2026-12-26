@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+  <rect width="480" height="270" rx="18" fill="#090d16" stroke="#ec4899" stroke-width="6"/>
+  <text x="240" y="128" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-weight="900" font-size="56" letter-spacing="4">BAR AZUL</text>
+  <text x="240" y="195" text-anchor="middle" fill="#f472b6" font-family="monospace" font-weight="700" font-size="26">OPEN 24H</text>
+</svg>

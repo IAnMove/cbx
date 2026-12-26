@@ -1,0 +1,46 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.demo.orbita-de-papel",
+  "locale": "en",
+  "label": "English",
+  "direction": "ltr",
+  "metadata": {
+    "title": "Paper Orbit"
+  },
+  "strings": {
+    "hoja1": "Paper Orbit",
+    "p1_1.linea1": {
+      "text": "PAPER ORBIT",
+      "fontSizeScale": 2.2
+    },
+    "hoja2": "The letter",
+    "p2_1.linea1": "Grandma folded my question.",
+    "p2_2.linea1": "She gave it wings.",
+    "hoja3": "Westward",
+    "p3_1.linea1": "Where does the sun sleep?",
+    "p3_2.linea1": "Westward…",
+    "hoja4": "The horizon",
+    "p4_3.linea1": "The sun sank without a sound.",
+    "hoja5": "Snow",
+    "p5_1.linea1": "The paper bird flew higher.",
+    "p5_2.linea1": "And higher.",
+    "hoja6": "The eclipse",
+    "hoja7": "A snore",
+    "p7_1.linea1": "In the shadow of the world…",
+    "p7_2.linea1": "…it heard a snore.",
+    "p7_3.linea1": {
+      "text": "Zzz…",
+      "fontSizeScale": 2.2
+    },
+    "hoja8": "The blanket",
+    "p8_1.linea1": "The sun was shivering.",
+    "p8_2.linea1": "The letter unfolded…",
+    "p8_3.linea1": "…and tucked it in.",
+    "p8_4.linea1": "Until dawn.",
+    "hoja9": "Through the window",
+    "p9_1.linea1": "And my answer?",
+    "p9_3.linea1": "It came through the window, still warm.",
+    "abrir_carta": "Unfold the sun’s reply",
+    "p9_3.linea2": "“Wherever you tuck me in.”"
+  }
+}

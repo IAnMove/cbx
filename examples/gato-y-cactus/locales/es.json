@@ -1,0 +1,40 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.gato-y-cactus",
+ "locale": "es",
+ "label": "Español",
+ "metadata": {
+  "title": "Gato y Cactus"
+ },
+ "strings": {
+  "tit": "Gato y Cactus",
+  "sub": "Seis tiras y un café",
+  "titulo.portada": "Gato y Cactus",
+  "a1": "Necesito un abrazo.",
+  "a2": "Yo no lo haría.",
+  "a3": "¡Ay!",
+  "a4": "Ha valido la pena.",
+  "titulo.abrazo": "El abrazo",
+  "r1": "¡Hoy toca riego!",
+  "r2": "Ya me regaste en marzo.",
+  "r3": "Es octubre.",
+  "r4": "Me agobias.",
+  "titulo.riego": "El riego",
+  "h1": "¡Hola! Necesito luz, humedad, mimos y un poco de Mozart.",
+  "h2": "Récord de la casa.",
+  "titulo.helecho": "El nuevo",
+  "s1": "¡Llegó mi sillón!",
+  "s2": "Es perfecto.",
+  "s3": "El mío también.",
+  "titulo.sillon": "El sillón",
+  "e1": "¿Nos miran las estrellas?",
+  "e2": "Tendrán cosas mejores que hacer.",
+  "e3": "Chis… Ahora viene lo de la caja.",
+  "titulo.estrellas": "Las estrellas",
+  "f1": "¡Te ha salido una flor!",
+  "f2": "Ni una palabra.",
+  "f3": "Ahora vamos a juego.",
+  "titulo.flor": "La flor"
+ }
+}

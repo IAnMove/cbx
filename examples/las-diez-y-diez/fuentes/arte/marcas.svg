@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1024" viewBox="0 0 768 1024">
+  <!-- El reloj de bolsillo de Aurelio se paró a las 8:40. -->
+  <g transform="translate(378 634) scale(1 1.035)" fill="#28190f" stroke="#28190f">
+    <circle r="280" fill="none" stroke-width="2"/>
+    <circle r="267" fill="none" stroke-width="17" stroke-dasharray="3 24.9602" stroke-dashoffset="1.5"/>
+    <circle r="261" fill="none" stroke-width="29" stroke-dasharray="8 128.6593" stroke-dashoffset="4"/>
+    <g font-family="Liberation Serif,serif" font-size="75" font-weight="bold" text-anchor="middle" stroke="none">
+      <text y="-169">12</text>
+      <text x="99" y="-144">1</text>
+      <text x="171" y="-73">2</text>
+      <text x="198" y="25">3</text>
+      <text x="171" y="124">4</text>
+      <text x="99" y="197">5</text>
+      <text y="221">6</text>
+      <text x="-99" y="197">7</text>
+      <text x="-171" y="124">8</text>
+      <text x="-198" y="25">9</text>
+      <text x="-171" y="-73">10</text>
+      <text x="-99" y="-144">11</text>
+    </g>
+    <g fill="#121a20" stroke-width="2">
+      <!-- Hora = 8 × 30° + 40 × 0,5°. Minutos = 40 × 6°. -->
+      <path transform="rotate(260)" d="M-5 36L-9 -62Q-34 -86 0 -125Q34 -86 9 -62L5 36Z"/>
+      <path transform="rotate(240)" d="M-5 39L-5 -116L-10 -132L0 -164L10 -132L5 -116L5 39Z"/>
+      <circle r="21" fill="#aa6a22" stroke-width="5"/>
+      <circle r="10"/>
+      <circle cx="-4" cy="-4" r="4" fill="#ffe2a1" stroke="none"/>
+    </g>
+    <path d="M170 -235L86 -142L98 -101L4 -11M86 -142L10 -128L-13 -87M98 -101L172 -80L275 -33M-174 235L-128 171L-72 163L-23 101L-9 10M-72 163L7 186L48 150M-128 171L-229 168"
+          fill="none" stroke-width="3" opacity=".58"/>
+    <path d="M176 -235L91 -142L103 -101L9 -11M91 -142L15 -128L-9 -87M103 -101L174 -80L278 -33M-170 235L-124 171L-68 163L-19 101L-5 10M-68 163L11 186L52 150M-124 171L-225 168"
+          fill="none" stroke="white" stroke-width="6" opacity=".85"/>
+  </g>
+</svg>

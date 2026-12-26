@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <rect width="600" height="450" fill="#1e1b4b"/>
+  <rect x="95" y="45" width="410" height="290" rx="8" fill="#f8fafc" stroke="#38bdf8" stroke-width="4"/>
+  <text x="300" y="120" text-anchor="middle" fill="#0f172a" font-family="monospace" font-weight="900" font-size="30">EXPEDIENTE #09</text>
+  <text x="300" y="170" text-anchor="middle" fill="#dc2626" font-family="monospace" font-weight="700" font-size="24">DESTINO: AZOTEA NORTE</text>
+  <rect x="70" y="255" width="460" height="135" rx="10" fill="#d97706" opacity="0.92"/>
+</svg>

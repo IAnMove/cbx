@@ -1,0 +1,46 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.demo.orbita-de-papel",
+  "locale": "es",
+  "label": "Español",
+  "direction": "ltr",
+  "metadata": {
+    "title": "Órbita de papel"
+  },
+  "strings": {
+    "hoja1": "Órbita de papel",
+    "p1_1.linea1": {
+      "text": "ÓRBITA DE PAPEL",
+      "fontSizeScale": 2.2
+    },
+    "hoja2": "La carta",
+    "p2_1.linea1": "La abuela dobló mi pregunta.",
+    "p2_2.linea1": "Le hizo dos alas.",
+    "hoja3": "Al oeste",
+    "p3_1.linea1": "¿Dónde duerme el sol?",
+    "p3_2.linea1": "Al oeste…",
+    "hoja4": "El horizonte",
+    "p4_3.linea1": "El sol se hundió sin ruido.",
+    "hoja5": "Nieve",
+    "p5_1.linea1": "La pajarita subió.",
+    "p5_2.linea1": "Y subió.",
+    "hoja6": "El eclipse",
+    "hoja7": "Un ronquido",
+    "p7_1.linea1": "En la sombra del mundo…",
+    "p7_2.linea1": "…oyó un ronquido.",
+    "p7_3.linea1": {
+      "text": "Zzz…",
+      "fontSizeScale": 2.2
+    },
+    "hoja8": "La manta",
+    "p8_1.linea1": "El sol tiritaba.",
+    "p8_2.linea1": "La carta se abrió…",
+    "p8_3.linea1": "…y lo arropó.",
+    "p8_4.linea1": "Hasta el alba.",
+    "hoja9": "Por la ventana",
+    "p9_1.linea1": "¿Y mi respuesta?",
+    "p9_3.linea1": "Llegó por la ventana. Aún estaba tibia.",
+    "abrir_carta": "Desdobla la respuesta del sol",
+    "p9_3.linea2": "«Donde tú me arropes»."
+  }
+}

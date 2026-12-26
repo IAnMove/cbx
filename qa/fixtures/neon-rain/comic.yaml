@@ -1,0 +1,518 @@
+$schema: "../../../schemas/cbx.schema.json"
+cbxVersion: "1.0"
+id: "org.cbx.demo.neon-rain"
+metadata:
+  title: "Lluvia de Neón"
+  subtitle: "Episodio 1: La Puerta Azul"
+  series: "Archivos CBX"
+  issueNumber: 1
+  creators:
+    - name: "Proyecto Abierto CBX"
+      role: creator
+  releaseDate: "2026-12-19"
+  genres: ["sci-fi", "noir", "interactive"]
+  summary: "La inspectora Vega recibe una llamada de su propio número. Interroga al testigo, busca la clave del Bar Azul o sube directamente a la azotea."
+  coverAsset: "assets/images/cover.svg"
+  license: "CC-BY-4.0"
+
+reading:
+  direction: ltr
+  defaultView: stage
+  defaultLocale: es
+  locales: ["es", "en"]
+  pageAspectRatio: "2:3"
+
+initialState:
+  talked_to_witness: false
+  hatch_opened: false
+  door_unlocked: false
+  envelope_opened: false
+  via_roof: false
+
+audioTracks:
+  - id: "rain_exterior"
+    src: "assets/audio/rain_exterior.ogg"
+    kind: ambient
+    loop: true
+    volume: 0.62
+    fadeInMs: 1400
+    fadeOutMs: 1600
+    range:
+      from: "s01_p01"
+      to: "s01_p04"
+  - id: "bar_muffled_rain"
+    src: "assets/audio/bar_muffled_rain.ogg"
+    kind: ambient
+    loop: true
+    volume: 0.68
+    fadeInMs: 1600
+    fadeOutMs: 1400
+    condition: { var: via_roof, op: neq, value: true }
+    range:
+      from: "p02_v01"
+      to: "p02_v03"
+  - id: "stairs_rain"
+    src: "assets/audio/rain_exterior.ogg"
+    kind: ambient
+    loop: true
+    volume: 0.62
+    fadeInMs: 850
+    fadeOutMs: 850
+    condition: { var: via_roof, op: eq, value: true }
+    range: { from: "p02_v01", to: "p02_v03" }
+  - id: "rooftop_rain"
+    src: "assets/audio/rain_exterior.ogg"
+    kind: ambient
+    loop: true
+    volume: 0.62
+    fadeInMs: 1200
+    fadeOutMs: 1200
+    range:
+      from: "p02_v04"
+      to: "p02_v04"
+
+scenes:
+  - id: "s01_alley"
+    titleKey: "scene.01.title"
+    background: "#060b16"
+    atmosphere:
+      ambilight: "#0f2942"
+      particles: rain
+    panels:
+      - id: "s01_p01"
+        aspectRatio: "16:9"
+        layers:
+          - id: "alley_bg"
+            type: image
+            src: "assets/images/s01_p01_bg.svg"
+            altSrc:
+              sketch: "assets/images/s01_p01_sketch.svg"
+            parallaxDepth: -0.25
+          - id: "witness_cutout"
+            type: image
+            src: "assets/images/s01_p01_witness.svg"
+            rect: { x: 16, y: 28, w: 22, h: 66 }
+            fit: contain
+            parallaxDepth: 0.18
+          - id: "neon_video"
+            type: video
+            src: "assets/video/neon_flicker.webm"
+            poster: "assets/images/neon_flicker_poster.svg"
+            rect: { x: 64, y: 12, w: 28, h: 24 }
+            playback: loop
+            muted: true
+        hotspots:
+          - id: "hs_witness"
+            shape: layer
+            layerId: "witness_cutout"
+            rect: { x: 16, y: 28, w: 22, h: 66 }
+            visual: glow
+            glowColor: "#38bdf8"
+            cursor: talk
+            labelKey: "hotspot.witness"
+            condition: { var: talked_to_witness, op: eq, value: false }
+            sfx: "assets/audio/keypad_beep.ogg"
+            actions:
+              - type: set
+                var: "talked_to_witness"
+                value: true
+        balloons:
+          - id: "b_s01_p01_cap"
+            textKey: "s01.p01.caption"
+            kind: caption
+            rect: { x: 4, y: 5, w: 53, h: 17 }
+            style: { bgColor: "#caefff", maxFontSize: 28 }
+            trigger: immediate
+          - id: "b_s01_p01_witness"
+            textKey: "s01.p01.witness_line"
+            speaker: "Testigo"
+            kind: whisper
+            rect: { x: 35, y: 37, w: 53, h: 28 }
+            tailTip: [30, 48]
+            style: { bgColor: "#fce7f3", maxFontSize: 25 }
+            trigger: hotspot
+            hotspotId: "hs_witness"
+            effect: pulse
+
+      - id: "s01_p02"
+        aspectRatio: "16:9"
+        reveal: cut
+        atmosphere:
+          ambilight: "#1e1b4b"
+          particles: rain
+          haptics: heavy_impact
+        layers:
+          - id: "p02_art"
+            type: image
+            src: "assets/images/s01_p02.svg"
+            altSrc:
+              sketch: "assets/images/s01_p02_sketch.svg"
+            parallaxDepth: -0.15
+        sfx:
+          - id: "sfx_thunder"
+            src: "assets/audio/thunder_crack.ogg"
+            trigger: enter
+            volume: 0.85
+        balloons:
+          - id: "b_s01_p02_sfx"
+            textKey: "s01.p02.thunder_sfx"
+            kind: sfx
+            rect: { x: 56, y: 4, w: 36, h: 18 }
+            trigger: immediate
+            effect: slam
+            style:
+              textColor: "#fef08a"
+              borderColor: "#0f172a"
+              rotation: -6
+          - id: "b_s01_p02_vega"
+            textKey: "s01.p02.vega_1"
+            speaker: "Inspectora Vega"
+            kind: speech
+            rect: { x: 4, y: 3, w: 48, h: 24 }
+            tailTip: [28, 30]
+            style: { maxFontSize: 25 }
+            trigger: step
+            stepIndex: 1
+          - id: "b_s01_p02_partner"
+            textKey: "s01.p02.partner_2"
+            speaker: "Kael"
+            kind: shout
+            rect: { x: 50, y: 61, w: 47, h: 34 }
+            tailTip: [75, 57]
+            style: { maxFontSize: 25 }
+            trigger: step
+            stepIndex: 2
+            effect: tremble
+
+      - id: "s01_p03_a"
+        beatId: "beat_clue_investigation"
+        beatLayout: row
+        aspectRatio: "16:9"
+        layers:
+          - id: "drone_scrub"
+            type: video
+            src: "assets/video/drone_scan.webm"
+            poster: "assets/images/drone_scan_poster.svg"
+            playback: scrub
+            scrubAxis: x
+            muted: true
+        balloons:
+          - id: "b_s01_p03_scrub"
+            textKey: "s01.p03.scrub_hint"
+            kind: caption
+            rect: { x: 6, y: 6, w: 88, h: 18 }
+            style: { bgColor: "#caefff", maxFontSize: 22, align: center }
+            trigger: immediate
+
+      - id: "s01_p03_b"
+        beatId: "beat_clue_investigation"
+        beatLayout: row
+        aspectRatio: "16:9"
+        layers:
+          - id: "uv_flashlight"
+            type: interactive_popup
+            mechanic: flashlight
+            src: "assets/images/wall_dark.svg"
+            revealSrc: "assets/images/wall_reveal.svg"
+            radius: 22
+        balloons:
+          - id: "b_s01_p03_flash"
+            textKey: "s01.p03.flashlight_hint"
+            kind: caption
+            rect: { x: 6, y: 6, w: 88, h: 18 }
+            style: { bgColor: "#fce7f3", maxFontSize: 22, align: center }
+            trigger: immediate
+
+      - id: "s01_p04"
+        aspectRatio: "16:9"
+        layers:
+          - id: "keypad_wall"
+            type: image
+            src: "assets/images/keypad_bg.svg"
+          - id: "keypad_widget"
+            type: widget
+            entry: "assets/widgets/keypad/index.html"
+            poster: "assets/images/keypad_poster.svg"
+            rect: { x: 46, y: 12, w: 42, h: 76 }
+            allowedStateKeys: ["door_unlocked"]
+            params:
+              targetCode: "2049"
+            condition:
+              var: "hatch_opened"
+              op: eq
+              value: true
+          - id: "rusty_hatch"
+            type: interactive_popup
+            condition: { var: hatch_opened, op: eq, value: false }
+            mechanic: slider
+            src: "assets/images/hatch_cover.svg"
+            rect: { x: 44, y: 10, w: 46, h: 80 }
+            axis: x
+            fromTransform: { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }
+            toTransform: { x: -85, y: 0, rotate: -6, scale: 0.96, opacity: 0.25 }
+            completeThreshold: 0.8
+            sfx: "assets/audio/metal_slide.ogg"
+            onCompleteActions:
+              - type: set
+                var: "hatch_opened"
+                value: true
+        balloons:
+          - id: "b_s01_p04_cap_closed"
+            textKey: "s01.p04.caption_closed"
+            kind: caption
+            rect: { x: 4, y: 8, w: 38, h: 25 }
+            style: { bgColor: "#caefff", maxFontSize: 25 }
+            trigger: immediate
+            condition:
+              var: "hatch_opened"
+              op: eq
+              value: false
+          - id: "b_s01_p04_cap_open"
+            textKey: "s01.p04.caption_open"
+            kind: caption
+            rect: { x: 4, y: 8, w: 38, h: 25 }
+            style: { bgColor: "#fce7f3", maxFontSize: 25 }
+            trigger: immediate
+            condition:
+              all:
+                - { var: "hatch_opened", op: eq, value: true }
+                - { var: "door_unlocked", op: eq, value: false }
+          - id: "b_s01_p04_cap_unlocked"
+            textKey: "s01.p04.caption_unlocked"
+            kind: caption
+            rect: { x: 4, y: 8, w: 38, h: 25 }
+            style: { bgColor: "#a7f3d0", maxFontSize: 25 }
+            trigger: immediate
+            condition:
+              all:
+                - { var: "hatch_opened", op: eq, value: true }
+                - { var: "door_unlocked", op: eq, value: true }
+        choices:
+          promptKey: "s01.p04.choice_prompt"
+          options:
+            - id: "opt_enter_bar"
+              labelKey: "choice.enter_bar"
+              actions: [{ type: set, var: via_roof, value: false }]
+              condition:
+                var: "door_unlocked"
+                op: eq
+                value: true
+              goto: "page_02_bar"
+            - id: "opt_climb_roof"
+              labelKey: "choice.climb_roof"
+              actions: [{ type: set, var: via_roof, value: true }]
+              goto: "p02_v04"
+
+pages:
+  - id: "page_02_bar"
+    titleKey: "page.02.title"
+    template: manga-4-diagonal
+    margin: 2.5
+    gutter: 2.0
+    background: "#090d16"
+    atmosphere:
+      ambilight: "#2e1065"
+      particles: fog
+    panels:
+      # Al subir por fuera se ven las escaleras en la página completa. Ni el
+      # sobre ni el camarero se pueden descubrir al cambiar la vista.
+      - id: "p02_v01"
+        slot: 0
+        layers:
+          - id: "bar_windows"
+            type: image
+            src: "assets/images/s02_bar_01.svg"
+            condition: { var: via_roof, op: neq, value: true }
+          - id: "stairs_sign"
+            type: video
+            src: "assets/video/neon_flicker.webm"
+            poster: "assets/images/neon_flicker_poster.svg"
+            playback: loop
+            muted: true
+            condition: { var: via_roof, op: eq, value: true }
+        balloons:
+          - id: "b_p02_v01"
+            textKey: "p02.v01.caption"
+            kind: caption
+            rect: { x: 4, y: 9, w: 51, h: 26 }
+            style: { bgColor: "#caefff", maxFontSize: 24 }
+            condition: { var: via_roof, op: neq, value: true }
+          - id: "b_stairs"
+            textKey: "p02.v01.stairs"
+            kind: caption
+            rect: { x: 4, y: 8, w: 52, h: 25 }
+            style: { bgColor: "#caefff", maxFontSize: 24 }
+            condition: { var: via_roof, op: eq, value: true }
+
+      - id: "p02_v02"
+        slot: 1
+        layers:
+          - id: "bar_counter"
+            type: image
+            src: "assets/images/s02_bar_02.svg"
+            condition: { var: via_roof, op: neq, value: true }
+          - id: "witness_bonus_layer"
+            type: image
+            src: "assets/images/s02_bar_witness_bonus.svg"
+            rect: { x: 66, y: 16, w: 28, h: 66 }
+            fit: contain
+            condition:
+              all:
+                - { var: via_roof, op: neq, value: true }
+                - { var: talked_to_witness, op: eq, value: true }
+          - id: "stairs_patrol"
+            type: video
+            src: "assets/video/drone_scan.webm"
+            poster: "assets/images/drone_scan_poster.svg"
+            playback: once
+            muted: true
+            condition: { var: via_roof, op: eq, value: true }
+        balloons:
+          - id: "b_p02_v02_base"
+            textKey: "p02.v02.bartender_base"
+            speaker: "Camarero"
+            kind: speech
+            rect: { x: 4, y: 20, w: 38, h: 30 }
+            tailTip: [46, 48]
+            style: { maxFontSize: 23 }
+            condition: { var: via_roof, op: neq, value: true }
+          - id: "b_p02_v02_secret"
+            textKey: "p02.v02.bartender_secret"
+            speaker: "Camarero"
+            kind: speech
+            rect: { x: 12, y: 54, w: 50, h: 29 }
+            tailTip: [51, 53]
+            style: { bgColor: "#fce7f3", maxFontSize: 23 }
+            trigger: step
+            stepIndex: 1
+            condition:
+              all:
+                - { var: via_roof, op: neq, value: true }
+                - { var: talked_to_witness, op: eq, value: true }
+          - id: "b_patrol"
+            textKey: "p02.v02.patrol"
+            kind: caption
+            rect: { x: 50, y: 14, w: 45, h: 23 }
+            style: { bgColor: "#fce7f3", maxFontSize: 24 }
+            condition: { var: via_roof, op: eq, value: true }
+
+      - id: "p02_v03"
+        slot: 2
+        layers:
+          - id: "secret_envelope"
+            type: interactive_popup
+            mechanic: flap
+            src: "assets/images/envelope_closed.svg"
+            openSrc: "assets/images/envelope_open.svg"
+            sfx: "assets/audio/paper_flap.ogg"
+            condition: { var: via_roof, op: neq, value: true }
+            onCompleteActions:
+              - type: set
+                var: "envelope_opened"
+                value: true
+          - id: "witness_envelope_bonus"
+            type: image
+            src: "assets/images/envelope_witness_note.svg"
+            fit: cover
+            condition:
+              all:
+                - { var: via_roof, op: neq, value: true }
+                - { var: envelope_opened, op: eq, value: true }
+                - { var: talked_to_witness, op: eq, value: true }
+          - id: "stairs_below"
+            type: image
+            src: "assets/images/s01_p01_bg.svg"
+            condition: { var: via_roof, op: eq, value: true }
+        balloons:
+          - id: "b_p02_v03"
+            textKey: "p02.v03.flap_hint"
+            kind: caption
+            rect: { x: 6, y: 13, w: 78, h: 21 }
+            style: { bgColor: "#caefff", maxFontSize: 23 }
+            condition:
+              all:
+                - { var: via_roof, op: neq, value: true }
+                - { var: envelope_opened, op: eq, value: false }
+          - id: "b_file"
+            textKey: "p02.v03.file"
+            kind: caption
+            rect: { x: 5, y: 55, w: 78, h: 22 }
+            style: { bgColor: "#caefff", maxFontSize: 22 }
+            condition:
+              all:
+                - { var: via_roof, op: neq, value: true }
+                - { var: envelope_opened, op: eq, value: true }
+                - { var: talked_to_witness, op: eq, value: false }
+          - id: "b_camera"
+            textKey: "p02.v03.camera"
+            kind: caption
+            rect: { x: 5, y: 55, w: 78, h: 22 }
+            style: { bgColor: "#fce7f3", maxFontSize: 22 }
+            condition:
+              all:
+                - { var: via_roof, op: neq, value: true }
+                - { var: envelope_opened, op: eq, value: true }
+                - { var: talked_to_witness, op: eq, value: true }
+          - id: "b_below"
+            textKey: "p02.v03.below"
+            kind: caption
+            rect: { x: 6, y: 13, w: 78, h: 21 }
+            style: { bgColor: "#caefff", maxFontSize: 22 }
+            condition: { var: via_roof, op: eq, value: true }
+
+      - id: "p02_v04"
+        slot: 3
+        reveal: cut
+        atmosphere: { ambilight: "#303477", particles: rain, haptics: light_tap }
+        image: "assets/images/s02_rooftop.svg"
+        balloons:
+          - id: "b_p02_v04"
+            textKey: "p02.v04.ending"
+            speaker: "Inspectora Vega"
+            kind: thought
+            rect: { x: 20, y: 13, w: 48, h: 22 }
+            tailTip: [38, 39]
+            style: { bgColor: "#caefff", maxFontSize: 25 }
+          - id: "b_exposed"
+            textKey: "p02.v04.exposed"
+            kind: caption
+            rect: { x: 10, y: 69, w: 85, h: 27 }
+            style: { bgColor: "#fce7f3", maxFontSize: 23 }
+            trigger: step
+            stepIndex: 1
+            condition: { var: via_roof, op: eq, value: true }
+          - id: "b_sealed"
+            textKey: "p02.v04.sealed"
+            kind: caption
+            rect: { x: 10, y: 69, w: 85, h: 27 }
+            style: { bgColor: "#fce7f3", maxFontSize: 23 }
+            trigger: step
+            stepIndex: 1
+            condition:
+              all:
+                - { var: via_roof, op: neq, value: true }
+                - { var: envelope_opened, op: eq, value: false }
+          - id: "b_nine"
+            textKey: "p02.v04.nine"
+            kind: caption
+            rect: { x: 10, y: 69, w: 85, h: 27 }
+            style: { bgColor: "#fce7f3", maxFontSize: 23 }
+            trigger: step
+            stepIndex: 1
+            condition:
+              all:
+                - { var: via_roof, op: neq, value: true }
+                - { var: envelope_opened, op: eq, value: true }
+                - { var: talked_to_witness, op: eq, value: false }
+          - id: "b_loop"
+            textKey: "p02.v04.loop"
+            kind: caption
+            rect: { x: 10, y: 69, w: 85, h: 27 }
+            style: { bgColor: "#a7f3d0", maxFontSize: 23 }
+            trigger: step
+            stepIndex: 1
+            condition:
+              all:
+                - { var: via_roof, op: neq, value: true }
+                - { var: envelope_opened, op: eq, value: true }
+                - { var: talked_to_witness, op: eq, value: true }

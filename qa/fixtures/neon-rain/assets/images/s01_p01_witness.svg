@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+  <!-- Witness in trenchcoat & hat -->
+  <path d="M90 120 Q150 92 210 120 L235 135 Q150 148 65 135 Z" fill="#1e293b" stroke="#7dd3fc" stroke-width="3"/>
+  <ellipse cx="150" cy="108" rx="46" ry="28" fill="#0f172a" stroke="#7dd3fc" stroke-width="2.5"/>
+  <circle cx="150" cy="158" r="30" fill="#334155"/>
+  <circle cx="139" cy="154" r="4" fill="#38bdf8"/>
+  <circle cx="161" cy="154" r="4" fill="#38bdf8"/>
+  <path d="M95 195 L205 195 L235 435 L65 435 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+  <path d="M120 195 L150 260 L180 195" fill="none" stroke="#94a3b8" stroke-width="4"/>
+</svg>

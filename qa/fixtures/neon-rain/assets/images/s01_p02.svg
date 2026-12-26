@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="storm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/><stop offset="50%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#storm)"/>
+  <polyline points="820,0 760,180 830,185 730,390" fill="none" stroke="#e0f2fe" stroke-width="8" opacity="0.85"/>
+  <!-- Inspector Vega left -->
+  <path d="M160 720 L210 420 L430 420 L480 720 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="320" cy="310" r="88" fill="#334155" stroke="#7dd3fc" stroke-width="3"/>
+  <path d="M240 280 Q320 200 410 275 L395 230 Q315 170 235 245 Z" fill="#0f172a"/>
+  <rect x="278" y="302" width="30" height="10" rx="4" fill="#38bdf8"/>
+  <rect x="332" y="302" width="30" height="10" rx="4" fill="#38bdf8"/>
+  <!-- Partner right -->
+  <path d="M840 720 L885 450 L1080 450 L1130 720 Z" fill="#0f172a" stroke="#f472b6" stroke-width="3"/>
+  <circle cx="985" cy="345" r="76" fill="#1e293b" stroke="#f472b6" stroke-width="3"/>
+  <circle cx="960" cy="340" r="6" fill="#f8fafc"/><circle cx="1010" cy="340" r="6" fill="#f8fafc"/>
+</svg>

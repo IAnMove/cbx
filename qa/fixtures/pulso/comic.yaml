@@ -1,0 +1,240 @@
+$schema: "../../../schemas/cbx.schema.json"
+cbxVersion: "1.0"
+id: "org.cbx.demo.pulso"
+metadata:
+  title: "Pulso"
+  summary: "En el taller del abuelo queda un juguete a medio hacer. Baja hasta el corazón y dale tres latidos."
+  genres: ["fantasía", "cuento"]
+  coverAsset: assets/images/portada.svg
+reading:
+  direction: ltr
+  defaultView: scroll
+  defaultLocale: es
+  locales: ["es", "en"]
+  pageAspectRatio: "4:3"
+initialState: { energia: 0, fase: false, relectura: false }
+pages:
+  - id: inicio
+    titleKey: taller
+    template: custom
+    background: "#271c2c"
+    panels:
+      - id: pendulo
+        aspectRatio: "4:3"
+        reveal: cut
+        atmosphere: { ambilight: "#804630" }
+        layers:
+          - id: parada
+            type: video
+            src: assets/video/taller.webm
+            poster: assets/images/taller.svg
+            playback: once
+            muted: true
+        hotspots:
+          - id: abrir
+            shape: rect
+            rect: { x: 54, y: 68, w: 22, h: 27 }
+            visual: pulse
+            glowColor: "#fff1bd"
+            labelKey: abrir
+            goto: corazon
+        balloons:
+          - id: herencia
+            kind: caption
+            textKey: inicio
+            condition: { var: relectura, op: neq, value: true }
+            rect: { x: 3, y: 5, w: 36, h: 31 }
+            style: { bgColor: "#fff1bd", maxFontSize: 32, borderColor: "#271c2c" }
+          - id: segunda_vuelta
+            kind: caption
+            textKey: segunda_vuelta
+            condition: { var: relectura, op: eq, value: true }
+            rect: { x: 3, y: 5, w: 36, h: 31 }
+            style: { bgColor: "#fff1bd", maxFontSize: 32, borderColor: "#271c2c" }
+          - id: bajar
+            kind: caption
+            textKey: bajar
+            rect: { x: 3, y: 74, w: 40, h: 20 }
+            style: { bgColor: "#a7edcc", maxFontSize: 27 }
+  - id: pecho
+    titleKey: mecanismo
+    template: custom
+    background: "#271c2c"
+    panels:
+      - id: corazon
+        aspectRatio: "4:3"
+        reveal: cut
+        atmosphere: { ambilight: "#155466", haptics: heartbeat }
+        layers:
+          - id: cristal
+            type: image
+            src: assets/images/rele.svg
+          - id: bobina_izq
+            type: image
+            src: assets/images/izquierda.svg
+            condition: { var: fase, op: neq, value: false }
+          - id: bobina_der
+            type: image
+            src: assets/images/derecha.svg
+            condition:
+              any:
+                - all:
+                    - { var: fase, op: eq, value: false }
+                    - { var: energia, op: gt, value: 0 }
+                - { var: energia, op: gte, value: 3 }
+          - id: primera
+            type: image
+            src: assets/images/luz1.svg
+            condition: { var: energia, op: gt, value: 0 }
+          - id: segunda
+            type: image
+            src: assets/images/luz2.svg
+            condition: { var: energia, op: gte, value: 2 }
+          - id: tercera
+            type: image
+            src: assets/images/luz3.svg
+            condition: { var: energia, op: gte, value: 3 }
+          - id: llama
+            type: image
+            src: assets/images/encendido.svg
+            condition: { var: energia, op: gt, value: 2 }
+        hotspots:
+          - id: latido_uno
+            shape: polygon
+            points: [[30,39],[35,29],[43,28],[50,34],[57,28],[65,29],[70,39],[68,51],[61,64],[61,76],[39,76],[39,64],[32,51]]
+            labelKey: latir
+            visual: pulse
+            glowColor: "#fff5a9"
+            condition: { var: energia, op: lte, value: 0 }
+            sfx: assets/audio/latido1.wav
+            actions:
+              - { type: add, var: energia, value: 1 }
+              - { type: toggle, var: fase }
+          - id: latido_dos
+            shape: polygon
+            points: [[30,39],[35,29],[43,28],[50,34],[57,28],[65,29],[70,39],[68,51],[61,64],[61,76],[39,76],[39,64],[32,51]]
+            labelKey: segundo
+            visual: pulse
+            glowColor: "#ffe795"
+            condition: { var: energia, op: eq, value: 1 }
+            sfx: assets/audio/latido2.wav
+            actions:
+              - { type: add, var: energia, value: 1 }
+              - { type: toggle, var: fase }
+          - id: latido_tres
+            shape: polygon
+            points: [[30,39],[35,29],[43,28],[50,34],[57,28],[65,29],[70,39],[68,51],[61,64],[61,76],[39,76],[39,64],[32,51]]
+            labelKey: tercero
+            visual: pulse
+            glowColor: "#a7edcc"
+            condition: { var: energia, op: eq, value: 2 }
+            sfx: assets/audio/latido3.wav
+            actions:
+              - { type: add, var: energia, value: 1 }
+              - { type: toggle, var: fase }
+          - id: despertar
+            shape: rect
+            rect: { x: 35, y: 37, w: 30, h: 29 }
+            labelKey: despertar
+            visual: outline
+            glowColor: "#a7edcc"
+            condition: { var: energia, op: gte, value: 3 }
+            goto: pajaro
+        balloons:
+          - id: tres
+            kind: caption
+            textKey: tres
+            rect: { x: 15, y: 4, w: 70, h: 19 }
+            condition: { var: energia, op: lt, value: 1 }
+            style: { bgColor: "#fff1bd", maxFontSize: 34, align: center }
+          - id: dos
+            kind: caption
+            textKey: dos
+            rect: { x: 15, y: 4, w: 70, h: 19 }
+            condition: { var: energia, op: eq, value: 1 }
+            style: { bgColor: "#fff1bd", maxFontSize: 34, align: center }
+          - id: uno
+            kind: caption
+            textKey: uno
+            rect: { x: 15, y: 4, w: 70, h: 19 }
+            condition: { var: energia, op: eq, value: 2 }
+            style: { bgColor: "#fff1bd", maxFontSize: 34, align: center }
+          - id: listo
+            kind: caption
+            textKey: listo
+            rect: { x: 15, y: 4, w: 70, h: 19 }
+            condition: { var: energia, op: gte, value: 3 }
+            style: { bgColor: "#a7edcc", maxFontSize: 34, align: center }
+  - id: silbido
+    titleKey: final
+    template: custom
+    background: "#271c2c"
+    panels:
+      - id: pajaro
+        aspectRatio: "4:3"
+        reveal: cut
+        atmosphere: { ambilight: "#be7433" }
+        layers:
+          - id: dormido
+            type: image
+            src: assets/images/taller.svg
+            condition: { var: energia, op: lt, value: 3 }
+          - id: vuelo
+            type: video
+            src: assets/video/despertar.webm
+            poster: assets/images/despertar.svg
+            playback: pingpong
+            muted: true
+            condition: { var: energia, op: gte, value: 3 }
+        balloons:
+          - id: ayuda
+            kind: caption
+            textKey: ayuda
+            rect: { x: 3, y: 5, w: 36, h: 32 }
+            condition: { var: energia, op: lte, value: 2 }
+            style: { bgColor: "#a7edcc", maxFontSize: 29 }
+          - id: recuerdo
+            kind: caption
+            textKey: recuerdo
+            rect: { x: 52, y: 4, w: 45, h: 23 }
+            condition:
+              all:
+                - { var: energia, op: gte, value: 3 }
+                - { var: relectura, op: neq, value: true }
+            style: { bgColor: "#fff1bd", maxFontSize: 29 }
+          - id: respuesta
+            kind: caption
+            textKey: respuesta
+            rect: { x: 52, y: 4, w: 45, h: 23 }
+            condition:
+              all:
+                - { var: energia, op: gte, value: 3 }
+                - { var: relectura, op: eq, value: true }
+            style: { bgColor: "#fff1bd", maxFontSize: 29 }
+          - id: canto
+            kind: sfx
+            textKey: canto
+            rect: { x: 54, y: 30, w: 19, h: 12 }
+            condition: { var: energia, op: gte, value: 3 }
+            effect: pulse
+        hotspots:
+          - id: volver
+            shape: rect
+            rect: { x: 54, y: 68, w: 22, h: 27 }
+            labelKey: abrir
+            visual: pulse
+            glowColor: "#a7edcc"
+            condition: { var: energia, op: lt, value: 3 }
+            goto: corazon
+          - id: repetir
+            shape: rect
+            rect: { x: 68, y: 82, w: 28, h: 14 }
+            visual: outline
+            glowColor: "#fff5a9"
+            labelKey: repetir
+            condition: { var: energia, op: gte, value: 3 }
+            actions:
+              - { type: set, var: energia, value: 0 }
+              - { type: set, var: fase, value: false }
+              - { type: set, var: relectura, value: true }
+            goto: pendulo

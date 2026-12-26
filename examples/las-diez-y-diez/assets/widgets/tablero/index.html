@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconstrucción</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;padding:3.5vh 3vw;background:radial-gradient(ellipse at 42% 32%,#fff5d8,#f1d8a8 75%,#c18a51);color:#2a1a14;font:600 clamp(12px,4.9vh,25px)/1.2 Georgia,serif;display:grid;grid-template-rows:auto auto 1fr auto;gap:2vh;box-shadow:inset 0 0 0 3px #cca363,inset 0 0 0 4px #814e2e}
+header{display:flex;justify-content:space-between;align-items:center;color:#82202b;font-size:.86em;letter-spacing:.07em;text-transform:uppercase}
+#p{letter-spacing:normal;text-transform:none;font-variant-numeric:tabular-nums}
+h1{font-size:1.16em;margin:0;line-height:1.15}
+h1:focus{outline:none}
+main{display:grid;grid-template-rows:repeat(3,1fr);gap:1.65vh}
+button,.note{font:inherit;color:inherit;text-align:left;padding:.3em 3vw;background:#fffae7ad;border:1px solid #ae7f43;border-left:4px solid #8e1f2a;min-height:30px}
+button{cursor:pointer;touch-action:manipulation}
+button::before{content:attr(data-o) "  /  ";text-transform:uppercase;color:#8e1f2a}
+button:hover,button:focus-visible{background:#ffe2a0;outline:2px solid #8e1f2a;outline-offset:1px}
+button[aria-invalid=true]{background:#f1cdc0;text-decoration:line-through}
+output{min-height:1.3em;font-size:.94em;color:#77172a}
+.note{display:flex;align-items:center;border-left-color:#125c4c}
+.done{color:#125c4c}
+@media(max-height:215px){
+  body{padding:7px 9px;gap:3px}
+  main{gap:3px}
+  h1{font-size:1.04em}
+  button,.note{padding:2px 6px}
+}
+</style>
+<body>
+<header><span id="t"></span><span id="p"></span></header>
+<h1 tabindex="-1" aria-describedby="p"></h1>
+<main></main>
+<output aria-live="polite" aria-atomic="true"></output>
+<script>
+const $ = q => document.querySelector(q);
+const answers = ["a","b","c"];
+let strings = {}, step = 0;
+const t = key => strings["widget." + key] || "";
+const heading = $("h1"), board = $("main"), feedback = $("output");
+function display(focus = true){
+  feedback.textContent = "";
+  board.replaceChildren();
+  const done = step === answers.length;
+  $("#p").textContent = done ? "3 / 3" : t("pregunta") + " " + (step + 1) + " / 3";
+  heading.textContent = done ? t("hecho") : t("p" + (step + 1));
+  heading.classList.toggle("done", done);
+  if(done){
+    for(let i = 1; i <= 3; i++){
+      const note = document.createElement("div");
+      note.className = "note";
+      note.textContent = t("resumen" + i);
+      board.append(note);
+    }
+  } else {
+    for(const letter of "abc"){
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.o = letter;
+      button.textContent = t("p" + (step + 1) + letter);
+      button.onclick = () => {
+        if(letter !== answers[step]){
+          button.setAttribute("aria-invalid","true");
+          feedback.textContent = t("reintenta") + " " + t("pista" + (step + 1));
+          return;
+        }
+        step++;
+        display();
+        if(step === answers.length){
+          parent.postMessage({cbxBridge:"1.0",type:"cbx:set_state",payload:{key:"deduccion",value:true}},"*");
+          parent.postMessage({cbxBridge:"1.0",type:"cbx:complete",payload:{}},"*");
+        }
+      };
+      board.append(button);
+    }
+  }
+  if(focus) heading.focus({preventScroll:true});
+}
+addEventListener("message", e => {
+  if(e.source !== parent || e.data?.type !== "cbx:init" || e.data.cbxBridge !== "1.0") return;
+  const {strings:pack, locale, state} = e.data.payload;
+  strings = pack;
+  document.documentElement.lang = locale;
+  document.title = $("#t").textContent = t("titulo");
+  step = state.deduccion === true ? answers.length : 0;
+  display(false);
+});
+</script></body></html>

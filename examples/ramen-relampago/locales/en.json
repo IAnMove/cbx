@@ -1,0 +1,39 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.ramen-relampago",
+ "locale": "en",
+ "label": "English",
+ "metadata": {
+  "title": "Lightning Ramen!"
+ },
+ "strings": {
+  "tit": "Lightning Ramen!",
+  "sub": "One bowl. Two rivals. Zero manners.",
+  "titulo.portada": "Lightning Ramen!",
+  "n1": "11:59 p.m. One bowl left at Don Miso’s.",
+  "clac": "CLACK!",
+  "d2": "I saw it first!",
+  "d1": "That broth has my name on it.",
+  "titulo.ultimo": "The last bowl",
+  "d3": "Secret technique! DRAGON NOODLE!",
+  "d4": {
+   "text": "NARUTOMAKI shield!",
+   "note": "Kuro’s spiral shield is a slice of the fish cake in the ramen."
+  },
+  "boing": "BOING!",
+  "titulo.tecnica": "Forbidden techniques",
+  "boom": "KRAKA-BOOM!",
+  "titulo.rayo_p": "The clash",
+  "d5": "The bowl.",
+  "no": "NOOOO!",
+  "d6": "Meow.",
+  "sluuurp": "SLUUURP!",
+  "titulo.caida": "The fall",
+  "d7": "Needs salt.",
+  "d8": "…Pizza?",
+  "d9": "We split it.",
+  "fin": "THE END",
+  "titulo.final": "Food critic"
+ }
+}

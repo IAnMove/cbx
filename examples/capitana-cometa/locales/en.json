@@ -1,0 +1,35 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.capitana-cometa",
+ "locale": "en",
+ "label": "English",
+ "metadata": {
+  "title": "Captain Comet vs. Monday"
+ },
+ "strings": {
+  "tit": "Captain Comet!",
+  "sub": "versus… MONDAY!",
+  "num": "No. 1 · Breakfast included!",
+  "titulo.portada": "Captain Comet vs. Monday",
+  "n1": "Nap City, 7 a.m.",
+  "d1": "RISE AND SHINE! IT’S MONDAY!",
+  "d2": "Coffee… coffee…",
+  "rin": "RIIING!",
+  "d3": "Five more minutes…",
+  "zum": "ZOOOM!",
+  "d4": "I haven’t had coffee yet!",
+  "titulo.ataque": "Rise and shine",
+  "pafo": "KAPOW!",
+  "d5": "Ha! I’m back EVERY week!",
+  "d6": "You can’t punch a Monday away…",
+  "titulo.combate": "Captain vs. clock",
+  "d7": "Breakfast?",
+  "d8": "Me? Nobody looks forward to seeing me.",
+  "n2": "Now they line up to see him.",
+  "d9": "Another croissant?",
+  "n3": "In the shadows…",
+  "dom": "SUNDAY AFTERNOON!",
+  "titulo.desayuno": "Plan B"
+ }
+}

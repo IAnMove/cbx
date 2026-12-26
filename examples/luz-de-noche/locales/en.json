@@ -1,0 +1,43 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.example.luz-de-noche.interactiva",
+  "locale": "en",
+  "label": "English",
+  "direction": "ltr",
+  "metadata": {
+    "title": "Night Light",
+    "summary": "At nightfall a tiny voice calls Inés on the radio. Tune in and tap the lighthouse to reply."
+  },
+  "strings": {
+    "pagina.titulo": "Night Light",
+    "radio.llamada": {
+      "text": "Can you leave the light on?",
+      "fontSizeScale": 1.18,
+      "note": "Inés is the lighthouse keeper. Tap the dial to clear the signal."
+    },
+    "ines.pregunta": "Which ship is calling?",
+    "luna.ninguno": "No ship.",
+    "luna.noche": {
+      "text": "It’s my first night alone.",
+      "fontSizeScale": 1.15
+    },
+    "faro.responder": "Reply",
+    "ines.respuesta": {
+      "text": "Of course. Tomorrow night, too.",
+      "fontSizeScale": 1.12
+    },
+    "costa.llamada": "Pick up",
+    "radio.dial": "Tune in",
+    "radio.ruido": "Can you… the light…?",
+    "ines.silencio": "No ships. Just a silver thread on the water.",
+    "ines.eco": "A whisper through the static. “Leave it on?”",
+    "ines.compania": "I’m right here. All night long.",
+    "radio.chispa": {
+      "text": "KSHHH",
+      "altAsset": "assets/images/chispa-en.svg"
+    }
+  },
+  "fontOverrides": {
+    "carta": "assets/fonts/LiberationSerif-BoldItalic.ttf"
+  }
+}

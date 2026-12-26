@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cerradura de reloj</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:auto;color:#ffe9bf;font:600 clamp(11px,4.6vh,22px)/1.2 Georgia,serif;display:grid;grid-template-columns:minmax(0,51fr) minmax(0,49fr);gap:3vw;align-items:center;padding:2vh 2vw;background:linear-gradient(120deg,#121a20e0,#241c18ed);box-shadow:inset 0 0 0 2px #c28b49,inset 0 0 0 5px #171411,inset 0 0 0 6px #986631;border-radius:14px}
+svg{height:auto;width:100%;max-height:92vh;touch-action:none;cursor:grab;display:block;filter:drop-shadow(0 1.2vh 1vh #000b)}
+.lado{display:flex;flex-direction:column;gap:1.75vh;min-width:0}
+p,output{margin:0}output{min-height:2.5em;color:#8df2dd}
+.fila{display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:1vw;align-items:center;text-align:center}
+.fila b{font-size:1.35em;font-variant-numeric:tabular-nums;color:#ffdc94}
+.fila small{display:block;font-size:.72em;opacity:.8}
+button{font:inherit;color:inherit;background:linear-gradient(#3c4143,#10151a);border:1px solid #daa457;border-radius:4px;box-shadow:0 2px 3px #0009;min-height:clamp(30px,12vh,54px);cursor:pointer;touch-action:manipulation}
+button:hover,button:focus-visible{outline:2px solid #fff1c9;outline-offset:2px}
+#abrir{background:linear-gradient(#ffe5a7,#b7772c);color:#241508;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.mal svg{animation:t .3s}@keyframes t{25%{transform:translateX(-1.5vw)}75%{transform:translateX(1.5vw)}}
+@media (prefers-reduced-motion:reduce){.mal svg{animation:none}}
+.fila button{font-family:system-ui,sans-serif;font-size:1.15em}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.7;cursor:default}
+@media (max-height:190px),(max-width:310px){
+  body{padding:7px;gap:2vw;grid-template-columns:45fr 55fr}
+  .fila{grid-template-columns:1fr 1.8fr 1fr}
+  #dial{font-size:.95em}
+  .lado{gap:3px}
+}
+@media (max-height:158px){
+  body{display:block}
+  svg{display:none}
+  .lado{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  #dial,output{grid-column:span 2;text-align:center}
+  #abrir{grid-column:span 2}
+}
+</style>
+<body>
+<svg preserveAspectRatio="xMidYMid meet" viewBox="-120 -120 240 240" role="img" aria-label="Reloj">
+<defs>
+<linearGradient id="laton" x2="1" y2="1"><stop stop-color="#6e3012"/><stop offset=".23" stop-color="#ffe39c"/><stop offset=".48" stop-color="#99511e"/><stop offset=".76" stop-color="#f8c463"/><stop offset="1" stop-color="#472410"/></linearGradient>
+<radialGradient id="marfil"><stop stop-color="#fff3d4"/><stop offset=".8" stop-color="#f9deac"/><stop offset="1" stop-color="#c59b63"/></radialGradient>
+</defs>
+<circle r="116" fill="url(#laton)"/><circle r="113" fill="none" stroke="#382013"/><circle r="108" fill="#301c0e"/><circle r="106" fill="url(#laton)"/><circle r="102" stroke="#382013" fill="url(#marfil)"/><circle r="55" fill="none" stroke="#89532b" opacity=".6"/><g id="marcas"></g>
+<path id="h" d="M-5 12L-4 -50L0 -58L4 -50L5 12Z" fill="#1a1620"/><path id="m" d="M-3.5 14L-2.5 -80L0 -90L2.5 -80L3.5 14Z" fill="#b3262f"/><circle r="8" fill="#c98f3b"/></svg>
+<div class="lado" role="group" aria-labelledby="dial"><p id="dial"></p>
+<div class="fila"><button data-h="-1" aria-label="−1 h">−</button><b><span id="vh" aria-live="polite">12</span><small id="hora"></small></b><button data-h="1" aria-label="+1 h">+</button></div>
+<div class="fila"><button data-m="-5" aria-label="−5 min">−</button><b><span id="vm" aria-live="polite">00</span><small id="minuto"></small></b><button data-m="5" aria-label="+5 min">+</button></div>
+<button id="abrir"></button><output aria-live="polite"></output></div>
+<script>
+const $=q=>document.querySelector(q),NS="http://www.w3.org/2000/svg";
+for(let i=0;i<60;i++){const l=document.createElementNS(NS,"line"),g=i%5===0;for(const[k,v]of Object.entries({y1:g?-84:-93,y2:-98,stroke:"#1a1620","stroke-width":g?4:1.2,transform:`rotate(${i*6})`}))l.setAttribute(k,v);$("#marcas").append(l);
+ if(g){const t=document.createElementNS(NS,"text"),a=i*6*Math.PI/180;t.textContent=i/5||12;for(const[k,v]of Object.entries({x:Math.sin(a)*70,y:-Math.cos(a)*70+7,"text-anchor":"middle","font-size":19,"font-weight":"bold","font-family":"Georgia,serif",fill:"#1a1620"}))t.setAttribute(k,v);$("#marcas").append(t)}}
+let minutes = 0, strings = {}, attempts = 0, portrait = false, solved = false;
+let drag = null;
+const t = name => strings["widget." + name] || "";
+const tell = (type,payload) => parent.postMessage({cbxBridge:"1.0",type:"cbx:"+type,payload},"*");
+const controls = [...document.querySelectorAll("[data-h],[data-m]")];
+function draw(){
+  minutes = (minutes + 720) % 720;
+  const h = Math.floor(minutes / 60) || 12, m = String(minutes % 60).padStart(2, "0");
+  $("#m").setAttribute("transform", "rotate(" + minutes % 60 * 6 + ")");
+  $("#h").setAttribute("transform", "rotate(" + minutes / 2 + ")");
+  $("svg").setAttribute("aria-label", h + ":" + m);
+  $("#vh").textContent = h;
+  $("#vm").textContent = m;
+}
+draw();
+addEventListener("message", e => {
+  if(e.source !== parent || e.data?.type !== "cbx:init" || e.data.cbxBridge !== "1.0") return;
+  const {strings:pack, state, locale} = e.data.payload;
+  strings = pack;
+  portrait = state.foto === true;
+  solved = state.caja === true;
+  document.documentElement.lang = locale;
+  document.title = t("cerradura");
+  for(const key of ["dial","hora","minuto","abrir"]) $("#" + key).textContent = t(key);
+  for(const b of controls){
+    const kind = b.dataset.h ? "h" : "m";
+    b.setAttribute("aria-label", t((Number(b.dataset[kind]) > 0 ? "mas_" : "menos_") + kind));
+    b.setAttribute("aria-describedby", "v" + kind + " " + (kind === "h" ? "hora" : "minuto"));
+  }
+  if(solved){ minutes = 275; draw(); }
+  $("output").textContent = solved ? t("si") : "";
+});
+function adjust(unit,delta){
+  if(solved) return;
+  // Los botones cambian campos independientes. Al arrastrar sí se da la vuelta al reloj.
+  minutes = unit === "h" ? minutes + delta * 60 : minutes - minutes % 60 + (minutes % 60 + delta + 60) % 60;
+  draw();
+}
+for(const button of controls){
+  const unit = button.dataset.h ? "h" : "m";
+  button.onclick = () => adjust(unit, Number(button.dataset[unit]));
+  button.onkeydown = e => {
+    if(!["ArrowUp","ArrowRight","ArrowDown","ArrowLeft"].includes(e.key)) return;
+    e.preventDefault();
+    adjust(unit, (unit === "h" ? 1 : 5) * (e.key === "ArrowUp" || e.key === "ArrowRight" ? 1 : -1));
+  };
+}
+const clock = $("svg");
+function polar(e){
+  const r = clock.getBoundingClientRect();
+  const x = e.clientX - r.left - r.width / 2, y = r.top + r.height / 2 - e.clientY;
+  return {angle:(Math.atan2(x,y) * 180 / Math.PI + 360) % 360, radius:2 * Math.hypot(x,y) / Math.min(r.width,r.height)};
+}
+function move(e){
+  if(solved || !drag || e.pointerId !== drag.id) return;
+  const {angle,radius} = polar(e);
+  if(radius < .08) return;
+  const m = minutes % 60;
+  if(drag.hand === "m"){
+    const next = Math.round(angle / 30) * 5 % 60;
+    const jump = next - m;
+    minutes += jump > 30 ? jump - 60 : jump < -30 ? jump + 60 : jump;
+  } else {
+    minutes = Math.round((angle * 2 - m) / 60) * 60 + m;
+  }
+  draw();
+}
+clock.onpointerdown = e => {
+  if(drag || solved || e.button !== 0) return;
+  const {angle,radius} = polar(e);
+  if(radius < .08 || radius > 1) return;
+  const dist = angle2 => Math.abs((angle - angle2 + 540) % 360 - 180);
+  const dh = dist(minutes / 2), dm = dist(minutes % 60 * 6);
+  // Incluso a las doce en punto, el tramo interior permite mover la aguja corta.
+  const hour = Math.abs(dh - dm) < 6 ? radius < .5 : dh < dm;
+  drag = {id:e.pointerId,hand:hour ? "h" : "m"};
+  clock.setPointerCapture(e.pointerId);
+  move(e);
+};
+clock.onpointermove = move;
+clock.onpointerup = clock.onpointercancel = clock.onlostpointercapture = e => {
+  if(drag?.id === e.pointerId) drag = null;
+};
+$("#abrir").onclick = () => {
+  if(!t("abrir") || solved) return;
+  if(minutes === 275){
+    solved = true;
+    $("output").textContent = t("si");
+    tell("play_sfx", {src:"assets/widgets/dial/caja.mp3",volume:.8});
+    tell("set_state", {key:"caja",value:true});
+    tell("complete", {});
+    return;
+  }
+  attempts++;
+  $("output").textContent = t(!portrait ? "no" : attempts > 1 ? "memoria" : "pista");
+  document.body.classList.remove("mal");
+  void document.body.offsetWidth;
+  document.body.classList.add("mal");
+};
+</script></body></html>

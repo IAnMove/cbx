@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#070d1c"/>
+  <polygon points="320,120 210,360 430,360" fill="#38bdf8" opacity="0.22"/>
+  <ellipse cx="320" cy="110" rx="54" ry="18" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="320" cy="114" r="9" fill="#f43f5e"/>
+  <text x="320" y="330" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="16">POLICE DRONE SCANNER — SCRUBBABLE TIMELINE</text>
+</svg>

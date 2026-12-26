@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="1200" fill="url(#sky)"/>
+  <g fill="#020617">
+    <rect x="0" y="420" width="170" height="780"/>
+    <rect x="190" y="340" width="160" height="860"/>
+    <rect x="460" y="300" width="170" height="900"/>
+    <rect x="650" y="390" width="150" height="810"/>
+  </g>
+  <rect x="220" y="480" width="360" height="110" rx="14" fill="#090d16" stroke="#38bdf8" stroke-width="5" filter="url(#glow)"/>
+  <text x="400" y="550" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-weight="900" font-size="48" letter-spacing="6" filter="url(#glow)">BAR AZUL</text>
+  <g stroke="#38bdf8" stroke-opacity="0.28" stroke-width="2">
+    <line x1="80" y1="0" x2="40" y2="380"/><line x1="260" y1="50" x2="210" y2="490"/>
+    <line x1="510" y1="0" x2="460" y2="420"/><line x1="710" y1="80" x2="660" y2="540"/>
+  </g>
+  <ellipse cx="400" cy="1080" rx="280" ry="42" fill="#38bdf8" opacity="0.22"/>
+  <path d="M355 1040 L372 780 L428 780 L445 1040 Z" fill="#020617"/>
+  <circle cx="400" cy="740" r="32" fill="#020617"/>
+  <text x="400" y="170" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-weight="900" font-size="68" letter-spacing="4">LLUVIA DE NEÓN</text>
+  <text x="400" y="230" text-anchor="middle" fill="#f472b6" font-family="sans-serif" font-weight="700" font-size="24" letter-spacing="8">CBX v1.0 DEMO INTERACTIVO</text>
+</svg>

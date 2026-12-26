@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sector 7</title>
+<style>
+  * { box-sizing: border-box }
+  html, body { margin: 0; width: 100%; height: 100% }
+  body {
+    display: grid; justify-items: center;
+    font: 600 clamp(11px, 4vmin, 15px)/1.2 ui-monospace, monospace;
+    color: #e0f2fe; background: #070d1a;
+  }
+  .pad {
+    width: min(100%, 360px); height: 100%; min-height: 158px;
+    background: linear-gradient(140deg, #162740, #081222);
+    border: 1px solid #38bdf8; border-radius: 4vmin;
+    display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: clamp(2px, 1.6vmin, 8px); padding: clamp(3px, 2vmin, 10px);
+  }
+  .label { text-align: center; color: #7dd3fc; letter-spacing: .12em }
+  .screen {
+    display: block; border-radius: .35em; color: #67e8f9;
+    background: #020617; border: 1px solid #366089;
+    font-size: clamp(15px, 8vmin, 30px); text-align: center;
+    letter-spacing: .38em; padding-left: .38em; line-height: 1.45;
+  }
+  .screen.ok { color: #86efac; border-color: #4ade80 }
+  .screen.err { color: #fda4af; border-color: #fb7185 }
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr); gap: clamp(2px, 1.4vmin, 6px);
+  }
+  button {
+    border: 1px solid #476382; background: #1e324d; border-radius: 1.6vmin;
+    color: #fff; padding: 0; min-height: 0; cursor: pointer; touch-action: manipulation;
+    font: inherit; font-size: clamp(12px, 6vmin, 21px);
+  }
+  button:hover:enabled { background: #365579; border-color: #7dd3fc }
+  button:focus-visible { outline: 2px solid #fef08a; outline-offset: -3px }
+  button:active:enabled { background: #0369a1 }
+  button:disabled { opacity: .48; cursor: default }
+  .ok-btn { background: #075985; border-color: #38bdf8 }
+  .clr-btn { background: #672538; border-color: #fb7185 }
+  .footer { display: flex; align-items: center; gap: .45em; min-height: 2.4em }
+  .status { flex: 1; overflow-wrap: anywhere }
+  .help-btn { font-size: inherit; padding: .5em; color: #bae6fd }
+  @media (max-height: 230px), (max-width: 190px) {
+    .pad { grid-template-rows: auto minmax(0, 1fr) auto }
+    .label { display: none }
+    .footer { min-height: 2em }
+    .help-btn { padding: .3em }
+  }
+  @media (max-height: 158px) {
+    .pad { min-height: 124px }
+    .screen { line-height: 1.1 }
+  }
+</style>
+</head>
+<body>
+<main class="pad">
+  <div id="lbl" class="label"></div>
+  <output id="scr" class="screen" aria-atomic="true"></output>
+  <div id="grid" class="grid" role="group"></div>
+  <div class="footer">
+    <div id="st" class="status" role="status" aria-atomic="true"></div>
+    <button id="helpBtn" class="help-btn" type="button" aria-controls="st"></button>
+  </div>
+</main>
+<script>
+  const defaults = {
+    prompt: "CÓDIGO DE ACCESO", unlocked: "Puerta abierta", denied: "Código incorrecto",
+    incomplete: "Faltan cifras", clear: "Borrar todo", confirm: "Confirmar código",
+    hint_idle: "Cuatro cifras y OK", hint_step1: "Usa la luz UV en la pared",
+    hint_step2: "Clave 2049", help_btn: "? Ayuda"
+  };
+  const hints = ["hint_idle", "hint_step1", "hint_step2"];
+  const scr = document.getElementById("scr");
+  const lbl = document.getElementById("lbl");
+  const st = document.getElementById("st");
+  const grid = document.getElementById("grid");
+  const helpBtn = document.getElementById("helpBtn");
+  const buttons = new Map();
+  let strings = { ...defaults };
+  let targetCode = "2049";
+  let input = "";
+  let unlocked = false;
+  let typed = false;
+  let helpLevel = 0;
+  let error = "";
+
+  function send(type, payload) {
+    window.parent.postMessage({ cbxBridge: "1.0", type, payload }, "*");
+  }
+
+  function render() {
+    document.title = lbl.textContent = strings.prompt;
+    grid.setAttribute("aria-label", strings.prompt);
+    buttons.get("CLR").setAttribute("aria-label", strings.clear);
+    buttons.get("OK").setAttribute("aria-label", strings.confirm);
+    for (const b of buttons.values()) b.disabled = unlocked;
+    helpBtn.hidden = unlocked;
+    helpBtn.textContent = strings.help_btn;
+    scr.className = "screen" + (unlocked ? " ok" : error ? " err" : "");
+    const digits = input.padEnd(targetCode.length, "·");
+    scr.textContent = unlocked ? "✓" : digits;
+    scr.setAttribute("aria-label", unlocked ? strings.unlocked : digits.split("").join(" "));
+    st.textContent = unlocked ? strings.unlocked : strings[error || hints[helpLevel]];
+  }
+
+  helpBtn.addEventListener("click", () => {
+    typed = false;
+    helpLevel = (helpLevel + 1) % hints.length;
+    error = "";
+    render();
+  });
+
+  function press(key) {
+    if (unlocked) return;
+    if (/^[0-9]$/.test(key) && input.length === targetCode.length) return;
+    send("cbx:play_sfx", { src: "assets/audio/keypad_beep.ogg", volume: 0.62 });
+    send("cbx:haptic", { pattern: "light_tap" });
+    error = "";
+    if (key === "CLR") {
+      input = "";
+    } else if (key === "Backspace") {
+      input = input.slice(0, -1);
+    } else if (key === "OK") {
+      if (input.length < targetCode.length) {
+        error = "incomplete";
+      } else if (input !== targetCode) {
+        error = "denied";
+        input = "";
+      } else {
+        unlocked = true;
+        send("cbx:set_state", { key: "door_unlocked", value: true });
+        send("cbx:haptic", { pattern: "heavy_impact" });
+        send("cbx:complete", { advance: false });
+      }
+    } else {
+      input += key;
+    }
+    render();
+  }
+
+  for (const key of ["1","2","3","4","5","6","7","8","9","CLR","0","OK"]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = key === "CLR" ? "C" : key;
+    if (key === "OK") b.className = "ok-btn";
+    if (key === "CLR") b.className = "clr-btn";
+    b.addEventListener("click", () => { typed = false; press(key); });
+    grid.appendChild(b);
+    buttons.set(key, b);
+  }
+
+  window.addEventListener("keydown", (ev) => {
+    if (ev.altKey || ev.metaKey || ev.ctrlKey || ev.isComposing || unlocked) return;
+    if (ev.key === "Tab") typed = false;
+    let key = ev.key;
+    if (key === "Enter") {
+      if (!typed && document.activeElement?.tagName === "BUTTON") return;
+      key = "OK";
+    } else if (key === "Delete") {
+      key = "CLR";
+    } else if (key !== "Backspace" && !/^[0-9]$/.test(key)) {
+      return;
+    }
+    ev.preventDefault();
+    if (ev.repeat) return;
+    typed = true;
+    press(key);
+  });
+
+  window.addEventListener("message", (ev) => {
+    const msg = ev.data;
+    if (ev.source !== window.parent || msg?.cbxBridge !== "1.0" || msg.type !== "cbx:init") return;
+    const p = msg.payload || {};
+    const code = String(p.params?.targetCode ?? "");
+    if (/^[0-9]{4}$/.test(code)) targetCode = code;
+    unlocked = p.state?.door_unlocked === true;
+    if (typeof p.locale === "string") document.documentElement.lang = p.locale;
+    for (const key of Object.keys(defaults)) {
+      const value = p.strings?.["widget.keypad." + key];
+      strings[key] = typeof value === "string" && value ? value : defaults[key];
+    }
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

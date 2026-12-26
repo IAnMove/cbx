@@ -1,0 +1,35 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.demo.capitana-cometa",
+ "locale": "es",
+ "label": "Español",
+ "metadata": {
+  "title": "Capitana Cometa contra el Lunes"
+ },
+ "strings": {
+  "tit": "¡Capitana Cometa!",
+  "sub": "contra… ¡EL LUNES!",
+  "num": "N.º 1 · ¡Desayuno incluido!",
+  "titulo.portada": "Capitana Cometa contra el Lunes",
+  "n1": "Ciudad Siesta, 7:00",
+  "d1": "¡ARRIBA! ¡ES LUNES!",
+  "d2": "Café… café…",
+  "rin": "¡RIIING!",
+  "d3": "Cinco minutos más…",
+  "zum": "¡ZUUUM!",
+  "d4": "¡Y yo sin café!",
+  "titulo.ataque": "El despertar",
+  "pafo": "¡PAAAF!",
+  "d5": "¡Ja! ¡Vuelvo CADA semana!",
+  "d6": "A golpes no se arregla un lunes…",
+  "titulo.combate": "Capitana contra despertador",
+  "d7": "¿Desayunamos?",
+  "d8": "¿Conmigo? Nadie me espera con ganas.",
+  "n2": "Ahora hacen cola para verlo.",
+  "d9": "¿Otro cruasán?",
+  "n3": "Y en la sombra…",
+  "dom": "¡DOMINGO POR LA TARDE!",
+  "titulo.desayuno": "El plan B"
+ }
+}

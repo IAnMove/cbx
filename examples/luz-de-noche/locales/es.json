@@ -1,0 +1,36 @@
+{
+  "cbxLocaleVersion": "1.0",
+  "comicId": "org.cbx.example.luz-de-noche.interactiva",
+  "locale": "es",
+  "label": "Español",
+  "direction": "ltr",
+  "strings": {
+    "pagina.titulo": "Luz de noche",
+    "radio.llamada": {
+      "text": "¿Me dejas la luz encendida?",
+      "fontSizeScale": 1.18,
+      "note": "Inés es la farera. Al pulsar el dial se limpia la señal."
+    },
+    "ines.pregunta": "¿Qué barco llama?",
+    "luna.ninguno": "Ninguno.",
+    "luna.noche": {
+      "text": "Es mi primera noche sola.",
+      "fontSizeScale": 1.15
+    },
+    "faro.responder": "Responder",
+    "ines.respuesta": {
+      "text": "Claro. Y mañana también.",
+      "fontSizeScale": 1.12
+    },
+    "costa.llamada": "Atender",
+    "radio.dial": "Sintonizar",
+    "radio.ruido": "¿Me dejas… la luz…?",
+    "ines.silencio": "Ni un barco. Solo un hilo de plata en el agua.",
+    "ines.eco": "Entre los chasquidos, una última palabra. «¿Encendida?»",
+    "ines.compania": "Aquí estoy. Toda la noche.",
+    "radio.chispa": {
+      "text": "KRSSS",
+      "altAsset": "assets/images/chispa-es.svg"
+    }
+  }
+}

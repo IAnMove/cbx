@@ -1,0 +1,23 @@
+# Arte de Luz de noche
+
+Se utilizó la herramienta integrada de generación de imágenes para crear la página en español y, en una segunda pasada, la plancha con los globos vacíos para la rotulación desde el lector.
+
+## Página rotulada
+
+```text
+Use case: illustration-story. Draw a finished original ONE-PAGE SPANISH comic titled “LUZ DE NOCHE”. One portrait 2:3 print, perfectly frontal, the whole page edge to edge, 1536 by 2304 if possible. Beautiful collectible illustrated short comic for all ages. A little mysterious at first, an incredibly tender visual punchline. Masterful hand-inked graphic storytelling with fluid brush lines, deep petrol navy shadows, painterly gouache, subtle screenprinted halftones, paper grain and exquisite little details, luminous apricot and buttery yellows against a rich indigo, violet and turquoise sea. Charming expressive slightly exaggerated character designs, bold silhouettes. Clean thin cream paper outer border and narrow uninterrupted cream gutters. Strictly FOUR rectangular comic panels in THREE horizontal rows, no overlap between panels. No extra insets. French/Spanish graphic album production quality.
+
+Panel 1 fills the ENTIRE width top ~29% of page. Spectacular wide coastal establishing shot at deep blue twilight. Windswept grass, tiny gull silhouettes, speckles of seafoam on rocks, pink at the horizon, single ivory lighthouse with ruby cap, narrow red bands and balcony on the RIGHT cliff, attached cottage lit amber. Its beacon is still OFF. No moon visible yet. Integrate very large, gorgeous hand-painted warm ivory two-line TITLE on the dark blue sky LEFT, "LUZ DE" then "NOCHE", playful elegant retro brush letters with a golden four-point star ornament. No subtitle or captions.
+
+Middle row is ~30% height, two equal panels side by side. Middle LEFT panel: atmospheric extreme close-up of an old teal marine radio on a wooden desk, amber tuning light, grille, coiled cord, a ceramic coffee mug, two small lightning lines of sound, dark inside the lighthouse. A single generous ivory radio balloon above with a zigzag tail very clearly pointing at its speaker, reading exactly “¿ME DEJAS LA LUZ ENCENDIDA?”. Middle RIGHT panel: close shot, the very expressive young adult woman lighthouse keeper in a saffron yellow oilskin and a red wool cap, short black curls, freckles, holds the corded microphone close to her lips, eyes glancing up with one eyebrow raised, curious, warm lamplight, dark window and brass framing behind. One ivory speech balloon at the top with a tail towards her mouth, “¿QUÉ BARCO LLAMA?”.
+
+Bottom panel fills the ENTIRE width and remaining ~41% of page. A breathtaking expansive night ocean scattered with reflected starlight. Distant SAME red and white lighthouse on the low cliff at far LOWER LEFT NOW shining a warm broad diagonal golden beam up across the sea. The big reveal: in the sky on the RIGHT, a single, giant, luminous golden CRESCENT MOON with a sleepy sweet little face, shut eyes, warm rosy cheek and a tiny floppy blue sleeping cap, cuddling a soft little white stuffed bunny in the curve of the crescent, nestled on clouds above the dark waves, soothed by the light. The moon itself is the character, no person sitting on it. Two linked ivory speech balloons upper LEFT in the sky, their tail pointing to the crescent's face, “NINGUNO.” and “ES MI PRIMERA NOCHE SOLA.” Leave the bottom left lighthouse visible with room around it. No caption. End.
+
+Carefully hand lettered in BLACK bold uppercase comic lettering. Spanish punctuation and accents perfect. The ONLY typography in the image is “LUZ DE NOCHE”, “¿ME DEJAS LA LUZ ENCENDIDA?”, “¿QUÉ BARCO LLAMA?”, “NINGUNO.”, “ES MI PRIMERA NOCHE SOLA.” No quotes printed, no extra words, no credits, no signature, no watermark, no page number.
+```
+
+## Plancha para el lector
+
+```text
+Use case: text-localization. Create the unlettered background artwork file needed for an interactive lettering layer over this exact Spanish comic page. Only remove the black text characters INSIDE the speech balloons (four sentences, in the two middle panels and the bottom panel). Replace those black text letters with the SAME cream paper texture as their surrounding balloon fills. IMPORTANT: the balloons themselves including their black contours, exact sizes, locations, tails, shapes and joining lines must all remain in place and completely empty, so digital text can be inserted later. Keep the two-line painted title "LUZ DE NOCHE" and its star intact, that is the only typography that remains. Preserve ALL other artwork, including the radio, the lighthouse and the lighthouse keeper, moon with bunny, margins, exact composition and cream gutters, 2:3 portrait format. Absolutely no new content, no re-design.
+```

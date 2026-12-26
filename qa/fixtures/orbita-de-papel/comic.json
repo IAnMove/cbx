@@ -1,0 +1,1064 @@
+{
+  "cbxVersion": "1.0",
+  "id": "org.cbx.demo.orbita-de-papel",
+  "metadata": {
+    "title": "Órbita de papel",
+    "genres": [
+      "poesía",
+      "fantasía"
+    ],
+    "coverAsset": "assets/images/p1_1.svg",
+    "license": "CC-BY-4.0",
+    "summary": "Una pajarita busca dónde duerme el sol. Sigue su vuelo de derecha a izquierda."
+  },
+  "reading": {
+    "direction": "rtl",
+    "defaultView": "double",
+    "defaultLocale": "es",
+    "locales": [
+      "es",
+      "en"
+    ],
+    "pageAspectRatio": "3:4"
+  },
+  "initialState": {
+    "leida": false
+  },
+  "fonts": [
+    {
+      "id": "patrickhand",
+      "family": "Patrick Hand",
+      "src": "assets/fonts/PatrickHand.ttf",
+      "weight": "400",
+      "style": "normal"
+    }
+  ],
+  "pages": [
+    {
+      "id": "hoja1",
+      "titleKey": "hoja1",
+      "template": "splash",
+      "margin": 2,
+      "gutter": 2,
+      "background": "#fff1d2",
+      "panels": [
+        {
+          "id": "p1_1",
+          "slot": 0,
+          "aspectRatio": "900:1200",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p1_1",
+              "type": "image",
+              "src": "assets/images/p1_1.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p1_1_linea1",
+              "textKey": "p1_1.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#fff1d2",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 76,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "art_region",
+              "effect": "none",
+              "rect": {
+                "x": 2,
+                "y": 3,
+                "w": 96,
+                "h": 16
+              },
+              "trigger": "immediate"
+            }
+          ]
+        }
+      ],
+      "atmosphere": {
+        "ambilight": "#188588"
+      }
+    },
+    {
+      "id": "hoja2",
+      "titleKey": "hoja2",
+      "template": "split-h",
+      "margin": 2,
+      "gutter": 2,
+      "background": "#fff1d2",
+      "panels": [
+        {
+          "id": "p2_1",
+          "slot": 0,
+          "aspectRatio": "900:590",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p2_1",
+              "type": "image",
+              "src": "assets/images/p2_1.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p2_1_linea1",
+              "textKey": "p2_1.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "typewriter",
+              "rect": {
+                "x": 11,
+                "y": 5,
+                "w": 78,
+                "h": 19
+              },
+              "trigger": "immediate"
+            }
+          ]
+        },
+        {
+          "id": "p2_2",
+          "slot": 1,
+          "aspectRatio": "900:590",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p2_2",
+              "type": "image",
+              "src": "assets/images/p2_2.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p2_2_linea1",
+              "textKey": "p2_2.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 18,
+                "y": 4,
+                "w": 64,
+                "h": 17
+              },
+              "trigger": "immediate"
+            }
+          ]
+        }
+      ],
+      "atmosphere": {
+        "ambilight": "#b85847"
+      }
+    },
+    {
+      "id": "hoja3",
+      "titleKey": "hoja3",
+      "template": "hero-top-3",
+      "margin": 2,
+      "gutter": 2,
+      "background": "#fff1d2",
+      "panels": [
+        {
+          "id": "p3_1",
+          "slot": 0,
+          "aspectRatio": "900:648",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p3_1",
+              "type": "image",
+              "src": "assets/images/p3_1.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p3_1_linea1",
+              "textKey": "p3_1.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 10,
+                "y": 6,
+                "w": 80,
+                "h": 17
+              },
+              "trigger": "immediate"
+            }
+          ]
+        },
+        {
+          "id": "p3_2",
+          "slot": 1,
+          "aspectRatio": "440:530",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p3_2",
+              "type": "image",
+              "src": "assets/images/p3_2.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p3_2_linea1",
+              "textKey": "p3_2.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 8,
+                "y": 5,
+                "w": 84,
+                "h": 16
+              },
+              "trigger": "immediate"
+            }
+          ]
+        },
+        {
+          "id": "p3_3",
+          "slot": 2,
+          "aspectRatio": "440:530",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p3_3",
+              "type": "image",
+              "src": "assets/images/p3_3.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": []
+        }
+      ],
+      "atmosphere": {
+        "ambilight": "#385577"
+      }
+    },
+    {
+      "id": "hoja4",
+      "titleKey": "hoja4",
+      "template": "cinematic-3",
+      "margin": 2,
+      "gutter": 2,
+      "background": "#fff1d2",
+      "panels": [
+        {
+          "id": "p4_1",
+          "slot": 0,
+          "aspectRatio": "900:386",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p4_1",
+              "type": "image",
+              "src": "assets/images/p4_1.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": []
+        },
+        {
+          "id": "p4_2",
+          "slot": 1,
+          "aspectRatio": "900:386",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p4_2",
+              "type": "image",
+              "src": "assets/images/p4_2.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": []
+        },
+        {
+          "id": "p4_3",
+          "slot": 2,
+          "aspectRatio": "900:386",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p4_3",
+              "type": "image",
+              "src": "assets/images/p4_3.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p4_3_linea1",
+              "textKey": "p4_3.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 31,
+                "y": 62,
+                "w": 66,
+                "h": 29
+              },
+              "trigger": "immediate"
+            }
+          ]
+        }
+      ],
+      "atmosphere": {
+        "ambilight": "#20596b"
+      }
+    },
+    {
+      "id": "hoja5",
+      "titleKey": "hoja5",
+      "template": "split-v",
+      "margin": 2,
+      "gutter": 2,
+      "background": "#fff1d2",
+      "panels": [
+        {
+          "id": "p5_1",
+          "slot": 0,
+          "aspectRatio": "440:1200",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p5_1",
+              "type": "image",
+              "src": "assets/images/p5_1.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p5_1_linea1",
+              "textKey": "p5_1.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 6,
+                "y": 5,
+                "w": 88,
+                "h": 14
+              },
+              "trigger": "immediate"
+            }
+          ]
+        },
+        {
+          "id": "p5_2",
+          "slot": 1,
+          "aspectRatio": "440:1200",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p5_2",
+              "type": "image",
+              "src": "assets/images/p5_2.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p5_2_linea1",
+              "textKey": "p5_2.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 6,
+                "y": 73,
+                "w": 88,
+                "h": 12
+              },
+              "trigger": "immediate"
+            }
+          ]
+        }
+      ],
+      "atmosphere": {
+        "ambilight": "#759cba",
+        "particles": "snow"
+      }
+    },
+    {
+      "id": "hoja6",
+      "titleKey": "hoja6",
+      "template": "grid-2x3",
+      "margin": 2,
+      "gutter": 2,
+      "background": "#fff1d2",
+      "panels": [
+        {
+          "id": "p6_1",
+          "slot": 0,
+          "aspectRatio": "440:386",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p6_1",
+              "type": "image",
+              "src": "assets/images/p6_1.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [],
+          "beatId": "eclipse_1",
+          "beatLayout": "row"
+        },
+        {
+          "id": "p6_2",
+          "slot": 1,
+          "aspectRatio": "440:386",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p6_2",
+              "type": "image",
+              "src": "assets/images/p6_2.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [],
+          "beatId": "eclipse_1",
+          "beatLayout": "row"
+        },
+        {
+          "id": "p6_3",
+          "slot": 2,
+          "aspectRatio": "440:386",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p6_3",
+              "type": "image",
+              "src": "assets/images/p6_3.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [],
+          "beatId": "eclipse_2",
+          "beatLayout": "row"
+        },
+        {
+          "id": "p6_4",
+          "slot": 3,
+          "aspectRatio": "440:386",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p6_4",
+              "type": "image",
+              "src": "assets/images/p6_4.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [],
+          "beatId": "eclipse_2",
+          "beatLayout": "row"
+        },
+        {
+          "id": "p6_5",
+          "slot": 4,
+          "aspectRatio": "440:386",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p6_5",
+              "type": "image",
+              "src": "assets/images/p6_5.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [],
+          "beatId": "eclipse_3",
+          "beatLayout": "row"
+        },
+        {
+          "id": "p6_6",
+          "slot": 5,
+          "aspectRatio": "440:386",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p6_6",
+              "type": "image",
+              "src": "assets/images/p6_6.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [],
+          "beatId": "eclipse_3",
+          "beatLayout": "row"
+        }
+      ],
+      "atmosphere": {
+        "ambilight": "#0c1830"
+      }
+    },
+    {
+      "id": "hoja7",
+      "titleKey": "hoja7",
+      "template": "custom",
+      "margin": 2,
+      "gutter": 2,
+      "background": "#fff1d2",
+      "panels": [
+        {
+          "id": "p7_1",
+          "aspectRatio": "900:450",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p7_1",
+              "type": "image",
+              "src": "assets/images/p7_1.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p7_1_linea1",
+              "textKey": "p7_1.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 6,
+                "y": 31,
+                "w": 51,
+                "h": 28
+              },
+              "trigger": "immediate"
+            }
+          ],
+          "frame": {
+            "shape": "polygon",
+            "points": [
+              [
+                2,
+                2
+              ],
+              [
+                98,
+                2
+              ],
+              [
+                98,
+                28
+              ],
+              [
+                2,
+                38
+              ]
+            ]
+          }
+        },
+        {
+          "id": "p7_2",
+          "aspectRatio": "900:462",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p7_2",
+              "type": "image",
+              "src": "assets/images/p7_2.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p7_2_linea1",
+              "textKey": "p7_2.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "tremble",
+              "rect": {
+                "x": 4,
+                "y": 43,
+                "w": 48,
+                "h": 31
+              },
+              "trigger": "immediate"
+            }
+          ],
+          "frame": {
+            "shape": "polygon",
+            "points": [
+              [
+                2,
+                40
+              ],
+              [
+                98,
+                30
+              ],
+              [
+                98,
+                67
+              ],
+              [
+                2,
+                67
+              ]
+            ]
+          }
+        },
+        {
+          "id": "p7_3",
+          "aspectRatio": "900:362",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p7_3",
+              "type": "image",
+              "src": "assets/images/p7_3.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p7_3_linea1",
+              "textKey": "p7_3.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#fff1d2",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 76,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "art_region",
+              "effect": "pulse",
+              "rect": {
+                "x": 49,
+                "y": 13,
+                "w": 26,
+                "h": 30
+              },
+              "trigger": "immediate"
+            }
+          ],
+          "frame": {
+            "shape": "rounded",
+            "rect": {
+              "x": 2,
+              "y": 69,
+              "w": 96,
+              "h": 29,
+              "radius": 4
+            }
+          }
+        }
+      ],
+      "atmosphere": {
+        "ambilight": "#11243b"
+      }
+    },
+    {
+      "id": "hoja8",
+      "titleKey": "hoja8",
+      "template": "grid-2x2",
+      "margin": 2,
+      "gutter": 2,
+      "background": "#fff1d2",
+      "panels": [
+        {
+          "id": "p8_1",
+          "slot": 0,
+          "aspectRatio": "440:590",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p8_1",
+              "type": "image",
+              "src": "assets/images/p8_1.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p8_1_linea1",
+              "textKey": "p8_1.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 6,
+                "y": 4,
+                "w": 88,
+                "h": 18
+              },
+              "trigger": "immediate"
+            }
+          ]
+        },
+        {
+          "id": "p8_2",
+          "slot": 1,
+          "aspectRatio": "440:590",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p8_2",
+              "type": "image",
+              "src": "assets/images/p8_2.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p8_2_linea1",
+              "textKey": "p8_2.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 6,
+                "y": 5,
+                "w": 88,
+                "h": 18
+              },
+              "trigger": "immediate"
+            }
+          ]
+        },
+        {
+          "id": "p8_3",
+          "slot": 2,
+          "aspectRatio": "440:590",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p8_3",
+              "type": "image",
+              "src": "assets/images/p8_3.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p8_3_linea1",
+              "textKey": "p8_3.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 6,
+                "y": 3,
+                "w": 88,
+                "h": 15
+              },
+              "trigger": "immediate"
+            }
+          ]
+        },
+        {
+          "id": "p8_4",
+          "slot": 3,
+          "aspectRatio": "440:590",
+          "reveal": "peek",
+          "layers": [
+            {
+              "id": "paisaje_p8_4",
+              "type": "image",
+              "src": "assets/images/p8_4.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p8_4_linea1",
+              "textKey": "p8_4.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 9,
+                "y": 68,
+                "w": 82,
+                "h": 17
+              },
+              "trigger": "immediate"
+            }
+          ]
+        }
+      ],
+      "atmosphere": {
+        "ambilight": "#7b3644"
+      }
+    },
+    {
+      "id": "hoja9",
+      "titleKey": "hoja9",
+      "template": "hero-bottom-3",
+      "margin": 2,
+      "gutter": 2,
+      "background": "#fff1d2",
+      "panels": [
+        {
+          "id": "p9_1",
+          "slot": 0,
+          "aspectRatio": "440:530",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p9_1",
+              "type": "image",
+              "src": "assets/images/p9_1.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p9_1_linea1",
+              "textKey": "p9_1.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 6,
+                "y": 5,
+                "w": 88,
+                "h": 20
+              },
+              "trigger": "immediate"
+            }
+          ]
+        },
+        {
+          "id": "p9_2",
+          "slot": 1,
+          "aspectRatio": "440:530",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p9_2",
+              "type": "image",
+              "src": "assets/images/p9_2.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": []
+        },
+        {
+          "id": "p9_3",
+          "slot": 2,
+          "aspectRatio": "900:648",
+          "reveal": "cut",
+          "layers": [
+            {
+              "id": "paisaje_p9_3",
+              "type": "image",
+              "src": "assets/images/p9_3.svg",
+              "fit": "fill"
+            }
+          ],
+          "balloons": [
+            {
+              "id": "p9_3_linea1",
+              "textKey": "p9_3.linea1",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#11243b",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "caption",
+              "effect": "none",
+              "rect": {
+                "x": 7,
+                "y": 4,
+                "w": 86,
+                "h": 19
+              },
+              "trigger": "immediate"
+            },
+            {
+              "id": "p9_3_linea2",
+              "textKey": "p9_3.linea2",
+              "style": {
+                "bgColor": "#fff1d2",
+                "textColor": "#fff1d2",
+                "borderWidth": 0,
+                "minFontSize": 10,
+                "maxFontSize": 26,
+                "align": "center"
+              },
+              "fontId": "patrickhand",
+              "kind": "art_region",
+              "effect": "typewriter",
+              "rect": {
+                "x": 4,
+                "y": 87,
+                "w": 92,
+                "h": 12
+              },
+              "trigger": "hotspot",
+              "hotspotId": "carta"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "carta",
+              "shape": "rect",
+              "rect": {
+                "x": 41,
+                "y": 53,
+                "w": 38,
+                "h": 32
+              },
+              "cursor": "inspect",
+              "labelKey": "abrir_carta",
+              "visual": "pulse",
+              "glowColor": "#fff1d2",
+              "condition": {
+                "var": "leida",
+                "op": "eq",
+                "value": false
+              },
+              "actions": [
+                {
+                  "type": "set",
+                  "var": "leida",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "atmosphere": {
+        "ambilight": "#bc693b"
+      }
+    }
+  ]
+}

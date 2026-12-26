@@ -1,0 +1,210 @@
+$schema: "../../schemas/cbx.schema.json"
+cbxVersion: "1.0"
+id: "org.cbx.example.luz-de-noche.interactiva"
+metadata:
+  title: "Luz de noche"
+  releaseDate: "2026-12-20"
+  genres: ["fantasía", "cuento"]
+  summary: "Al caer la noche, una voz diminuta llama por la radio de Inés. Sintoniza la señal y toca el faro para responder."
+  coverAsset: "assets/images/costa.svg"
+
+reading:
+  direction: ltr
+  defaultView: stage
+  defaultLocale: es
+  locales: ["es", "en"]
+  pageAspectRatio: "2:3"
+
+initialState: { sintonizada: false, encendido: false }
+fonts:
+  - id: carta
+    family: "Liberation Serif"
+    weight: "700"
+    src: "assets/fonts/LiberationSerif-Bold.ttf"
+audioTracks:
+  - id: mar
+    src: "assets/audio/mar.wav"
+    kind: ambient
+    loop: true
+    volume: 0.43
+    fadeInMs: 650
+    fadeOutMs: 1300
+    range: { from: costa, to: luna }
+  - id: nana
+    src: "assets/audio/nana.wav"
+    kind: music
+    loop: true
+    volume: 0.38
+    fadeInMs: 3400
+    fadeOutMs: 800
+    range: { from: luna, to: luna }
+    condition: { var: encendido, op: eq, value: true }
+
+# La hoja mide 1024 × 1536. Cada marco conserva su proporción en Escenario.
+pages:
+  - id: guardia
+    titleKey: "pagina.titulo"
+    template: custom
+    background: "#fff2d6"
+    margin: 0
+    gutter: 0
+    panels:
+      - id: costa
+        aspectRatio: "1024:477"
+        frame:
+          rect: { x: 0, y: 0, w: 100, h: 31.054688 }
+          border: { style: none, width: 0 }
+        image: "assets/images/costa.svg"
+        atmosphere: { ambilight: "#35467f", particles: fog }
+        hotspots:
+          - id: llamada_entrante
+            labelKey: "costa.llamada"
+            shape: rect
+            rect: { x: 65, y: 1, w: 25, h: 42 }
+            visual: pulse
+            glowColor: "#ffd587"
+            sfx: "assets/audio/sintonia.wav"
+            goto: radio
+        reveal: cut
+
+      - id: radio
+        aspectRatio: "512:524"
+        frame:
+          rect: { x: 0, y: 31.054688, w: 50, h: 34.114583 }
+          border: { style: none, width: 0 }
+        atmosphere: { ambilight: "#91451c", haptics: light_tap }
+        layers:
+          - { id: receptor, type: image, src: "assets/images/radio.svg" }
+          - id: senal
+            type: image
+            src: "assets/images/onda.svg"
+            condition: { var: sintonizada, op: eq, value: true }
+        hotspots:
+          - id: dial
+            labelKey: "radio.dial"
+            shape: rect
+            rect: { x: 45, y: 55, w: 32, h: 34 }
+            visual: pulse
+            glowColor: "#ffda85"
+            sfx: "assets/audio/sintonia.wav"
+            actions: [{type: set, var: sintonizada, value: true}]
+            condition: { var: sintonizada, op: eq, value: false }
+        reveal: cut
+        balloons:
+          - id: chispa
+            textKey: "radio.chispa"
+            kind: sfx
+            rect: { x: 4, y: 38, w: 36, h: 13 }
+            condition: { var: sintonizada, op: eq, value: false }
+          - id: interferencia
+            textKey: "radio.ruido"
+            kind: art_region
+            rect: { x: 21, y: 5.5, w: 61, h: 31 }
+            condition: { var: sintonizada, op: eq, value: false }
+          - id: llamada
+            textKey: "radio.llamada"
+            condition: { var: sintonizada, op: eq, value: true }
+            effect: typewriter
+            speaker: "Radio"
+            kind: art_region
+            rect: { x: 21, y: 5.5, w: 61, h: 31 }
+            style: { textColor: "#191111", maxFontSize: 36, minFontSize: 9 }
+
+      - id: farera
+        aspectRatio: "512:524"
+        frame:
+          rect: { x: 50, y: 31.054688, w: 50, h: 34.114583 }
+          border: { style: none, width: 0 }
+        image: "assets/images/farera.svg"
+        atmosphere: { ambilight: "#743729" }
+        reveal: cut
+        balloons:
+          - id: pregunta
+            textKey: "ines.pregunta"
+            speaker: "Inés"
+            kind: art_region
+            rect: { x: 8.5, y: 3.5, w: 56, h: 21.5 }
+            style: { textColor: "#191111", maxFontSize: 36, minFontSize: 9 }
+          - id: silencio
+            textKey: "ines.silencio"
+            condition: { var: sintonizada, op: eq, value: true }
+            kind: caption
+            fontId: carta
+            rect: { x: 6, y: 75, w: 88, h: 20 }
+            trigger: step
+            stepIndex: 1
+            style: { bgColor: "#fff0cd", borderColor: "#241a1c", maxFontSize: 28, minFontSize: 9 }
+          - id: eco
+            textKey: "ines.eco"
+            condition: { var: sintonizada, op: eq, value: false }
+            kind: caption
+            fontId: carta
+            rect: { x: 6, y: 75, w: 88, h: 20 }
+            trigger: step
+            stepIndex: 1
+            style: { bgColor: "#fff0cd", borderColor: "#241a1c", maxFontSize: 28, minFontSize: 9 }
+
+      - id: luna
+        aspectRatio: "1024:535"
+        frame:
+          rect: { x: 0, y: 65.169271, w: 100, h: 34.830729 }
+          border: { style: none, width: 0 }
+        atmosphere: { ambilight: "#284d91", haptics: heartbeat }
+        layers:
+          - { id: cielo, type: image, src: "assets/images/luna.svg" }
+          - id: resplandor
+            type: image
+            src: "assets/images/resplandor.svg"
+            condition: { var: encendido, op: eq, value: true }
+            parallaxDepth: 0.24
+          - id: deseo
+            type: image
+            breakout: true
+            rect: { x: 85, y: -7, w: 14, h: 24 }
+            fit: contain
+            src: "assets/images/deseo.svg"
+            condition: { var: encendido, op: eq, value: true }
+        reveal: cut
+        hotspots:
+          - id: luz
+            labelKey: "faro.responder"
+            condition: { var: encendido, op: eq, value: false }
+            shape: rect
+            rect: { x: 0.5, y: 53.5, w: 25.5, h: 45 }
+            visual: pulse
+            glowColor: "#ffda85"
+            sfx: "assets/audio/senal.wav"
+            actions: [{type: set, var: encendido, value: true}]
+        balloons:
+          - id: ninguno
+            textKey: "luna.ninguno"
+            speaker: "Luna"
+            kind: art_region
+            rect: { x: 10.1, y: 7.5, w: 19.7, h: 14.3 }
+            style: { textColor: "#191111", maxFontSize: 32, minFontSize: 9 }
+          - id: noche
+            textKey: "luna.noche"
+            speaker: "Luna"
+            kind: art_region
+            rect: { x: 20.6, y: 19.4, w: 23.8, h: 29.5 }
+            style: { textColor: "#191111", maxFontSize: 34, minFontSize: 9 }
+          - id: respuesta
+            textKey: "ines.respuesta"
+            speaker: "Inés"
+            condition: { var: sintonizada, op: eq, value: true }
+            trigger: hotspot
+            hotspotId: luz
+            kind: speech
+            rect: { x: 27, y: 63, w: 46, h: 29 }
+            tailTip: [14, 70]
+            style: { bgColor: "#fff0cd", borderColor: "#241a1c", borderWidth: 1.5, textColor: "#191111", maxFontSize: 32, minFontSize: 10 }
+          - id: compania
+            textKey: "ines.compania"
+            speaker: "Inés"
+            condition: { var: sintonizada, op: eq, value: false }
+            trigger: hotspot
+            hotspotId: luz
+            kind: speech
+            rect: { x: 27, y: 63, w: 46, h: 29 }
+            tailTip: [14, 70]
+            style: { bgColor: "#fff0cd", borderColor: "#241a1c", borderWidth: 1.5, textColor: "#191111", maxFontSize: 32, minFontSize: 10 }

@@ -1,0 +1,1269 @@
+{
+ "$schema": "../../schemas/cbx.schema.json",
+ "cbxVersion": "1.0",
+ "id": "org.cbx.demo.gato-y-cactus",
+ "metadata": {
+  "title": "Gato y Cactus",
+  "summary": "Un gato que quiere mimos y un cactus que pincha. Seis tiras de tres viñetas, como las del periódico.",
+  "genres": [
+   "humor",
+   "tiras",
+   "para todos"
+  ],
+  "coverAsset": "assets/images/portada.webp",
+  "license": "CC-BY-4.0"
+ },
+ "reading": {
+  "direction": "ltr",
+  "defaultView": "paged",
+  "defaultLocale": "es",
+  "locales": [
+   "es",
+   "en"
+  ],
+  "pageAspectRatio": "16:5"
+ },
+ "fonts": [
+  {
+   "id": "patrickhand",
+   "family": "Patrick Hand",
+   "src": "assets/fonts/PatrickHand.ttf",
+   "weight": "400",
+   "style": "normal"
+  }
+ ],
+ "pages": [
+  {
+   "id": "portada",
+   "titleKey": "titulo.portada",
+   "template": "splash",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#fffaf0",
+   "atmosphere": {
+    "ambilight": "#a8855a"
+   },
+   "panels": [
+    {
+     "id": "cub_v",
+     "aspectRatio": "16:5",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "cub",
+       "type": "image",
+       "src": "assets/images/portada.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "tit",
+       "textKey": "tit",
+       "kind": "sfx",
+       "rect": {
+        "x": 2,
+        "y": 10,
+        "w": 47,
+        "h": 48
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 14,
+        "maxFontSize": 120,
+        "align": "center",
+        "bgColor": "#d9863b",
+        "textColor": "#8e2c22",
+        "borderColor": "#fffaf0"
+       }
+      },
+      {
+       "id": "sub",
+       "textKey": "sub",
+       "kind": "caption",
+       "rect": {
+        "x": 4,
+        "y": 64,
+        "w": 40,
+        "h": 22
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "rotation": -2,
+        "borderWidth": 2.5
+       }
+      }
+     ],
+     "transition": "fade"
+    }
+   ]
+  },
+  {
+   "id": "abrazo",
+   "titleKey": "titulo.abrazo",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#fffaf0",
+   "atmosphere": {
+    "ambilight": "#a8855a"
+   },
+   "panels": [
+    {
+     "id": "abrazo_1",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "abrazo_1_i",
+       "type": "image",
+       "src": "assets/images/ab1.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "a1",
+       "textKey": "a1",
+       "kind": "speech",
+       "rect": {
+        "x": 3,
+        "y": 3,
+        "w": 45,
+        "h": 22
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Gato",
+       "tailTip": [
+        33,
+        35
+       ]
+      },
+      {
+       "id": "a2",
+       "textKey": "a2",
+       "kind": "speech",
+       "rect": {
+        "x": 52,
+        "y": 3,
+        "w": 45,
+        "h": 22
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Cactus",
+       "tailTip": [
+        79,
+        32
+       ],
+       "trigger": "step",
+       "stepIndex": 1
+      }
+     ],
+     "transition": "fade",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 1.4,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "abrazo_2",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "abrazo_2_i",
+       "type": "image",
+       "src": "assets/images/ab2.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "a3",
+       "textKey": "a3",
+       "kind": "speech",
+       "rect": {
+        "x": 7,
+        "y": 5,
+        "w": 29,
+        "h": 17
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Gato",
+       "tailTip": [
+        41,
+        34
+       ],
+       "effect": "tremble"
+      }
+     ],
+     "transition": "slide",
+     "sfx": [
+      {
+       "id": "s_ay",
+       "src": "assets/audio/ay.mp3",
+       "volume": 0.8
+      }
+     ],
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 34.1,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "abrazo_3",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "abrazo_3_i",
+       "type": "image",
+       "src": "assets/images/ab3.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "a4",
+       "textKey": "a4",
+       "kind": "speech",
+       "rect": {
+        "x": 6,
+        "y": 3,
+        "w": 61,
+        "h": 18
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Gato",
+       "tailTip": [
+        34,
+        30
+       ]
+      }
+     ],
+     "transition": "slide",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 66.80000000000001,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "riego",
+   "titleKey": "titulo.riego",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#fffaf0",
+   "atmosphere": {
+    "ambilight": "#a8855a"
+   },
+   "panels": [
+    {
+     "id": "riego_1",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "riego_1_i",
+       "type": "image",
+       "src": "assets/images/ri1.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "r1",
+       "textKey": "r1",
+       "kind": "speech",
+       "rect": {
+        "x": 4,
+        "y": 3,
+        "w": 56,
+        "h": 19
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Gato",
+       "tailTip": [
+        31,
+        33
+       ]
+      }
+     ],
+     "transition": "fade",
+     "sfx": [
+      {
+       "id": "s_gotas",
+       "src": "assets/audio/gotas.mp3",
+       "volume": 0.5
+      }
+     ],
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 1.4,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "riego_2",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "riego_2_i",
+       "type": "image",
+       "src": "assets/images/ri2.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "r2",
+       "textKey": "r2",
+       "kind": "speech",
+       "rect": {
+        "x": 10,
+        "y": 3,
+        "w": 80,
+        "h": 19
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Cactus",
+       "tailTip": [
+        51,
+        26
+       ]
+      }
+     ],
+     "transition": "slide",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 34.1,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "riego_3",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "riego_3_i",
+       "type": "image",
+       "src": "assets/images/ri3.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "r3",
+       "textKey": "r3",
+       "kind": "speech",
+       "rect": {
+        "x": 3,
+        "y": 3,
+        "w": 44,
+        "h": 20
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Gato",
+       "tailTip": [
+        30,
+        34
+       ]
+      },
+      {
+       "id": "r4",
+       "textKey": "r4",
+       "kind": "speech",
+       "rect": {
+        "x": 52,
+        "y": 3,
+        "w": 45,
+        "h": 20
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Cactus",
+       "tailTip": [
+        76,
+        33
+       ],
+       "trigger": "step",
+       "stepIndex": 1
+      }
+     ],
+     "transition": "slide",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 66.80000000000001,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "helecho",
+   "titleKey": "titulo.helecho",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#fffaf0",
+   "atmosphere": {
+    "ambilight": "#74577e"
+   },
+   "panels": [
+    {
+     "id": "helecho_1",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "helecho_1_i",
+       "type": "image",
+       "src": "assets/images/he1.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "h1",
+       "textKey": "h1",
+       "kind": "speech",
+       "rect": {
+        "x": 5,
+        "y": 2,
+        "w": 90,
+        "h": 24
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Helecho",
+       "tailTip": [
+        51,
+        62
+       ]
+      }
+     ],
+     "transition": "fade",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 1.4,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "helecho_2",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "helecho_2_i",
+       "type": "image",
+       "src": "assets/images/he2.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "slide",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 34.1,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "helecho_3",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "helecho_3_i",
+       "type": "image",
+       "src": "assets/images/he3.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "h2",
+       "textKey": "h2",
+       "kind": "speech",
+       "rect": {
+        "x": 33,
+        "y": 3,
+        "w": 63,
+        "h": 19
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Cactus",
+       "tailTip": [
+        82,
+        33
+       ],
+       "trigger": "step",
+       "stepIndex": 1
+      }
+     ],
+     "transition": "slide",
+     "sfx": [
+      {
+       "id": "s_mustio",
+       "src": "assets/audio/mustio.mp3",
+       "volume": 0.35
+      }
+     ],
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 66.80000000000001,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sillon",
+   "titleKey": "titulo.sillon",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#fffaf0",
+   "atmosphere": {
+    "ambilight": "#a45047"
+   },
+   "panels": [
+    {
+     "id": "sillon_1",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "sillon_1_i",
+       "type": "image",
+       "src": "assets/images/ca1.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "s1",
+       "textKey": "s1",
+       "kind": "speech",
+       "rect": {
+        "x": 6,
+        "y": 3,
+        "w": 62,
+        "h": 18
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Gato",
+       "tailTip": [
+        27,
+        35
+       ]
+      }
+     ],
+     "transition": "fade",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 1.4,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "sillon_2",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "sillon_2_i",
+       "type": "image",
+       "src": "assets/images/ca2.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "s2",
+       "textKey": "s2",
+       "kind": "speech",
+       "rect": {
+        "x": 6,
+        "y": 4,
+        "w": 52,
+        "h": 18
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Gato",
+       "tailTip": [
+        30,
+        40
+       ]
+      }
+     ],
+     "transition": "slide",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 34.1,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "sillon_3",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "sillon_3_i",
+       "type": "image",
+       "src": "assets/images/ca3.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "s3",
+       "textKey": "s3",
+       "kind": "speech",
+       "rect": {
+        "x": 36,
+        "y": 3,
+        "w": 58,
+        "h": 18
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Cactus",
+       "tailTip": [
+        76,
+        30
+       ]
+      }
+     ],
+     "transition": "slide",
+     "sfx": [
+      {
+       "id": "s_sillon",
+       "src": "assets/audio/sillon.mp3",
+       "volume": 0.8
+      }
+     ],
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 66.80000000000001,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "estrellas",
+   "titleKey": "titulo.estrellas",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#fffaf0",
+   "atmosphere": {
+    "ambilight": "#34496c"
+   },
+   "panels": [
+    {
+     "id": "estrellas_1",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "estrellas_1_i",
+       "type": "image",
+       "src": "assets/images/no1.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "e1",
+       "textKey": "e1",
+       "kind": "speech",
+       "rect": {
+        "x": 3,
+        "y": 3,
+        "w": 68,
+        "h": 20
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Gato",
+       "tailTip": [
+        32,
+        38
+       ]
+      }
+     ],
+     "transition": "fade",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 1.4,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "estrellas_2",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "estrellas_2_i",
+       "type": "image",
+       "src": "assets/images/no2.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "e2",
+       "textKey": "e2",
+       "kind": "speech",
+       "rect": {
+        "x": 23,
+        "y": 3,
+        "w": 74,
+        "h": 22
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Cactus",
+       "tailTip": [
+        78,
+        37
+       ]
+      }
+     ],
+     "transition": "slide",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 34.1,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "estrellas_3",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "estrellas_3_i",
+       "type": "image",
+       "src": "assets/images/no3.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "e3",
+       "textKey": "e3",
+       "kind": "whisper",
+       "rect": {
+        "x": 9,
+        "y": 3,
+        "w": 82,
+        "h": 23
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Estrella",
+       "tailTip": [
+        66,
+        34
+       ],
+       "trigger": "step",
+       "stepIndex": 1
+      }
+     ],
+     "transition": "slide",
+     "sfx": [
+      {
+       "id": "s_estrellas",
+       "src": "assets/audio/estrellas.mp3",
+       "volume": 0.5
+      }
+     ],
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 66.80000000000001,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "flor",
+   "titleKey": "titulo.flor",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#fffaf0",
+   "atmosphere": {
+    "ambilight": "#79974e"
+   },
+   "panels": [
+    {
+     "id": "flor_1",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "flor_1_i",
+       "type": "image",
+       "src": "assets/images/fl1.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "f1",
+       "textKey": "f1",
+       "kind": "speech",
+       "rect": {
+        "x": 3,
+        "y": 3,
+        "w": 62,
+        "h": 20
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Gato",
+       "tailTip": [
+        33,
+        35
+       ]
+      }
+     ],
+     "transition": "fade",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 1.4,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "flor_2",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "flor_2_i",
+       "type": "image",
+       "src": "assets/images/fl2.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "f2",
+       "textKey": "f2",
+       "kind": "whisper",
+       "rect": {
+        "x": 4,
+        "y": 3,
+        "w": 46,
+        "h": 18
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Cactus",
+       "tailTip": [
+        37,
+        37
+       ]
+      }
+     ],
+     "transition": "slide",
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 34.1,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    },
+    {
+     "id": "flor_3",
+     "aspectRatio": "16:15",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "flor_3_i",
+       "type": "image",
+       "src": "assets/images/fl3.webp"
+      }
+     ],
+     "balloons": [
+      {
+       "id": "f3",
+       "textKey": "f3",
+       "kind": "speech",
+       "rect": {
+        "x": 5,
+        "y": 2,
+        "w": 68,
+        "h": 18
+       },
+       "fontId": "patrickhand",
+       "style": {
+        "minFontSize": 11,
+        "maxFontSize": 28,
+        "align": "center",
+        "bgColor": "#fffdf6",
+        "textColor": "#33272a",
+        "borderColor": "#33272a",
+        "borderWidth": 2.5
+       },
+       "speaker": "Gato",
+       "tailTip": [
+        33,
+        35
+       ]
+      }
+     ],
+     "transition": "slide",
+     "sfx": [
+      {
+       "id": "s_flor",
+       "src": "assets/audio/flor.mp3",
+       "volume": 0.5
+      }
+     ],
+     "frame": {
+      "shape": "rounded",
+      "rect": {
+       "x": 66.80000000000001,
+       "y": 4,
+       "w": 31.8,
+       "h": 92,
+       "radius": 1
+      },
+      "border": {
+       "width": 3,
+       "color": "#33272a",
+       "style": "solid"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

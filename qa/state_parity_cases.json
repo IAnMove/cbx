@@ -1,0 +1,123 @@
+{
+  "description": "Shared state condition and action parity tests executed by both Rust (cbx-core) and JavaScript (cbx-reader). Unified NUMERIC_EPSILON = 1e-9 across all 6 operators.",
+  "cases": [
+    {
+      "name": "float_01_plus_02_eq_gte_lte_03",
+      "initialState": { "x": 0.1 },
+      "actions": [{ "type": "add", "var": "x", "value": 0.2 }],
+      "condition": {
+        "all": [
+          { "var": "x", "op": "eq", "value": 0.3 },
+          { "var": "x", "op": "gte", "value": 0.3 },
+          { "var": "x", "op": "lte", "value": 0.3 }
+        ]
+      },
+      "expectedCondition": true
+    },
+    {
+      "name": "float_01_plus_02_strict_gt_lt_neq_03_are_false",
+      "initialState": { "x": 0.1 },
+      "actions": [{ "type": "add", "var": "x", "value": 0.2 }],
+      "condition": {
+        "any": [
+          { "var": "x", "op": "gt", "value": 0.3 },
+          { "var": "x", "op": "lt", "value": 0.3 },
+          { "var": "x", "op": "neq", "value": 0.3 }
+        ]
+      },
+      "expectedCondition": false
+    },
+    {
+      "name": "value_above_tolerance_is_gt_and_neq",
+      "initialState": { "x": 0.300001 },
+      "actions": [],
+      "condition": {
+        "all": [
+          { "var": "x", "op": "gt", "value": 0.3 },
+          { "var": "x", "op": "gte", "value": 0.3 },
+          { "var": "x", "op": "neq", "value": 0.3 }
+        ]
+      },
+      "expectedCondition": true
+    },
+    {
+      "name": "value_above_tolerance_is_not_lte_or_eq",
+      "initialState": { "x": 0.300001 },
+      "actions": [],
+      "condition": {
+        "any": [
+          { "var": "x", "op": "lte", "value": 0.3 },
+          { "var": "x", "op": "lt", "value": 0.3 },
+          { "var": "x", "op": "eq", "value": 0.3 }
+        ]
+      },
+      "expectedCondition": false
+    },
+    {
+      "name": "value_below_tolerance_is_lt_and_lte_and_neq",
+      "initialState": { "x": 0.299999 },
+      "actions": [],
+      "condition": {
+        "all": [
+          { "var": "x", "op": "lt", "value": 0.3 },
+          { "var": "x", "op": "lte", "value": 0.3 },
+          { "var": "x", "op": "neq", "value": 0.3 }
+        ]
+      },
+      "expectedCondition": true
+    },
+    {
+      "name": "missing_var_eq_is_false_neq_is_true",
+      "initialState": {},
+      "actions": [],
+      "condition": {
+        "all": [
+          { "var": "ghost", "op": "neq", "value": true },
+          { "var": "ghost", "op": "neq", "value": 0 }
+        ]
+      },
+      "expectedCondition": true
+    },
+    {
+      "name": "missing_var_eq_false",
+      "initialState": {},
+      "actions": [],
+      "condition": { "var": "ghost", "op": "eq", "value": false },
+      "expectedCondition": false
+    },
+    {
+      "name": "toggle_non_boolean_defaults_to_true",
+      "initialState": { "flag": "text", "num": 5 },
+      "actions": [
+        { "type": "toggle", "var": "flag" },
+        { "type": "toggle", "var": "num" },
+        { "type": "toggle", "var": "unset_flag" }
+      ],
+      "condition": {
+        "all": [
+          { "var": "flag", "op": "eq", "value": true },
+          { "var": "num", "op": "eq", "value": true },
+          { "var": "unset_flag", "op": "eq", "value": true }
+        ]
+      },
+      "expectedCondition": true
+    },
+    {
+      "name": "add_non_numeric_uses_zero_base_and_default_one",
+      "initialState": { "pts": "not_a_number" },
+      "actions": [
+        { "type": "add", "var": "pts", "value": 2 },
+        { "type": "add", "var": "pts" }
+      ],
+      "condition": { "var": "pts", "op": "eq", "value": 3 },
+      "expectedCondition": true
+    },
+    {
+      "name": "add_with_non_numeric_delta_falls_back_to_one",
+      "initialState": { "pts": 4 },
+      "actions": [{ "type": "add", "var": "pts", "value": "bad" }],
+      "condition": { "var": "pts", "op": "eq", "value": 5 },
+      "expectedCondition": true
+    }
+  ]
+}

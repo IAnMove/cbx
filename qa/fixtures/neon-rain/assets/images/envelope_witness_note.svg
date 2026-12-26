@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <rect x="115" y="190" width="370" height="62" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+  <text x="300" y="218" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-weight="800" font-size="16">NOTA DEL TESTIGO ✓</text>
+  <text x="300" y="240" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="14">CÁMARA NORTE APAGADA 12s</text>
+</svg>

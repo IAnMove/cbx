@@ -1,0 +1,721 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cbx-format.org/schemas/v1/cbx.schema.json",
+  "title": "CBX Manifest v1.0",
+  "description": "Esquema canónico para manifiestos comic.json / comic.yaml del estándar abierto CBX (Comic Book Extended) v1.0.",
+  "type": "object",
+  "required": ["cbxVersion", "id", "metadata", "reading"],
+  "anyOf": [
+    { "required": ["pages"] },
+    { "required": ["scenes"] }
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Referencia opcional al archivo JSON Schema."
+    },
+    "cbxVersion": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Versión de la especificación CBX."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9._:-]+$",
+      "description": "Identificador único global del cómic (ej. UUID o reverse-DNS)."
+    },
+    "metadata": {
+      "$ref": "#/definitions/Metadata"
+    },
+    "reading": {
+      "$ref": "#/definitions/ReadingConfig"
+    },
+    "fonts": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/FontDef" },
+      "default": []
+    },
+    "initialState": {
+      "type": "object",
+      "description": "Diccionario inicial de variables de estado narrativo.",
+      "additionalProperties": {
+        "$ref": "#/definitions/StateValue"
+      },
+      "default": {}
+    },
+    "audioTracks": {
+      "type": "array",
+      "description": "Pistas de sonido ambiente y música por rangos de páginas/escenas/viñetas.",
+      "items": { "$ref": "#/definitions/AudioTrack" },
+      "default": []
+    },
+    "pages": {
+      "type": "array",
+      "description": "Páginas clásicas con plantillas predefinidas o geometría libre.",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/Page" }
+    },
+    "scenes": {
+      "type": "array",
+      "description": "Escenas nativas sin página de papel (Stage Flow).",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/Scene" }
+    }
+  },
+  "definitions": {
+    "CameraShot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 100, "default": 50 },
+        "y": { "type": "number", "minimum": 0, "maximum": 100, "default": 50 },
+        "zoom": { "type": "number", "minimum": 1, "maximum": 4, "default": 1 }
+      }
+    },
+    "RelativeAssetPath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._ -]*(/[A-Za-z0-9_-][A-Za-z0-9._ -]*)*$",
+      "description": "Ruta relativa POSIX segura dentro del contenedor CBX (sin '/', '..' ni esquemas de red)."
+    },
+    "Identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "StateValue": {
+      "oneOf": [
+        { "type": "boolean" },
+        { "type": "number" },
+        { "type": "string" }
+      ]
+    },
+    "Point": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Coordenada [x, y] en porcentaje normalizado (0..100)."
+    },
+    "Rect": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number", "minimum": -50, "maximum": 150 },
+        "y": { "type": "number", "minimum": -50, "maximum": 150 },
+        "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 200 },
+        "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 200 },
+        "radius": { "type": "number", "minimum": 0, "maximum": 50 }
+      }
+    },
+    "Transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number", "default": 0 },
+        "y": { "type": "number", "default": 0 },
+        "rotate": { "type": "number", "default": 0 },
+        "scale": { "type": "number", "minimum": 0.05, "maximum": 10, "default": 1 },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1, "default": 1 }
+      }
+    },
+    "ConditionExpr": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["var", "op", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "var": { "$ref": "#/definitions/Identifier" },
+            "op": {
+              "type": "string",
+              "enum": ["eq", "neq", "gt", "gte", "lt", "lte"]
+            },
+            "value": { "$ref": "#/definitions/StateValue" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["all"],
+          "additionalProperties": false,
+          "properties": {
+            "all": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/definitions/ConditionExpr" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["any"],
+          "additionalProperties": false,
+          "properties": {
+            "any": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/definitions/ConditionExpr" }
+            }
+          }
+        }
+      ]
+    },
+    "StateAction": {
+      "type": "object",
+      "required": ["type", "var"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["set", "toggle", "add"]
+        },
+        "var": { "$ref": "#/definitions/Identifier" },
+        "value": { "$ref": "#/definitions/StateValue" }
+      }
+    },
+    "Creator": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "role": {
+          "type": "string",
+          "enum": ["writer", "artist", "colorist", "letterer", "sound", "interactive", "editor", "creator"],
+          "default": "creator"
+        }
+      }
+    },
+    "Metadata": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "subtitle": { "type": "string" },
+        "series": { "type": "string" },
+        "issueNumber": { "type": "number" },
+        "creators": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Creator" },
+          "default": []
+        },
+        "publisher": { "type": "string" },
+        "releaseDate": { "type": "string" },
+        "genres": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "ageRating": { "type": "string" },
+        "summary": { "type": "string" },
+        "coverAsset": { "$ref": "#/definitions/RelativeAssetPath" },
+        "license": { "type": "string" }
+      }
+    },
+    "ReadingConfig": {
+      "type": "object",
+      "required": ["direction", "defaultLocale", "locales"],
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": ["ltr", "rtl"],
+          "default": "ltr"
+        },
+        "defaultView": {
+          "type": "string",
+          "enum": ["stage", "paged", "double", "scroll"],
+          "default": "stage"
+        },
+        "defaultLocale": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 35
+        },
+        "locales": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 2, "maxLength": 35 }
+        },
+        "pageAspectRatio": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?:[0-9]+(\\.[0-9]+)?$",
+          "default": "2:3"
+        }
+      }
+    },
+    "FontDef": {
+      "type": "object",
+      "required": ["id", "family", "src"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "family": { "type": "string", "minLength": 1 },
+        "src": { "$ref": "#/definitions/RelativeAssetPath" },
+        "weight": { "type": "string", "default": "normal" },
+        "style": { "type": "string", "enum": ["normal", "italic"], "default": "normal" }
+      }
+    },
+    "AudioTrack": {
+      "type": "object",
+      "required": ["id", "src", "range"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "src": { "$ref": "#/definitions/RelativeAssetPath" },
+        "kind": {
+          "type": "string",
+          "enum": ["ambient", "music"],
+          "default": "ambient"
+        },
+        "loop": { "type": "boolean", "default": true },
+        "volume": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.7 },
+        "fadeInMs": { "type": "integer", "minimum": 0, "maximum": 30000, "default": 1500 },
+        "fadeOutMs": { "type": "integer", "minimum": 0, "maximum": 30000, "default": 1500 },
+        "range": {
+          "type": "object",
+          "required": ["from", "to"],
+          "additionalProperties": false,
+          "properties": {
+            "from": { "$ref": "#/definitions/Identifier" },
+            "to": { "$ref": "#/definitions/Identifier" }
+          }
+        },
+        "condition": { "$ref": "#/definitions/ConditionExpr" }
+      }
+    },
+    "Atmosphere": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ambilight": {
+          "oneOf": [
+            { "type": "boolean" },
+            { "type": "string", "minLength": 3, "maxLength": 32 }
+          ]
+        },
+        "particles": {
+          "type": "string",
+          "enum": ["none", "rain", "snow", "embers", "fog"],
+          "default": "none"
+        },
+        "haptics": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": ["none", "light_tap", "heavy_impact", "heartbeat", "rumble"]
+            },
+            {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 1, "maximum": 5000 },
+              "minItems": 1,
+              "maxItems": 16
+            }
+          ]
+        }
+      }
+    },
+    "AltArtSources": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sketch": { "$ref": "#/definitions/RelativeAssetPath" },
+        "inks": { "$ref": "#/definitions/RelativeAssetPath" }
+      }
+    },
+    "Layer": {
+      "oneOf": [
+        { "$ref": "#/definitions/ImageLayer" },
+        { "$ref": "#/definitions/VideoLayer" },
+        { "$ref": "#/definitions/InteractivePopupLayer" },
+        { "$ref": "#/definitions/WidgetLayer" }
+      ]
+    },
+    "ImageLayer": {
+      "type": "object",
+      "required": ["id", "type", "src"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "type": { "type": "string", "const": "image" },
+        "src": { "$ref": "#/definitions/RelativeAssetPath" },
+        "altSrc": { "$ref": "#/definitions/AltArtSources" },
+        "rect": { "$ref": "#/definitions/Rect" },
+        "fit": { "type": "string", "enum": ["cover", "contain", "fill"], "default": "cover" },
+        "parallaxDepth": { "type": "number", "minimum": -1, "maximum": 1, "default": 0 },
+        "breakout": { "type": "boolean", "default": false },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1, "default": 1 },
+        "condition": { "$ref": "#/definitions/ConditionExpr" }
+      }
+    },
+    "VideoLayer": {
+      "type": "object",
+      "required": ["id", "type", "src", "poster"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "type": { "type": "string", "const": "video" },
+        "src": { "$ref": "#/definitions/RelativeAssetPath" },
+        "poster": { "$ref": "#/definitions/RelativeAssetPath" },
+        "rect": { "$ref": "#/definitions/Rect" },
+        "fit": { "type": "string", "enum": ["cover", "contain", "fill"], "default": "cover" },
+        "playback": {
+          "type": "string",
+          "enum": ["loop", "once", "pingpong", "scrub"],
+          "default": "loop"
+        },
+        "scrubAxis": {
+          "type": "string",
+          "enum": ["x", "y"],
+          "default": "x"
+        },
+        "muted": { "type": "boolean", "default": true },
+        "volume": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.8 },
+        "breakout": { "type": "boolean", "default": false },
+        "condition": { "$ref": "#/definitions/ConditionExpr" }
+      }
+    },
+    "InteractivePopupLayer": {
+      "type": "object",
+      "required": ["id", "type", "mechanic", "src"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "type": { "type": "string", "const": "interactive_popup" },
+        "mechanic": {
+          "type": "string",
+          "enum": ["slider", "flap", "flashlight"]
+        },
+        "src": { "$ref": "#/definitions/RelativeAssetPath" },
+        "openSrc": { "$ref": "#/definitions/RelativeAssetPath" },
+        "revealSrc": { "$ref": "#/definitions/RelativeAssetPath" },
+        "rect": { "$ref": "#/definitions/Rect" },
+        "handleRect": { "$ref": "#/definitions/Rect" },
+        "axis": { "type": "string", "enum": ["x", "y"], "default": "x" },
+        "radius": { "type": "number", "minimum": 2, "maximum": 60, "default": 18 },
+        "fromTransform": { "$ref": "#/definitions/Transform" },
+        "toTransform": { "$ref": "#/definitions/Transform" },
+        "completeThreshold": { "type": "number", "minimum": 0.1, "maximum": 1, "default": 0.9 },
+        "sfx": { "$ref": "#/definitions/RelativeAssetPath" },
+        "onCompleteActions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/StateAction" },
+          "default": []
+        },
+        "condition": { "$ref": "#/definitions/ConditionExpr" }
+      }
+    },
+    "WidgetLayer": {
+      "type": "object",
+      "required": ["id", "type", "entry", "poster"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "type": { "type": "string", "const": "widget" },
+        "entry": { "$ref": "#/definitions/RelativeAssetPath" },
+        "poster": { "$ref": "#/definitions/RelativeAssetPath" },
+        "rect": { "$ref": "#/definitions/Rect" },
+        "allowedStateKeys": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Identifier" },
+          "default": []
+        },
+        "params": {
+          "type": "object",
+          "default": {}
+        },
+        "condition": { "$ref": "#/definitions/ConditionExpr" }
+      }
+    },
+    "Hotspot": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "shape": {
+          "type": "string",
+          "enum": ["rect", "polygon", "layer"],
+          "default": "rect"
+        },
+        "rect": { "$ref": "#/definitions/Rect" },
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/definitions/Point" }
+        },
+        "layerId": { "$ref": "#/definitions/Identifier" },
+        "visual": {
+          "type": "string",
+          "enum": ["glow", "pulse", "outline", "none"],
+          "default": "glow"
+        },
+        "glowColor": { "type": "string", "default": "#38bdf8" },
+        "cursor": {
+          "type": "string",
+          "enum": ["talk", "inspect", "action"],
+          "default": "talk"
+        },
+        "labelKey": { "type": "string" },
+        "sfx": { "$ref": "#/definitions/RelativeAssetPath" },
+        "actions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/StateAction" },
+          "default": []
+        },
+        "goto": { "$ref": "#/definitions/Identifier" },
+        "condition": { "$ref": "#/definitions/ConditionExpr" }
+      }
+    },
+    "BalloonStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bgColor": { "type": "string" },
+        "textColor": { "type": "string" },
+        "borderColor": { "type": "string" },
+        "borderWidth": { "type": "number", "minimum": 0, "maximum": 12 },
+        "maxFontSize": { "type": "number", "minimum": 8, "maximum": 120 },
+        "minFontSize": { "type": "number", "minimum": 6, "maximum": 80 },
+        "rotation": { "type": "number", "minimum": -180, "maximum": 180 },
+        "align": { "type": "string", "enum": ["center", "left", "right"], "default": "center" }
+      }
+    },
+    "Balloon": {
+      "type": "object",
+      "required": ["id", "textKey", "rect"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "textKey": { "type": "string", "minLength": 1 },
+        "speaker": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["speech", "thought", "shout", "whisper", "caption", "sfx", "art_region"],
+          "default": "speech"
+        },
+        "rect": { "$ref": "#/definitions/Rect" },
+        "tailTip": { "$ref": "#/definitions/Point" },
+        "trigger": {
+          "type": "string",
+          "enum": ["immediate", "step", "hotspot"],
+          "default": "immediate"
+        },
+        "stepIndex": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "hotspotId": { "$ref": "#/definitions/Identifier" },
+        "effect": {
+          "type": "string",
+          "enum": ["none", "tremble", "pulse", "slam", "typewriter"],
+          "default": "none"
+        },
+        "fontId": { "$ref": "#/definitions/Identifier" },
+        "style": { "$ref": "#/definitions/BalloonStyle" },
+        "condition": { "$ref": "#/definitions/ConditionExpr" }
+      }
+    },
+    "PanelSfx": {
+      "type": "object",
+      "required": ["id", "src"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "src": { "$ref": "#/definitions/RelativeAssetPath" },
+        "trigger": {
+          "type": "string",
+          "enum": ["enter", "step", "hotspot"],
+          "default": "enter"
+        },
+        "stepIndex": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "hotspotId": { "$ref": "#/definitions/Identifier" },
+        "volume": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.85 }
+      }
+    },
+    "PanelChoices": {
+      "type": "object",
+      "required": ["options"],
+      "additionalProperties": false,
+      "properties": {
+        "promptKey": { "type": "string" },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": ["id", "labelKey", "goto"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/definitions/Identifier" },
+              "labelKey": { "type": "string", "minLength": 1 },
+              "condition": { "$ref": "#/definitions/ConditionExpr" },
+              "actions": {
+                "type": "array",
+                "items": { "$ref": "#/definitions/StateAction" },
+                "default": []
+              },
+              "goto": { "$ref": "#/definitions/Identifier" }
+            }
+          }
+        }
+      }
+    },
+    "PanelFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "type": "string",
+          "enum": ["rect", "rounded", "polygon"],
+          "default": "rect"
+        },
+        "rect": { "$ref": "#/definitions/Rect" },
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/definitions/Point" }
+        },
+        "border": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": { "type": "number", "minimum": 0, "maximum": 20, "default": 2.5 },
+            "color": { "type": "string", "default": "#0f172a" },
+            "style": { "type": "string", "enum": ["solid", "rough", "none"], "default": "solid" }
+          }
+        }
+      }
+    },
+    "Panel": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "beatId": { "$ref": "#/definitions/Identifier" },
+        "beatLayout": { "type": "string", "enum": ["row", "column"], "default": "row" },
+        "slot": { "type": "integer", "minimum": 0, "maximum": 31 },
+        "aspectRatio": {
+          "type": "string",
+          "pattern": "^(auto|([1-9][0-9]*(\\.[0-9]+)?|0\\.[0-9]*[1-9][0-9]*):([1-9][0-9]*(\\.[0-9]+)?|0\\.[0-9]*[1-9][0-9]*))$",
+          "default": "auto"
+        },
+        "frame": { "$ref": "#/definitions/PanelFrame" },
+        "reveal": {
+          "type": "string",
+          "enum": ["peek", "cut"],
+          "default": "peek"
+        },
+        "transition": {
+          "type": "string",
+          "enum": ["fade", "slide", "zoom", "flash", "shake", "iris"],
+          "description": "Entrada de la viñeta en Escenario."
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "from": { "$ref": "#/definitions/CameraShot" },
+            "to": { "$ref": "#/definitions/CameraShot" },
+            "durationMs": { "type": "integer", "minimum": 200, "maximum": 60000, "default": 6000 }
+          }
+        },
+        "background": { "type": "string" },
+        "atmosphere": { "$ref": "#/definitions/Atmosphere" },
+        "image": {
+          "$ref": "#/definitions/RelativeAssetPath",
+          "description": "Atajo sintáctico para viñetas simples de una sola imagen estática."
+        },
+        "altSrc": { "$ref": "#/definitions/AltArtSources" },
+        "layers": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Layer" },
+          "default": []
+        },
+        "hotspots": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Hotspot" },
+          "default": []
+        },
+        "balloons": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Balloon" },
+          "default": []
+        },
+        "sfx": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/PanelSfx" },
+          "default": []
+        },
+        "onEnterActions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/StateAction" },
+          "default": []
+        },
+        "choices": { "$ref": "#/definitions/PanelChoices" },
+        "condition": { "$ref": "#/definitions/ConditionExpr" }
+      }
+    },
+    "Page": {
+      "type": "object",
+      "required": ["id", "panels"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "titleKey": { "type": "string" },
+        "template": {
+          "type": "string",
+          "enum": [
+            "splash",
+            "split-h",
+            "split-v",
+            "cinematic-3",
+            "grid-2x2",
+            "grid-2x3",
+            "hero-top-3",
+            "hero-bottom-3",
+            "manga-4-diagonal",
+            "custom"
+          ],
+          "default": "custom"
+        },
+        "margin": { "type": "number", "minimum": 0, "maximum": 20, "default": 3 },
+        "gutter": { "type": "number", "minimum": 0, "maximum": 15, "default": 2 },
+        "background": { "type": "string", "default": "#ffffff" },
+        "atmosphere": { "$ref": "#/definitions/Atmosphere" },
+        "panels": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/Panel" }
+        }
+      }
+    },
+    "Scene": {
+      "type": "object",
+      "required": ["id", "panels"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/Identifier" },
+        "titleKey": { "type": "string" },
+        "background": { "type": "string", "default": "#090d16" },
+        "atmosphere": { "$ref": "#/definitions/Atmosphere" },
+        "panels": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/Panel" }
+        }
+      }
+    }
+  }
+}
