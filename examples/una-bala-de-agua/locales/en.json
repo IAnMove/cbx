@@ -1,0 +1,21 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.una-bala-de-agua",
+ "locale": "en",
+ "label": "English",
+ "metadata": {
+  "title": "A Bullet of Water"
+ },
+ "strings": {
+  "titulo.portada": "A Bullet of Water",
+  "titulo.hoja_1": "Salt",
+  "titulo.hoja_2": "Thirst",
+  "titulo.hoja_3": "One round",
+  "titulo.hoja_4": "Steady",
+  "titulo.hoja_5": "Another target",
+  "titulo.hoja_6": "The bullet",
+  "titulo.hoja_7": "Two sips",
+  "titulo.hoja_8": "Spring"
+ }
+}

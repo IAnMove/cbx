@@ -2,20 +2,27 @@
 # Se puede ejecutar desde cualquier directorio.
 set -euo pipefail
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+galeria="$root/dist/demos.html"
+paquetes=(
+  "$root"/dist/{luz-de-noche,gato-y-cactus,capitana-cometa,ramen-relampago,planta-menos-siete,las-diez-y-diez}.cbx
+  "$root"/dist/{frecuencia-cero,el-mar-de-arriba,ultimo-asalto,una-bala-de-agua,pdf-arena}.cbx
+)
 case "${1:---web}" in
   --web)
-    if [[ ! -s "$root/dist/demos.html" ]]; then
+    for entrada in "$root/scripts/catalogo.py" "${paquetes[@]}"; do
+      [[ -s "$galeria" && ! "$entrada" -nt "$galeria" ]] && continue
       # El generador invoca Cargo en modo offline. Prepara sus dependencias la primera vez.
       (
         cd "$root"
         cargo build --locked -p cbx-core --example demo_session
         python3 scripts/crear_galeria.py
       )
-    fi
+      break
+    done
     if command -v chromium >/dev/null 2>&1; then
-      exec chromium "$root/dist/demos.html"
+      exec chromium "$galeria"
     fi
-    exec xdg-open "$root/dist/demos.html"
+    exec xdg-open "$galeria"
     ;;
   --lector)
     reader="$root/target/release/cbx-reader"
@@ -24,7 +31,7 @@ case "${1:---web}" in
       exit 1
     fi
     # El lector deja seleccionada la última obra abierta.
-    exec "$reader" "$root"/dist/{luz-de-noche,gato-y-cactus,capitana-cometa,ramen-relampago,planta-menos-siete,las-diez-y-diez}.cbx
+    exec "$reader" "${paquetes[@]}"
     ;;
   *)
     printf 'Uso: %s [--web | --lector]\n' "$root/abrir-demos.sh"

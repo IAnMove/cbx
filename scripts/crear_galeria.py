@@ -72,7 +72,7 @@ def package():
 def main():
     books, shared = package()
     html = (UI / "index.html").read_text()
-    html = html.replace("<title>CBX Reader", "<title>Seis historias · CBX Reader")
+    html = html.replace("<title>CBX Reader", f"<title>{len(books)} historias · CBX Reader")
     html = re.sub(r'<link rel="stylesheet" href="\./(styles/[^"]+)" />',
                   lambda m: "<style>" + (UI / m[1]).read_text() + "</style>", html)
     html = html.replace("</head>", "<style>" + (DESIGN / "portada.css").read_text() + "</style>"

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>42 · 43</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;font:900 min(4vw,6vh)/1 system-ui,sans-serif;background:#190f20;color:#fff4d6;display:grid;grid-template-rows:19vh 52vh 29vh}
+header{background:#ffcb27;color:#160f1c;display:flex;align-items:center;justify-content:flex-start;gap:4vw;padding:0 5vw;border-bottom:1vh solid #0e0a12;transform:rotate(-1deg);margin:0 -1vw}
+output{color:#fff7d1;background:#1f1421;padding:1.6vh 3vw;font:bold min(4.5vw,7.5vh)/1 monospace;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:100%;overflow:visible}
+footer{display:flex;align-items:center;justify-content:center}
+button{color:#1d1020;font:inherit;font-size:min(4.5vw,7.5vh);background:#ffd13d;border:1vh solid #0e070a;box-shadow:0 1.8vh 0 #f14335;padding:0 6vw;min-width:76vw;height:20vh;cursor:pointer;touch-action:manipulation;transform:rotate(-1deg)}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+button:active{transform:translateY(3px)}
+button:disabled{background:#70f1ce;cursor:default}
+</style>
+<body>
+<header><span id="label">42 → 43</span><output id="time" aria-live="off">0 ms</output></header>
+<svg viewBox="0 0 720 240" aria-hidden="true">
+<defs>
+ <pattern id="paper" width="60" height="13" patternUnits="userSpaceOnUse"><path d="M0 0H60V10H0Z" fill="#edce9e"/><path d="M2 5H30 M18 8H58" stroke="#542028" stroke-width="2"/></pattern>
+ <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2" fill="#93565d"/></pattern>
+</defs>
+<path d="M0 5H720V235H0Z" fill="url(#dots)" opacity=".6"/>
+<path d="M-120 240V127H192L170 151 184 163 156 180 171 189 156 202 171 240Z M840 240V127H528L542 160 530 188 549 210 530 240Z" fill="url(#paper)"/>
+<path d="M-120 125H202L181 141H-120 M840 125H517L534 141H840" fill="#fff3cd"/>
+<g fill="#fff2c7" font-size="54" text-anchor="middle" font-family="monospace" stroke="#1b1017" stroke-width="10" paint-order="stroke"><text x="79" y="214">42</text><text x="639" y="214">43</text></g>
+<g id="folds" stroke="#211321" stroke-width="3" stroke-linejoin="round"></g>
+<g id="fox" transform="translate(149 128)">
+ <g stroke="#1f0811" stroke-width="3" fill="#f74023" stroke-linejoin="round">
+ <path d="M-17 -12L-70 -74 -79 -35 -57 -10 -28 -6Z"/><path d="M-70 -74L-79 -35 -60 -40Z" fill="#fff3cd"/>
+ <path d="M-37 0L-25 -50 12 -46 30 0Z"/><path d="M-24 -37L-14 -99 14 -75 55 -99 51 -43 21 -20Z"/>
+ <path d="M-24 -37L-8 -52 24 -37 39 -56 51 -43 21 -20Z" fill="#fff3cd"/>
+ </g>
+ <path d="M-13 -92L-3 -74 -16 -68Z M47 -88L28 -71 44 -65Z" fill="#ffce91"/>
+ <g fill="#200c18"><ellipse cx="5" cy="-57" rx="6" ry="7"/><ellipse cx="36" cy="-60" rx="6" ry="7"/><path d="M13 -43L30 -45 24 -34Z"/></g>
+</g>
+</svg>
+<footer><button id="go" type="button" disabled>···</button></footer>
+<script>
+const $=id=>document.getElementById(id);
+const send=(name,payload)=>parent.postMessage({cbxBridge:"1.0",type:"cbx:"+name,payload},"*");
+const less=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const folds=Array.from({length:10},(_,i)=>{
+ const f=document.createElementNS("http://www.w3.org/2000/svg","path");
+ f.setAttribute("fill",i%2?"#efb777":"#fff7da");$("folds").append(f);return f;
+});
+function draw(x){
+ const width=34*x, height=28*Math.sqrt(1-x*x);
+ folds.forEach((f,i)=>{
+   const a=190+i*width,b=128+(i%2)*height;
+   f.setAttribute("d","M"+a+" "+b+"l"+width+" "+(i%2?-height:height)+" -18 25 "+(-width)+" "+(i%2?height:-height)+"Z");
+ });
+ const z=Math.max(0,(x-.32)/.68);
+ $("fox").setAttribute("transform","translate("+(149+455*z)+" "+(128-24*Math.abs(Math.sin(z*Math.PI*4)))+")");
+}
+let words,started,locked=false,frame=0;
+const timeText=ms=>ms<100000?ms+" ms":Math.round(ms/1000)+" s";
+function complete(ms){
+ locked=true;cancelAnimationFrame(frame);draw(1);$("time").textContent=timeText(ms);
+ $("go").disabled=true;$("go").textContent=words["widget.safe"];$("label").textContent=words["widget.done"];
+}
+function clock(now){
+ if(locked)return;
+ $("time").textContent=timeText(Math.max(0,Math.floor(now-started)));frame=requestAnimationFrame(clock);
+}
+window.addEventListener("message",ev=>{
+ if(ev.source!==parent||ev.data?.type!=="cbx:init"||ev.data?.cbxBridge!=="1.0")return;
+ const {strings,state,locale}=ev.data.payload;
+ document.documentElement.lang=locale;words=strings;
+ if(state.ms>0){complete(state.ms);return}
+ $("label").textContent=strings["widget.page"];$("go").textContent=strings["widget.fold"];
+ // El lector puede montar otro iframe al ampliar la prueba o cambiar de idioma.
+ const now=Date.now();
+ if(!state.inicio || state.inicio>now) {
+   send("set_state",{key:"inicio",value:now});return;
+ }
+ started=performance.now()-(now-state.inicio);
+ $("go").disabled=false;draw(0);cancelAnimationFrame(frame);clock(performance.now());
+});
+$("go").onclick=()=>{
+ $("go").disabled=true;$("go").textContent=words["widget.wait"];
+ const t=performance.now();
+ function step(now){
+  const u=Math.min(1,Math.max(0,(now-t)/2800));
+  if(!less)draw(1-(1-u)**1.35);
+  if(u<1){requestAnimationFrame(step);return}
+  const ms=Math.ceil(now-started);
+  complete(ms);
+  send("play_sfx",{src:"assets/audio/pliegue.mp3",volume:.76});
+  send("haptic",{pattern:[20,40,20]});
+  send("set_state",{key:"ms",value:ms});
+ }
+ requestAnimationFrame(step);
+};
+</script></body></html>

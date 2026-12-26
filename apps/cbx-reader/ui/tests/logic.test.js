@@ -746,8 +746,16 @@ test("Double does not add a blank page from another ending", () => {
   assert.deepEqual(getDoubleSpreadPages(tab).map(p => p.index), [2]);
 });
 
-import { inReadingArea } from "../src/page-renderer.js";
+import { inReadingArea, scrollAnchorY } from "../src/page-renderer.js";
 import { label as controlLabel } from "../src/reading-controls.js";
+test("Scroll reaches a short final panel below the reading line only at the bottom", () => {
+  const view = { clientHeight: 780, scrollHeight: 6780 };
+  const lastPanelTop = 6430;
+  assert.equal(scrollAnchorY({ ...view, scrollTop: 5998 }), 6310);
+  assert.ok(scrollAnchorY({ ...view, scrollTop: 5999.5 }) >= lastPanelTop);
+  assert.ok(scrollAnchorY({ ...view, scrollTop: 6000 }) >= lastPanelTop);
+  assert.equal(scrollAnchorY({ ...view, scrollTop: 0, scrollHeight: 780 }), 312);
+});
 test("Solo lo leído ignores a sliver of a balloon and off-screen text at high zoom", () => {
   const bounds = { top: 0, bottom: 600, left: 0, right: 320, width: 320, height: 600 };
   const rect = { ...bounds, top: 599, bottom: 659, height: 60 };

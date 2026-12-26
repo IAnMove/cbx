@@ -1,6 +1,16 @@
 """Catálogo único de los cómics de ejemplo: lo usan la galería, la web, Android y las pruebas."""
 COMICS = [
     # archivo, género, encuadre de portada, invitación, resumen corto
+    ("pdf-arena", "Sátira interactiva", "50% 65%", "En la página 42 puedes pulsar Siguiente para batir el récord o doblar el papel y esperar a que cruce Pliegue.",
+     "El simcluster de X Tech España busca al lector más rápido del mundo. En la página 42 hay alguien que preferiría que fueras más despacio."),
+    ("una-bala-de-agua", "Western sin palabras", "50% 54%", "Pulsa Cine con el sonido encendido. Fíjate en el reflejo de la nube y escucha cuándo calla la guitarra.",
+     "Un pistolero de hueso, un pájaro muerto de sed y la última nube del desierto. Solo queda un cartucho."),
+    ("ultimo-asalto", "Boxeo a dos tintas", "50% 69%", "Activa Cine y escucha la campana. Fíjate en la guardia de Vera y en el móvil de su hermano.",
+     "Vera se despide del boxeo en su pueblo. Solo pide que alguien grabe hasta el último segundo."),
+    ("el-mar-de-arriba", "Fantasía en acuarela", "50% 63%", "Desliza hacia arriba con el sonido encendido o elige Cine en Más.",
+     "En Puerto Hondo los barcos pasan sobre los tejados. Camino del cole, a Nela le cae una ballena en el paraguas."),
+    ("frecuencia-cero", "Ciencia ficción interactiva", "51% 42%", "Escucha el altavoz, explora el armario con la linterna y decide cómo responder. Hay tres finales.",
+     "Ana acaba de desenchufar la radio. Al otro lado, su padre lleva cuarenta años intentando llegar a tiempo para su cumpleaños."),
     ("las-diez-y-diez", "Crimen interactivo", "50% 45%", "Registra la tienda, interroga a tres sospechosos y reconstruye el crimen en el tablero. Hay cuatro finales.",
      "Han matado a un relojero y el reloj roto miente. El caso lo resuelves tú."),
     ("planta-menos-siete", "Terror en vertical", "50% 28%", "Baja en el ascensor. Examina la pared con la linterna antes de decidir a quién dejas entrar.",

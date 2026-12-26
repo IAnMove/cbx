@@ -1,6 +1,24 @@
-# Seis historias para probar CBX
+# Once historias para probar CBX
 
-[Abre la colección en el navegador](https://ianmove.github.io/cbx/) o elige uno de los seis paquetes de [dist](dist) desde el [lector web](https://ianmove.github.io/cbx/leer/). Puedes leer en el móvil, la tableta o el ordenador. Para conocer las posibilidades del formato, visita la [página técnica](https://ianmove.github.io/cbx/formato/).
+[Abre la colección en el navegador](https://ianmove.github.io/cbx/) o elige uno de los once paquetes de [dist](dist) desde el [lector web](https://ianmove.github.io/cbx/leer/). Puedes leer en el móvil, la tableta o el ordenador. Para conocer las posibilidades del formato, visita la [página técnica](https://ianmove.github.io/cbx/formato/).
+
+## Elige una historia
+
+Pulsa el título para empezar a leer. En la última columna encontrarás el paquete para descargar, la carpeta editable y los prompts de las ilustraciones. El material de creación puede revelar el final.
+
+| Leer en el navegador | Qué probar | Archivos |
+|---|---|---|
+| [PDF Arena · El lector más lento](https://ianmove.github.io/cbx/leer/?abrir=comics/pdf-arena.cbx) | En la carrera de lectores de PDF, pasa página o quédate a tender un puente para el zorro. | [CBX](dist/pdf-arena.cbx) · [Fuentes](examples/pdf-arena) · [Arte](examples/pdf-arena/fuentes/arte/PROMPTS.md) |
+| [Una bala de agua](https://ianmove.github.io/cbx/leer/?abrir=comics/una-bala-de-agua.cbx) | Un pistolero de hueso, un martín pescador sediento y una nube encadenada. Prueba **Cine** con el sonido activado. | [CBX](dist/una-bala-de-agua.cbx) · [Fuentes](examples/una-bala-de-agua) · [Arte](examples/una-bala-de-agua/fuentes/arte/PROMPTS.md) |
+| [El último asalto](https://ianmove.github.io/cbx/leer/?abrir=comics/ultimo-asalto.cbx) | Vera vuelve al ring por última vez. Escucha el gong y sigue el combate en **Cine**. | [CBX](dist/ultimo-asalto.cbx) · [Fuentes](examples/ultimo-asalto) · [Arte](examples/ultimo-asalto/fuentes/arte/PROMPTS.md) |
+| [El mar de arriba](https://ianmove.github.io/cbx/leer/?abrir=comics/el-mar-de-arriba.cbx) | Sube con Nela hasta el mar. Desliza despacio y escucha las dos voces de ballena. | [CBX](dist/el-mar-de-arriba.cbx) · [Fuentes](examples/el-mar-de-arriba) · [Arte](examples/el-mar-de-arriba/fuentes/arte/PROMPTS.md) |
+| [Frecuencia cero](https://ianmove.github.io/cbx/leer/?abrir=comics/frecuencia-cero.cbx) | Una radio desenchufada empieza a sonar. Investiga el armario con la linterna antes de decidir. Tres finales. | [CBX](dist/frecuencia-cero.cbx) · [Fuentes](examples/frecuencia-cero) · [Arte](examples/frecuencia-cero/fuentes/arte/PROMPTS.md) |
+| [Las diez y diez](https://ianmove.github.io/cbx/leer/?abrir=comics/las-diez-y-diez.cbx) | Registra la tienda, pasa la luz negra por el reloj, abre la caja fuerte, interroga a los tres sospechosos y acusa. Cuatro finales. | [CBX](dist/las-diez-y-diez.cbx) · [Fuentes](examples/las-diez-y-diez) · [Arte](examples/las-diez-y-diez/fuentes/arte/PROMPTS.md) |
+| [Planta −7](https://ianmove.github.io/cbx/leer/?abrir=comics/planta-menos-siete.cbx) | Baja en el ascensor y busca dos pistas antes de elegir. Prueba también a dejarlas pasar. | [CBX](dist/planta-menos-siete.cbx) · [Fuentes](examples/planta-menos-siete) · [Arte](examples/planta-menos-siete/fuentes/arte/PROMPTS.md) |
+| [¡Ramen relámpago!](https://ianmove.github.io/cbx/leer/?abrir=comics/ramen-relampago.cbx) | Lee las diagonales de derecha a izquierda. Abre el grito del narutomaki para consultar su nota. | [CBX](dist/ramen-relampago.cbx) · [Fuentes](examples/ramen-relampago) · [Arte](examples/ramen-relampago/fuentes/arte/PROMPTS.md) |
+| [Capitana Cometa contra el Lunes](https://ianmove.github.io/cbx/leer/?abrir=comics/capitana-cometa.cbx) | Superhéroes con trama de imprenta y onomatopeyas. Compara **Página** con **Escenario**. | [CBX](dist/capitana-cometa.cbx) · [Fuentes](examples/capitana-cometa) · [Arte](examples/capitana-cometa/fuentes/arte/PROMPTS.md) |
+| [Gato y Cactus](https://ianmove.github.io/cbx/leer/?abrir=comics/gato-y-cactus.cbx) | Seis tiras de prensa de tres viñetas. Prueba las pausas de los chistes en Escenario. | [CBX](dist/gato-y-cactus.cbx) · [Fuentes](examples/gato-y-cactus) · [Arte](examples/gato-y-cactus/fuentes/arte/PROMPTS.md) |
+| [Luz de noche](https://ianmove.github.io/cbx/leer/?abrir=comics/luz-de-noche.cbx) | Compara la respuesta de Inés con y sin sintonizar la radio. Escucha qué ocurre al responder. | [CBX](dist/luz-de-noche.cbx) · [Fuentes](examples/luz-de-noche) · [Arte](examples/luz-de-noche/fuentes/PROMPTS.md) |
 
 ## Cómo comprobar los efectos
 
@@ -10,9 +28,17 @@
 2. Abre [¡Ramen relámpago!](https://ianmove.github.io/cbx/leer/?abrir=comics/ramen-relampago.cbx). El choque de palillos suena al entrar en «¡CLAC!». Al llegar al escudo de narutomaki, toca el grito para leer la nota. Cierra la nota y avanza un diálogo para oír «¡BOING!».
 3. En **Más → Página** puedes ver la composición completa de Capitana. Prueba **Más → Doble** en Ramen para leer las diagonales de derecha a izquierda. En estas vistas los efectos de sonido de cada página se reproducen en orden.
 
-Si el audio tarda en arrancar en el navegador, toca **Siguiente** una vez. En **Sonido** revisa **Maestro**, **Efectos SFX** y **Silenciar todo**. En pantallas estrechas encontrarás **Sonido** dentro de **Más**. Para leer con menos animación y destellos, activa **Más → Reducir movimiento y efectos**.
+**Cine y banda sonora.** En **Una bala de agua**, activa **▶ Cine** desde la portada. Deja que la cámara recorra los dieciséis planos sin pulsar **Siguiente**. La música original, *Polvareda*, arranca con los pasos en el desierto. En **El último asalto** también puedes ver el combate de principio a fin en **Cine**. Fíjate en el sonido de la campana cuando aparece «¡TAN!».
+
+**Lectura vertical.** Abre **El mar de arriba** en **Más → Scroll**. Desliza el dedo hacia arriba y detente en cada viñeta. Escucha cómo va entrando el viento sobre el oleaje. También puedes pulsar **▶ Cine** para que el lector encuadre cada ilustración y dé tiempo a leer los diálogos.
+
+Si el audio tarda en arrancar en el navegador, toca **Siguiente** una vez. En **Sonido** revisa **Maestro**, **Ambiente**, **Efectos SFX** y **Silenciar todo**. En pantallas estrechas encontrarás **Sonido** dentro de **Más**. Para leer con menos animación y destellos, activa **Más → Reducir movimiento y efectos**.
 
 ## Historias interactivas
+
+**PDF Arena · El lector más lento** es una sátira del *simcluster* de X Tech España inspirada en el [concurso de lectores de PDF](https://github.com/devruso-php-caca/pdf-arena). Los personajes y las marcas de la carrera son ficticios. Cuando veas el cronómetro entre las páginas 42 y 43, pulsa **Doblar la página** y espera a que el zorro de origami cruce el puente. El reloj marca cuánto has tardado. También puedes pulsar **Siguiente** sin pararte.
+
+En **Frecuencia cero**, toca **Escuchar** en la radio y presta atención a la señal. Más adelante, mueve la linterna por el armario de repuestos. Toca la luz azul y compara las opciones que aparecen con las de una partida en la que pasas de largo.
 
 Para investigar un crimen, abre **Las diez y diez**. Pulsa **Siguiente** o **→** hasta llegar a la relojería. Investiga los cuatro objetos iluminados. En el reloj caído, mueve la luz negra sobre las agujas y toca las huellas. En el retrato y el reloj de bolsillo, toca el dibujo para descubrir la pista. Después puedes interrogar a los sospechosos, reconstruir el crimen y poner a prueba tu teoría.
 
@@ -27,15 +53,6 @@ Para una historia de una sola página, elige **Luz de noche**. Toca el faro dond
 - **Modo cine**. Pulsa **▶ Cine** o la tecla C y la historia avanza sola, a tu ritmo de lectura. Se detiene cuando hay que decidir o tocar algo. Esc lo para.
 - **Finales**. Vuelve a la decisión para elegir otra ruta. Usa **Biblioteca** u **Otras demos** para cambiar de historia.
 
-| Cómic y paquete | Qué probar |
-|---|---|
-| [Las diez y diez](dist/las-diez-y-diez.cbx) | Un crimen para resolver. Registra la tienda, pasa la luz negra por el reloj, abre la caja fuerte, interroga a los tres sospechosos y acusa. Cuatro finales. |
-| [Planta −7](dist/planta-menos-siete.cbx) | Baja en el ascensor y busca dos pistas antes de elegir. Prueba también a dejarlas pasar. |
-| [¡Ramen relámpago!](dist/ramen-relampago.cbx) | Lee las diagonales de derecha a izquierda. Abre el grito del narutomaki para consultar su nota. |
-| [Capitana Cometa contra el Lunes](dist/capitana-cometa.cbx) | Superhéroes con trama de imprenta y onomatopeyas. Compara **Página** con **Escenario**. |
-| [Gato y Cactus](dist/gato-y-cactus.cbx) | Seis tiras de prensa de tres viñetas. Prueba las pausas de los chistes en Escenario. |
-| [Luz de noche](dist/luz-de-noche.cbx) | Compara la respuesta de Inés con y sin sintonizar la radio. Escucha qué ocurre al responder. |
-
 <details>
 <summary>Soluciones de los minijuegos</summary>
 
@@ -45,7 +62,7 @@ En **Las diez y diez**, la caja fuerte se abre a las **4:35** (está en el dorso
 
 ## Galería sin conexión
 
-Desde la raíz del repositorio, con Cargo y Python 3.10 o posterior, ejecuta en Linux el siguiente comando. Si falta `dist/demos.html`, el lanzador prepara las dependencias, genera la galería y la abre con Chromium o con la aplicación predeterminada. La primera compilación puede requerir conexión.
+En Linux, con Cargo y Python 3.10 o posterior, ejecuta el siguiente comando desde la raíz del repositorio. El lanzador genera `dist/demos.html` si falta o si el catálogo o algún paquete es más reciente. Después abre la galería con Chromium o con la aplicación predeterminada. La primera compilación puede requerir conexión.
 
 ```bash
 ./abrir-demos.sh --web
@@ -58,14 +75,14 @@ cargo build --locked -p cbx-core --example demo_session
 python3 scripts/crear_galeria.py
 ```
 
-Puedes copiar `dist/demos.html` a otro equipo y abrirlo en Chromium. El archivo incluye el lector, las seis obras, sus traducciones y sus minijuegos. Cada navegador conserva su propio progreso.
+Puedes copiar `dist/demos.html` a otro equipo y abrirlo en Chromium. El archivo incluye el lector, las once obras, sus traducciones y sus minijuegos. Cada navegador conserva su propio progreso.
 
 ## En la aplicación de escritorio
 
 [Compila el lector](README.md#4-inicio-rápido) y ejecuta uno de estos comandos desde la raíz del repositorio.
 
 ```bash
-# Abrir los seis paquetes en pestañas
+# Abrir los once paquetes en pestañas
 ./abrir-demos.sh --lector
 
 # Abrir solo el misterio
@@ -80,14 +97,14 @@ El [lector web](https://ianmove.github.io/cbx/leer/) permite abrir cómics `.cbx
 
 ### Generar el lector web
 
-El repositorio incluye los seis cómics empaquetados. Con Python 3, `rsvg-convert` e ImageMagick 7 (`magick`), genera una copia local del lector con su catálogo y abre [localhost:8080](http://127.0.0.1:8080/).
+El repositorio incluye los once cómics empaquetados. Con Python 3, `rsvg-convert` e ImageMagick 7 (`magick`), genera una copia local del lector con su catálogo y abre [localhost:8080](http://127.0.0.1:8080/).
 
 ```bash
 python3 scripts/construir_web.py
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist/web
 ```
 
-La raíz de `dist/web` redirige a `leer/`. Para compartir esta copia, sirve el contenido de `dist/web` por HTTPS.
+La raíz de `dist/web` contiene la portada de la colección. Puedes ir directamente al [lector local](http://127.0.0.1:8080/leer/). Para compartir esta copia, sirve el contenido de `dist/web` por HTTPS.
 
 ### Compilar la app Android
 
@@ -106,15 +123,19 @@ Las cinco primeras (Lluvia de Neón, Tinta y llave, Estación Cero, Pulso y Órb
 
 ## Edición ilustrada
 
-Los cinco primeros cómics usan arte de ChatGPT Image. Cada carpeta `assets/images/` contiene las ilustraciones finales en WebP. El lector añade los textos y las zonas táctiles. Puedes consultar los prompts de [Las diez y diez](examples/las-diez-y-diez/fuentes/arte/PROMPTS.md), [Planta −7](examples/planta-menos-siete/fuentes/arte/PROMPTS.md), [¡Ramen relámpago!](examples/ramen-relampago/fuentes/arte/PROMPTS.md), [Capitana Cometa](examples/capitana-cometa/fuentes/arte/PROMPTS.md) y [Gato y Cactus](examples/gato-y-cactus/fuentes/arte/PROMPTS.md).
+La [tabla de historias](#elige-una-historia) enlaza los prompts de ChatGPT Image de cada obra. Conserva las ilustraciones finales de `assets/images/` al copiar un proyecto. El lector añade los diálogos y las zonas táctiles. Los títulos pintados en las cubiertas conservan el idioma original.
 
-Cada `fuentes/generar.py` reutiliza las ilustraciones y reconstruye el manifiesto y los textos. Si falta un WebP, recupera el boceto SVG de esa viñeta. Conserva los WebP al copiar el proyecto. Para modificar las pistas del reloj, consulta [cómo se componen las capas](examples/las-diez-y-diez/fuentes/arte/LEEME.md).
+En los proyectos con `fuentes/generar.py`, edita el generador para cambiar el guion, la rotulación o el montaje. Al ejecutarlo se reconstruyen el manifiesto y los textos. Algunos generadores recuperan un boceto SVG si falta una ilustración WebP. Para modificar las pistas del reloj, consulta [cómo se componen las capas](examples/las-diez-y-diez/fuentes/arte/LEEME.md). [Luz de noche](examples/luz-de-noche/README.md) utiliza una sola plancha y un manifiesto YAML.
 
-Los efectos de sonido se sintetizan con `python3 scripts/taller/efectos.py` (numpy y ffmpeg).
+Los paquetes incluyen el sonido. Para volver a sintetizar efectos, instala NumPy y FFmpeg.
+
+- Ejecuta `python3 scripts/taller/efectos.py` para regenerar los efectos de Capitana, Ramen, Gato y Cactus, Planta −7 y Las diez y diez.
+- En [PDF Arena](examples/pdf-arena/fuentes/generar.py), [El mar de arriba](examples/el-mar-de-arriba/fuentes/generar.py) y [Una bala de agua](examples/una-bala-de-agua/fuentes/generar.py) ejecuta el generador de la obra con `--audio`. Este paso conserva la grabación de *Polvareda*.
+- Consulta los scripts de sonido de [El último asalto](examples/ultimo-asalto/fuentes/efectos.py) y [Frecuencia cero](examples/frecuencia-cero/fuentes/sonidos.py).
 
 ## Reconstruir y validar los paquetes
 
-Si cambiaste algún generador, ejecútalo primero. Para comprobar la edición en vivo, abre la carpeta de la obra en el lector de escritorio. Los siguientes comandos de Bash reemplazan los seis paquetes de `dist` por los que se generan desde las fuentes, actualizan el HTML de [Luz de noche](examples/luz-de-noche/README.md) y ejecutan las [pruebas de lectura](README.md#9-calidad-seguridad-y-baterías-de-pruebas).
+Si cambiaste algún generador, ejecútalo primero. Para comprobar la edición en vivo, abre la carpeta de la obra en el lector de escritorio. Los siguientes comandos de Bash reemplazan los once paquetes de `dist` por los que se generan desde las fuentes, actualizan el HTML de [Luz de noche](examples/luz-de-noche/README.md) y ejecutan las [pruebas de lectura](README.md#9-calidad-seguridad-y-baterías-de-pruebas).
 
 ```bash
 set -e

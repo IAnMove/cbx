@@ -1,0 +1,827 @@
+{
+ "$schema": "../../schemas/cbx.schema.json",
+ "cbxVersion": "1.0",
+ "id": "org.cbx.una-bala-de-agua",
+ "metadata": {
+  "title": "Una bala de agua",
+  "summary": "Un pistolero de hueso, un martín pescador muerto de sed y la última nube del desierto. Western sin palabras.",
+  "genres": [
+   "western",
+   "fábula",
+   "sin diálogos"
+  ],
+  "coverAsset": "assets/images/portada.webp",
+  "license": "CC-BY-4.0"
+ },
+ "reading": {
+  "direction": "ltr",
+  "defaultView": "stage",
+  "defaultLocale": "es",
+  "locales": [
+   "es",
+   "en"
+  ],
+  "pageAspectRatio": "3:4"
+ },
+ "audioTracks": [
+  {
+   "id": "banda_polvareda",
+   "src": "assets/audio/polvareda.mp3",
+   "kind": "music",
+   "loop": false,
+   "volume": 0.75,
+   "fadeInMs": 650,
+   "fadeOutMs": 550,
+   "range": {
+    "from": "sal",
+    "to": "mira"
+   }
+  },
+  {
+   "id": "banda_viento",
+   "src": "assets/audio/viento.mp3",
+   "kind": "ambient",
+   "loop": true,
+   "volume": 0.18,
+   "fadeInMs": 1400,
+   "fadeOutMs": 850,
+   "range": {
+    "from": "sal",
+    "to": "cartucho"
+   }
+  },
+  {
+   "id": "banda_lluvia",
+   "src": "assets/audio/lluvia.mp3",
+   "kind": "ambient",
+   "loop": true,
+   "volume": 0.43,
+   "fadeInMs": 1200,
+   "fadeOutMs": 1550,
+   "range": {
+    "from": "agua",
+    "to": "beber"
+   }
+  },
+  {
+   "id": "banda_brisa",
+   "src": "assets/audio/brisa.mp3",
+   "kind": "ambient",
+   "loop": true,
+   "volume": 0.2,
+   "fadeInMs": 850,
+   "fadeOutMs": 900,
+   "range": {
+    "from": "primavera",
+    "to": "amapolas"
+   }
+  }
+ ],
+ "pages": [
+  {
+   "id": "portada",
+   "titleKey": "titulo.portada",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#241913",
+   "atmosphere": {
+    "ambilight": "#9d5328"
+   },
+   "panels": [
+    {
+     "id": "cubierta",
+     "aspectRatio": "2:3",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "afiche",
+       "type": "image",
+       "src": "assets/images/portada.webp",
+       "fit": "contain"
+      }
+     ],
+     "balloons": [],
+     "transition": "fade",
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 5.55,
+       "y": 0,
+       "w": 88.9,
+       "h": 100
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hoja_1",
+   "titleKey": "titulo.hoja_1",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#241913",
+   "atmosphere": {
+    "ambilight": "#9a4f20"
+   },
+   "panels": [
+    {
+     "id": "sal",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_sal",
+       "type": "image",
+       "src": "assets/images/01.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "fade",
+     "camera": {
+      "from": {
+       "x": 47,
+       "y": 57,
+       "zoom": 1.9
+      },
+      "durationMs": 5400
+     },
+     "sfx": [
+      {
+       "id": "fx_sal",
+       "src": "assets/audio/pasos.mp3",
+       "volume": 0.46
+      }
+     ],
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 1.33,
+       "w": 96,
+       "h": 48
+      }
+     }
+    },
+    {
+     "id": "sombra",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_sombra",
+       "type": "image",
+       "src": "assets/images/02.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "slide",
+     "camera": {
+      "from": {
+       "x": 67,
+       "y": 69,
+       "zoom": 1.35
+      },
+      "durationMs": 3800
+     },
+     "sfx": [
+      {
+       "id": "fx_sombra",
+       "src": "assets/audio/aleteo.mp3",
+       "volume": 0.42
+      }
+     ],
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 50.67,
+       "w": 96,
+       "h": 48
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hoja_2",
+   "titleKey": "titulo.hoja_2",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#241913",
+   "atmosphere": {
+    "ambilight": "#b95317"
+   },
+   "panels": [
+    {
+     "id": "cantimplora",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_cantimplora",
+       "type": "image",
+       "src": "assets/images/03.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "fade",
+     "camera": {
+      "from": {
+       "x": 75,
+       "y": 43,
+       "zoom": 1.6
+      },
+      "durationMs": 4200
+     },
+     "sfx": [
+      {
+       "id": "fx_cantimplora",
+       "src": "assets/audio/vacia.mp3",
+       "volume": 0.65
+      }
+     ],
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 1.33,
+       "w": 96,
+       "h": 48
+      }
+     }
+    },
+    {
+     "id": "reflejo",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_reflejo",
+       "type": "image",
+       "src": "assets/images/04.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "iris",
+     "camera": {
+      "from": {
+       "x": 44,
+       "y": 44,
+       "zoom": 2.1
+      },
+      "durationMs": 5400
+     },
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 50.67,
+       "w": 96,
+       "h": 48
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hoja_3",
+   "titleKey": "titulo.hoja_3",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#241913",
+   "atmosphere": {
+    "ambilight": "#924511"
+   },
+   "panels": [
+    {
+     "id": "molino",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_molino",
+       "type": "image",
+       "src": "assets/images/05.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "fade",
+     "camera": {
+      "from": {
+       "x": 43,
+       "y": 39,
+       "zoom": 1.85
+      },
+      "durationMs": 5500
+     },
+     "sfx": [
+      {
+       "id": "fx_molino",
+       "src": "assets/audio/cadena.mp3",
+       "volume": 0.6
+      }
+     ],
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 1.33,
+       "w": 96,
+       "h": 48
+      }
+     }
+    },
+    {
+     "id": "cartucho",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_cartucho",
+       "type": "image",
+       "src": "assets/images/06.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "slide",
+     "camera": {
+      "from": {
+       "x": 47,
+       "y": 48,
+       "zoom": 1.55
+      },
+      "durationMs": 3700
+     },
+     "sfx": [
+      {
+       "id": "fx_cartucho",
+       "src": "assets/audio/tambor.mp3",
+       "volume": 0.75
+      }
+     ],
+     "atmosphere": {
+      "haptics": [
+       14,
+       65,
+       21
+      ]
+     },
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 50.67,
+       "w": 96,
+       "h": 48
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hoja_4",
+   "titleKey": "titulo.hoja_4",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#241913",
+   "atmosphere": {
+    "ambilight": "#633519"
+   },
+   "panels": [
+    {
+     "id": "mira",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_mira",
+       "type": "image",
+       "src": "assets/images/07.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "zoom",
+     "camera": {
+      "from": {
+       "x": 50,
+       "y": 31,
+       "zoom": 1.35
+      },
+      "durationMs": 4250
+     },
+     "sfx": [
+      {
+       "id": "fx_mira",
+       "src": "assets/audio/martillo.mp3",
+       "volume": 0.62
+      }
+     ],
+     "atmosphere": {
+      "haptics": [
+       16
+      ]
+     },
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 1.33,
+       "w": 96,
+       "h": 48
+      }
+     }
+    },
+    {
+     "id": "nido",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_nido",
+       "type": "image",
+       "src": "assets/images/08.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "fade",
+     "camera": {
+      "from": {
+       "x": 54,
+       "y": 54,
+       "zoom": 1.38
+      },
+      "durationMs": 4500
+     },
+     "sfx": [
+      {
+       "id": "fx_nido",
+       "src": "assets/audio/aviso.mp3",
+       "volume": 0.69
+      }
+     ],
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 50.67,
+       "w": 96,
+       "h": 48
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hoja_5",
+   "titleKey": "titulo.hoja_5",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#241913",
+   "atmosphere": {
+    "ambilight": "#773818"
+   },
+   "panels": [
+    {
+     "id": "duda",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_duda",
+       "type": "image",
+       "src": "assets/images/09.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "fade",
+     "camera": {
+      "from": {
+       "x": 38,
+       "y": 36,
+       "zoom": 1.48
+      },
+      "durationMs": 4500
+     },
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 1.33,
+       "w": 96,
+       "h": 48
+      }
+     }
+    },
+    {
+     "id": "blanco",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_blanco",
+       "type": "image",
+       "src": "assets/images/10.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "iris",
+     "camera": {
+      "from": {
+       "x": 15,
+       "y": 39,
+       "zoom": 2.65
+      },
+      "durationMs": 4550
+     },
+     "sfx": [
+      {
+       "id": "fx_blanco",
+       "src": "assets/audio/gota.mp3",
+       "volume": 0.55
+      }
+     ],
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 50.67,
+       "w": 96,
+       "h": 48
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hoja_6",
+   "titleKey": "titulo.hoja_6",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#241913",
+   "atmosphere": {
+    "ambilight": "#11695c"
+   },
+   "panels": [
+    {
+     "id": "tiro",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_tiro",
+       "type": "image",
+       "src": "assets/images/11.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "flash",
+     "sfx": [
+      {
+       "id": "fx_tiro",
+       "src": "assets/audio/estampido.mp3",
+       "volume": 0.87
+      }
+     ],
+     "atmosphere": {
+      "haptics": [
+       65,
+       40,
+       20
+      ]
+     },
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 1.33,
+       "w": 96,
+       "h": 48
+      }
+     }
+    },
+    {
+     "id": "agua",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_agua",
+       "type": "image",
+       "src": "assets/images/12.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "zoom",
+     "camera": {
+      "from": {
+       "x": 49,
+       "y": 51,
+       "zoom": 1.5
+      },
+      "durationMs": 3400
+     },
+     "sfx": [
+      {
+       "id": "fx_agua",
+       "src": "assets/audio/oleada.mp3",
+       "volume": 0.68
+      }
+     ],
+     "atmosphere": {
+      "haptics": [
+       22
+      ]
+     },
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 50.67,
+       "w": 96,
+       "h": 48
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hoja_7",
+   "titleKey": "titulo.hoja_7",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#241913",
+   "atmosphere": {
+    "ambilight": "#11565a",
+    "particles": "rain"
+   },
+   "panels": [
+    {
+     "id": "diluvio",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_diluvio",
+       "type": "image",
+       "src": "assets/images/13.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "fade",
+     "camera": {
+      "from": {
+       "x": 45,
+       "y": 62,
+       "zoom": 1.5
+      },
+      "durationMs": 4350
+     },
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 1.33,
+       "w": 96,
+       "h": 48
+      }
+     }
+    },
+    {
+     "id": "beber",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_beber",
+       "type": "image",
+       "src": "assets/images/14.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "fade",
+     "camera": {
+      "from": {
+       "x": 63,
+       "y": 71,
+       "zoom": 1.65
+      },
+      "durationMs": 3850
+     },
+     "sfx": [
+      {
+       "id": "fx_beber",
+       "src": "assets/audio/sorbitos.mp3",
+       "volume": 0.65
+      }
+     ],
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 50.67,
+       "w": 96,
+       "h": 48
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hoja_8",
+   "titleKey": "titulo.hoja_8",
+   "template": "custom",
+   "margin": 0,
+   "gutter": 0,
+   "background": "#241913",
+   "atmosphere": {
+    "ambilight": "#ac4a20"
+   },
+   "panels": [
+    {
+     "id": "primavera",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_primavera",
+       "type": "image",
+       "src": "assets/images/15.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "fade",
+     "camera": {
+      "from": {
+       "x": 46,
+       "y": 34,
+       "zoom": 2
+      },
+      "durationMs": 5500
+     },
+     "sfx": [
+      {
+       "id": "fx_primavera",
+       "src": "assets/audio/pasos.mp3",
+       "volume": 0.37
+      }
+     ],
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 1.33,
+       "w": 96,
+       "h": 48
+      }
+     }
+    },
+    {
+     "id": "amapolas",
+     "aspectRatio": "3:2",
+     "reveal": "cut",
+     "layers": [
+      {
+       "id": "tinta_amapolas",
+       "type": "image",
+       "src": "assets/images/16.webp"
+      }
+     ],
+     "balloons": [],
+     "transition": "fade",
+     "camera": {
+      "from": {
+       "x": 50,
+       "y": 12,
+       "zoom": 2.4
+      },
+      "durationMs": 4350
+     },
+     "sfx": [
+      {
+       "id": "fx_amapolas",
+       "src": "assets/audio/canto.mp3",
+       "volume": 0.73
+      }
+     ],
+     "frame": {
+      "shape": "rect",
+      "rect": {
+       "x": 2,
+       "y": 50.67,
+       "w": 96,
+       "h": 48
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -14,8 +14,12 @@ from itertools import zip_longest
 from pathlib import Path
 
 
-DIST = Path(__file__).resolve().parents[1] / "dist"
-DEMOS = ("luz-de-noche", "las-diez-y-diez", "planta-menos-siete", "ramen-relampago", "capitana-cometa", "gato-y-cactus")
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from catalogo import COMICS
+
+DIST = ROOT / "dist"
+DEMOS = tuple(entry[0] for entry in COMICS)
 
 # Retirados de la colección. Cubren las variantes del formato que ya no usa ningún cómic publicado.
 FIXTURES = Path(__file__).resolve().parent / "fixtures"

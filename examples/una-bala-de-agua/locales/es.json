@@ -1,0 +1,21 @@
+{
+ "$schema": "../../../schemas/cbxl.schema.json",
+ "cbxLocaleVersion": "1.0",
+ "comicId": "org.cbx.una-bala-de-agua",
+ "locale": "es",
+ "label": "Español",
+ "metadata": {
+  "title": "Una bala de agua"
+ },
+ "strings": {
+  "titulo.portada": "Una bala de agua",
+  "titulo.hoja_1": "Sal",
+  "titulo.hoja_2": "La sed",
+  "titulo.hoja_3": "Un cartucho",
+  "titulo.hoja_4": "A pulso",
+  "titulo.hoja_5": "Otro blanco",
+  "titulo.hoja_6": "La bala",
+  "titulo.hoja_7": "Dos tragos",
+  "titulo.hoja_8": "Primavera"
+ }
+}

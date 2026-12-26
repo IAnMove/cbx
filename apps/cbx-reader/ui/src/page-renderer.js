@@ -11,6 +11,14 @@ import { attachParallax } from "./atmosphere.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
+// A short final panel may never reach the usual reading line on a tall screen.
+export function scrollAnchorY({ scrollTop, scrollHeight, clientHeight }) {
+  const end = scrollHeight - clientHeight;
+  // scrollTop can be fractional even when both heights are integer CSS pixels.
+  if (end > 0 && scrollTop > 0 && end - scrollTop <= 1) return scrollHeight;
+  return scrollTop + clientHeight * 0.4;
+}
+
 // A sliver of the next page must not add its dialogue to "Solo lo leído".
 export function inReadingArea(rect, bounds) {
   const overlap = Math.min(rect.bottom, bounds.bottom) - Math.max(rect.top, bounds.top);
@@ -206,7 +214,7 @@ export function renderPagedView(viewport, tab, appState, callbacks) {
       scrollTimer = null;
       const denom = Math.max(1, container.scrollHeight - container.clientHeight);
       const scrollRatio = Math.max(0, Math.min(1, container.scrollTop / denom));
-      const anchorY = container.scrollTop + container.clientHeight * 0.4;
+      const anchorY = scrollAnchorY(container);
       let active = pageEls[0];
       for (const entry of pageEls) {
         if (entry.el.offsetTop <= anchorY) active = entry;

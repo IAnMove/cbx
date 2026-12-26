@@ -2,13 +2,18 @@
 
 CBX es un formato abierto de cómic digital. Un archivo `.cbx` reúne ilustraciones, textos traducibles, sonido y decisiones que pueden cambiar el desenlace. Una traducción adicional se distribuye como archivo `.cbxl`.
 
-**[Leer los seis cómics](https://ianmove.github.io/cbx/)** · [Cómo funciona el formato](https://ianmove.github.io/cbx/formato/) · [Especificación v1.0](SPEC_CBX_V1.md) · [Licencia](LICENSE)
+**[Leer los once cómics](https://ianmove.github.io/cbx/)** · [Cómo funciona el formato](https://ianmove.github.io/cbx/formato/) · [Especificación v1.0](SPEC_CBX_V1.md) · [Licencia](LICENSE)
 
 ## Demos interactivas
 
-[Abre **Capitana Cometa contra el Lunes**](https://ianmove.github.io/cbx/leer/?abrir=comics/capitana-cometa.cbx) y pulsa **▶ Cine**. Si estás en el móvil, encontrarás el botón en **Más**. Cuando suene el despertador, fíjate en cómo tiembla la viñeta. También puedes [investigar el crimen de **Las diez y diez**](https://ianmove.github.io/cbx/leer/?abrir=comics/las-diez-y-diez.cbx).
+En [**PDF Arena · El lector más lento**](https://ianmove.github.io/cbx/leer/?abrir=comics/pdf-arena.cbx), los lectores de PDF compiten en un circuito de papel. En mitad de la carrera, un zorro de origami se queda atrás. ¿Pasas página o te paras a tenderle un puente?
 
-**¡Ramen relámpago!** y **Capitana Cometa** empiezan en **Escenario** tanto en la web como en Android y en el lector de escritorio. Los paquetes de [dist](dist) conservan esa vista inicial. En **Más → Doble** puedes ver el manga de derecha a izquierda. En **Más → Página** puedes leer la página completa de Capitana.
+- **Para ver con sonido**, pulsa **▶ Cine** en [Una bala de agua](https://ianmove.github.io/cbx/leer/?abrir=comics/una-bala-de-agua.cbx), un western sin diálogos con música original, o en [El último asalto](https://ianmove.github.io/cbx/leer/?abrir=comics/ultimo-asalto.cbx), la despedida de una boxeadora. En el móvil encontrarás **Cine** dentro de **Más**.
+- **Para decidir el final**, escucha la radio y busca con la linterna en [Frecuencia cero](https://ianmove.github.io/cbx/leer/?abrir=comics/frecuencia-cero.cbx), investiga el crimen de [Las diez y diez](https://ianmove.github.io/cbx/leer/?abrir=comics/las-diez-y-diez.cbx) o baja en el ascensor de [Planta −7](https://ianmove.github.io/cbx/leer/?abrir=comics/planta-menos-siete.cbx).
+- **Para leer en vertical**, desliza el dedo hacia arriba en [El mar de arriba](https://ianmove.github.io/cbx/leer/?abrir=comics/el-mar-de-arriba.cbx). Los barcos pasan sobre los tejados y Nela acaba de pescar una ballena con el paraguas.
+- **Para una lectura breve**, elige una tira de [Gato y Cactus](https://ianmove.github.io/cbx/leer/?abrir=comics/gato-y-cactus.cbx) o atiende la llamada del faro en [Luz de noche](https://ianmove.github.io/cbx/leer/?abrir=comics/luz-de-noche.cbx).
+
+[**¡Ramen relámpago!**](https://ianmove.github.io/cbx/leer/?abrir=comics/ramen-relampago.cbx) y [**Capitana Cometa contra el Lunes**](https://ianmove.github.io/cbx/leer/?abrir=comics/capitana-cometa.cbx) empiezan en **Escenario** en la web, Android y el lector de escritorio. En **Más → Doble** puedes ver el manga de derecha a izquierda. En Capitana, fíjate en cómo tiembla la viñeta cuando suena el despertador y prueba **Más → Página** para ver la composición completa.
 
 Si ya tienes el repositorio, ejecuta `./abrir-demos.sh --web` en Linux para crear y abrir la galería. La primera ejecución necesita Cargo y Python 3.10 o posterior. La [guía de demos](DEMOS.md) explica cómo usarla sin conexión, comprobar los efectos y generar el lector web y el APK.
 
@@ -55,7 +60,7 @@ El autor elige cómo presentar cada escena. Por ejemplo, puede encadenar diálog
 
 ## 4. Inicio rápido
 
-Los seis cómics de [dist](dist) ya están empaquetados. Puedes [abrir el lector web](https://ianmove.github.io/cbx/leer/) y elegir uno de ellos desde tu dispositivo. Para trabajar desde el código fuente, ejecuta los comandos de esta guía en la raíz del repositorio.
+Los once cómics de [dist](dist) ya están empaquetados. Puedes [abrir el lector web](https://ianmove.github.io/cbx/leer/) y elegir uno de ellos desde tu dispositivo. Para trabajar desde el código fuente, ejecuta los comandos de esta guía en la raíz del repositorio.
 
 ### Previsualizar una obra en el navegador
 
@@ -66,7 +71,7 @@ cargo build --locked --release -p cbx-cli
 ./target/release/cbx serve dist/las-diez-y-diez.cbx --port 7700
 ```
 
-Para servir las seis obras y abrir tus propios archivos, sigue las [instrucciones del lector web y Android](DEMOS.md#en-el-móvil-la-tableta-y-la-web).
+Para servir las once obras y abrir tus propios archivos, sigue las [instrucciones del lector web y Android](DEMOS.md#en-el-móvil-la-tableta-y-la-web).
 
 ### Lector de escritorio
 
@@ -199,8 +204,8 @@ scenes:
 | [crates/cbx-cli](crates/cbx-cli) | Comandos de terminal y servidor de previsualización. |
 | [apps/cbx-reader](apps/cbx-reader) | Interfaz compartida, aplicación de escritorio Tauri y lector web instalable. |
 | [apps/cbx-android](apps/cbx-android) | Aplicación Android que incluye el lector y los cómics locales. |
-| [examples](examples) | Fuentes editables de las seis historias. |
-| [dist](dist) | Seis paquetes CBX y las versiones HTML y PNG de *Luz de noche*. |
+| [examples](examples) | Fuentes editables de las once historias. Consulta también el [material de ilustración y sonido](DEMOS.md#edición-ilustrada). |
+| [dist](dist) | Once paquetes CBX y las versiones HTML y PNG de *Luz de noche*. |
 | [qa](qa) | Pruebas de la CLI, recorridos de lectura y obras de prueba en `fixtures`. |
 | [scripts](scripts) | Herramientas de edición y construcción de la galería, el lector web y Android. |
 
