@@ -8,6 +8,8 @@ self.addEventListener("activate", (e) => e.waitUntil(
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin || !url.href.startsWith(self.registration.scope) || url.pathname.endsWith(".cbx")) return;
-  const key = e.request.mode === "navigate" ? new URL("./index.html", self.registration.scope).href : e.request;
+  // Cloudflare redirige index.html al directorio. Una navegación no admite
+  // la respuesta redirigida de la caché, así que guardamos y usamos la raíz.
+  const key = e.request.mode === "navigate" ? self.registration.scope : e.request;
   e.respondWith(caches.open(CACHE).then((c) => c.match(key, { ignoreSearch: true })).then((hit) => hit || fetch(e.request)));
 });

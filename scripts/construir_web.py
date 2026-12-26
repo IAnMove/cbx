@@ -63,9 +63,12 @@ def lector(destino):
 
 def servicio(destino):
     ficheros = sorted(p for p in destino.rglob("*") if p.is_file() and p.suffix not in {".cbx", ".cbxl"})
-    version = hashlib.sha256(b"".join(p.read_bytes() for p in ficheros)).hexdigest()[:12]
-    lista = json.dumps(["./"] + ["./" + p.relative_to(destino).as_posix() for p in ficheros])
-    (destino / "sw.js").write_text((WEB / "sw.js").read_text().replace("__VERSION__", version).replace("__FILES__", lista), encoding="utf-8")
+    lista = json.dumps(["./" if p == destino / "index.html" else "./" + p.relative_to(destino).as_posix() for p in ficheros])
+    servicio_js = (WEB / "sw.js").read_text(encoding="utf-8").replace("__FILES__", lista)
+    huella = hashlib.sha256(servicio_js.encode("utf-8"))
+    for fichero in ficheros:
+        huella.update(fichero.read_bytes())
+    (destino / "sw.js").write_text(servicio_js.replace("__VERSION__", huella.hexdigest()[:12]), encoding="utf-8")
 
 
 def main():
