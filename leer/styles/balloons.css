@@ -242,4 +242,4 @@
 .readable-dialogue { display: grid; gap: 8px; overflow-wrap: anywhere; }
 .readable-dialogue p { margin: 0; font-size: clamp(20px, 4vw, 25px); line-height: 1.45; }
 .readable-dialogue strong { margin-top: 8px; font-size: 13px; color: var(--accent); }
-.readable-dialogue aside { padding-top: 10px; border-top: 1px solid var(--border-subtle); color: #cbd5e1; line-height: 1.55; }
+.readable-dialogue aside { padding-top: 10px; border-top: 1px solid var(--border-subtle); color: var(--muted); line-height: 1.55; }

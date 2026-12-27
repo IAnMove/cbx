@@ -208,13 +208,13 @@ window.cbxMessages = {
     "zh": "用完整的阅读器体验漫画"
   },
   "instructions": {
-    "en": "Choose a story and press <strong>Next</strong>. Try <strong>▶ Cinema</strong> for automatic playback and tap anything that glows. Your language choice applies to every comic.",
-    "fr": "Choisis une histoire et appuie sur <strong>Suite</strong>. Essaie <strong>▶ Cinéma</strong> pour avancer automatiquement et touche ce qui brille. La langue choisie vaut pour toutes les BD.",
-    "de": "Wähle eine Geschichte und tippe auf <strong>Weiter</strong>. Mit <strong>▶ Kino</strong> geht es automatisch weiter. Tippe auf alles, was leuchtet. Deine Sprachwahl gilt für alle Comics.",
-    "it": "Scegli una storia e premi <strong>Avanti</strong>. Prova <strong>▶ Cinema</strong> per avanzare in automatico e tocca ciò che brilla. La lingua scelta vale per tutti i fumetti.",
-    "pt": "Escolha uma história e toque em <strong>Avançar</strong>. Experimente <strong>▶ Cinema</strong> para avançar automaticamente e toque no que brilhar. O idioma escolhido vale para todos os quadrinhos.",
-    "ja": "作品を選んで<strong>「次へ」</strong>を押します。自動で進めるには<strong>▶ シネマ</strong>を選び、光るものをタップしてみましょう。選んだ言語はすべての作品に適用されます。",
-    "zh": "选择故事，点<strong>“下一步”</strong>。试试<strong>▶ 影院</strong>模式让故事自动推进，再点点发光的地方。所选语言适用于所有漫画。"
+    "en": "Choose a story and press <strong>Next</strong>. Try <strong>Cinema</strong> for automatic playback and tap anything that glows. Your language choice applies to every comic.",
+    "fr": "Choisis une histoire et appuie sur <strong>Suite</strong>. Essaie <strong>Cinéma</strong> pour avancer automatiquement et touche ce qui brille. La langue choisie vaut pour toutes les BD.",
+    "de": "Wähle eine Geschichte und tippe auf <strong>Weiter</strong>. Mit <strong>Kino</strong> geht es automatisch weiter. Tippe auf alles, was leuchtet. Deine Sprachwahl gilt für alle Comics.",
+    "it": "Scegli una storia e premi <strong>Avanti</strong>. Prova <strong>Cinema</strong> per avanzare in automatico e tocca ciò che brilla. La lingua scelta vale per tutti i fumetti.",
+    "pt": "Escolha uma história e toque em <strong>Avançar</strong>. Experimente <strong>Cinema</strong> para avançar automaticamente e toque no que brilhar. O idioma escolhido vale para todos os quadrinhos.",
+    "ja": "作品を選んで<strong>「次へ」</strong>を押します。自動で進めるには<strong>シネマ</strong>を選び、光るものをタップしてみましょう。選んだ言語はすべての作品に適用されます。",
+    "zh": "选择故事，点<strong>“下一步”</strong>。试试<strong>影院</strong>模式让故事自动推进，再点点发光的地方。所选语言适用于所有漫画。"
   },
   "choose": {
     "en": "Choose a comic",

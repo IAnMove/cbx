@@ -31,8 +31,8 @@ export function applyAmbilight(el, atmosphere) {
     el.style.background = "transparent";
     return;
   }
-  const color = typeof ambi === "string" ? ambi : "#0f2942";
-  el.style.background = `radial-gradient(circle at 50% 45%, ${color} 0%, rgba(5, 7, 14, 0.94) 72%, #05070e 100%)`;
+  const color = typeof ambi === "string" ? ambi : "transparent";
+  el.style.background = `radial-gradient(circle at 50% 45%, ${color} 0%, transparent 75%)`;
 }
 
 export class ParticleController {

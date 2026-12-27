@@ -65,7 +65,7 @@ window.cbxMessages = {
   },
   "aboutNav": {
     "en": "About CBX",
-    "fr": "À propos de CBX",
+    "fr": "À propos",
     "de": "Über CBX",
     "it": "Cos’è CBX",
     "pt": "O que é CBX",
@@ -82,13 +82,31 @@ window.cbxMessages = {
     "zh": "指尖上的漫画"
   },
   "hero": {
-    "en": "In <strong>PDF Arena</strong>, whoever turns the pages fastest wins. Just one problem. Your co-driver is still on page 42.",
-    "fr": "Dans <strong>PDF Arena</strong>, pour gagner, il faut tourner les pages plus vite que les autres. Seul souci, ton copilote en est encore à la page 42.",
-    "de": "Bei <strong>PDF Arena</strong> gewinnt, wer am schnellsten umblättert. Es gibt nur ein Problem. Dein Beifahrer hängt noch auf Seite 42 fest.",
-    "it": "In <strong>PDF Arena</strong> vince chi sfoglia le pagine più in fretta. C’è solo un problema. Il tuo copilota è ancora a pagina 42.",
-    "pt": "Em <strong>PDF Arena</strong>, ganha quem vira as páginas mais rápido. Só tem um problema. Seu copiloto ainda está na página 42.",
-    "ja": "<strong>PDF Arena</strong>は、誰よりも速くページをめくった人の勝ち。ところが、相棒はまだ42ページにいる。",
-    "zh": "在 <strong>PDF Arena</strong> 里，谁翻页最快谁就赢。可有个小问题。你的领航员还在第42页。"
+    "en": "In <strong>PDF Arena</strong>, whoever turns the pages fastest wins. Just one problem. Fold, your co-driver, is still on page 42.",
+    "fr": "Dans <strong>PDF Arena</strong>, pour gagner, il faut tourner les pages plus vite que les autres. Seul souci, Pli, ton copilote, en est encore à la page 42.",
+    "de": "Bei <strong>PDF Arena</strong> gewinnt, wer am schnellsten umblättert. Es gibt nur ein Problem. Dein Beifahrer Falti hängt noch auf Seite 42 fest.",
+    "it": "In <strong>PDF Arena</strong> vince chi sfoglia le pagine più in fretta. C’è solo un problema. Piega, il tuo copilota, è ancora a pagina 42.",
+    "pt": "Em <strong>PDF Arena</strong>, ganha quem vira as páginas mais rápido. Só tem um problema. Dobra, seu copiloto, ainda está na página 42.",
+    "ja": "<strong>PDF Arena</strong>は、誰よりも速くページをめくった人の勝ち。ところが、相棒のオリはまだ42ページにいる。",
+    "zh": "在 <strong>PDF Arena</strong> 里，谁翻页最快谁就赢。可有个小问题。你的领航员小折还在第42页。"
+  },
+  "mascot": {
+    "en": "I’m Fold!",
+    "fr": "Moi, c’est Pli !",
+    "de": "Ich bin Falti!",
+    "it": "Sono Piega!",
+    "pt": "Eu sou o Dobra!",
+    "ja": "ぼく、オリ！",
+    "zh": "我叫小折！"
+  },
+  "coDriver": {
+    "en": "CBX mascot and your co-driver. Easy on the corners, I’m already folded!",
+    "fr": "La mascotte de CBX et ton copilote. Doucement dans les virages, je suis déjà plié !",
+    "de": "CBX-Maskottchen und dein Beifahrer. Langsam in den Kurven, ich hab schon genug Knicke!",
+    "it": "La mascotte di CBX e il tuo copilota. Piano in curva, sono già tutto piegato!",
+    "pt": "Mascote do CBX e seu copiloto. Devagar nas curvas, que eu já venho dobrado!",
+    "ja": "CBXのマスコットで、君のナビ役だよ。曲がるときはゆっくりね。ぼく、もう折り目だらけ！",
+    "zh": "我是 CBX 的吉祥物，也是你的领航员。过弯慢点儿，我身上的折痕已经够多啦！"
   },
   "play": {
     "en": "Read PDF Arena",
@@ -127,13 +145,13 @@ window.cbxMessages = {
     "zh": "五部新作"
   },
   "start": {
-    "en": "Put on headphones and try <strong>{una-bala-de-agua}</strong> in <strong>▶ Cinema</strong> mode. To shape the story, find the bridge in <strong>PDF Arena</strong> or the radio in <strong>{frecuencia-cero}</strong>. Read them all right here, no account or installation needed.",
-    "fr": "Mets ton casque et lance <strong>{una-bala-de-agua}</strong> en mode <strong>▶ Cinéma</strong>. Pour agir sur l’histoire, cherche le pont de <strong>PDF Arena</strong> ou la radio de <strong>{frecuencia-cero}</strong>. Tout se lit ici, sans compte ni installation.",
-    "de": "Setz Kopfhörer auf und probiere <strong>{una-bala-de-agua}</strong> im Modus <strong>▶ Kino</strong> aus. Willst du die Geschichte mitgestalten? Such die Brücke in <strong>PDF Arena</strong> oder das Radio in <strong>{frecuencia-cero}</strong>. Lies direkt hier, ohne Konto und ohne Installation.",
-    "it": "Metti le cuffie e prova <strong>{una-bala-de-agua}</strong> in modalità <strong>▶ Cinema</strong>. Per intervenire nella storia, cerca il ponte di <strong>PDF Arena</strong> o la radio di <strong>{frecuencia-cero}</strong>. Leggi tutto qui, senza registrarti né installare nulla.",
-    "pt": "Coloque os fones e experimente <strong>{una-bala-de-agua}</strong> no modo <strong>▶ Cinema</strong>. Para mudar o rumo da história, procure a ponte em <strong>PDF Arena</strong> ou o rádio em <strong>{frecuencia-cero}</strong>. Leia tudo aqui, sem cadastro nem instalação.",
-    "ja": "ヘッドホンをつけて<strong>『{una-bala-de-agua}』</strong>を<strong>▶ シネマ</strong>で楽しもう。物語に参加するなら<strong>『PDF Arena』</strong>の橋や<strong>『{frecuencia-cero}』</strong>のラジオを探してみて。登録もインストールもいらず、ここですぐ読める。",
-    "zh": "戴上耳机，用<strong>▶ 影院</strong>模式读<strong>《{una-bala-de-agua}》</strong>。想参与故事，就去找<strong>《PDF Arena》</strong>里的桥或<strong>《{frecuencia-cero}》</strong>里的收音机。无需注册或安装，所有作品都能在这里直接阅读。"
+    "en": "Put on headphones and try <strong>{una-bala-de-agua}</strong> in <strong>Cinema</strong> mode. To shape the story, find the bridge in <strong>PDF Arena</strong> or the radio in <strong>{frecuencia-cero}</strong>. Read them all right here, no account or installation needed.",
+    "fr": "Mets ton casque et lance <strong>{una-bala-de-agua}</strong> en mode <strong>Cinéma</strong>. Pour agir sur l’histoire, cherche le pont de <strong>PDF Arena</strong> ou la radio de <strong>{frecuencia-cero}</strong>. Tout se lit ici, sans compte ni installation.",
+    "de": "Setz Kopfhörer auf und probiere <strong>{una-bala-de-agua}</strong> im Modus <strong>Kino</strong> aus. Willst du die Geschichte mitgestalten? Such die Brücke in <strong>PDF Arena</strong> oder das Radio in <strong>{frecuencia-cero}</strong>. Lies direkt hier, ohne Konto und ohne Installation.",
+    "it": "Metti le cuffie e prova <strong>{una-bala-de-agua}</strong> in modalità <strong>Cinema</strong>. Per intervenire nella storia, cerca il ponte di <strong>PDF Arena</strong> o la radio di <strong>{frecuencia-cero}</strong>. Leggi tutto qui, senza registrarti né installare nulla.",
+    "pt": "Coloque os fones e experimente <strong>{una-bala-de-agua}</strong> no modo <strong>Cinema</strong>. Para mudar o rumo da história, procure a ponte em <strong>PDF Arena</strong> ou o rádio em <strong>{frecuencia-cero}</strong>. Leia tudo aqui, sem cadastro nem instalação.",
+    "ja": "ヘッドホンをつけて<strong>『{una-bala-de-agua}』</strong>を<strong>シネマ</strong>で楽しもう。物語に参加するなら<strong>『PDF Arena』</strong>の橋や<strong>『{frecuencia-cero}』</strong>のラジオを探してみて。登録もインストールもいらず、ここですぐ読める。",
+    "zh": "戴上耳机，用<strong>影院</strong>模式读<strong>《{una-bala-de-agua}》</strong>。想参与故事，就去找<strong>《PDF Arena》</strong>里的桥或<strong>《{frecuencia-cero}》</strong>里的收音机。无需注册或安装，所有作品都能在这里直接阅读。"
   },
   "early": {
     "en": "The original six",

@@ -2,6 +2,12 @@ import { getLanguage, languages, supportedLanguage } from "./language.js";
 
 // Columnas en el orden de languages: es, en, fr, de, it, pt, ja, zh.
 export const messages = {
+  theme: ["Aspecto", "Appearance", "Apparence", "Darstellung", "Aspetto", "Aparência", "外観", "外观"],
+  graphite: ["Grafito", "Graphite", "Graphite", "Graphit", "Grafite", "Grafite", "グラファイト", "石墨"],
+  paper: ["Papel", "Paper", "Papier", "Papier", "Carta", "Papel", "紙", "纸张"],
+  black: ["Negro", "Black", "Noir", "Schwarz", "Nero", "Preto", "ブラック", "纯黑"],
+  ambientLight: ["Luz ambiental", "Ambient light", "Lumière ambiante", "Umgebungslicht", "Luce ambientale", "Luz ambiente", "背景の光", "环境光"],
+  mascot: ["Pliegue, la mascota de CBX", "Fold, the CBX mascot", "Pli, la mascotte de CBX", "Falti, das CBX-Maskottchen", "Piega, la mascotte di CBX", "Dobra, a mascote do CBX", "CBXのマスコット、オリ", "CBX 吉祥物小折"],
   home: ["Biblioteca", "Library", "Bibliothèque", "Bibliothek", "Biblioteca", "Biblioteca", "ライブラリ", "书架"],
   demos: ["Otras historias", "Other stories", "Autres histoires", "Weitere Geschichten", "Altre storie", "Outras histórias", "ほかの作品", "其他故事"],
   language: ["Idioma de lectura", "Reading language", "Langue de lecture", "Lesesprache", "Lingua di lettura", "Idioma de leitura", "読む言語", "阅读语言"],

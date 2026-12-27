@@ -15,9 +15,42 @@ function button(text, fn, cls = "btn") {
   return el;
 }
 
+// La etiqueta sigue siendo el texto del botón, también para los lectores de pantalla.
+function choiceIcon(unlocked) {
+  const ns = "http://www.w3.org/2000/svg";
+  const icon = document.createElementNS(ns, "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", unlocked
+    ? "M9 5.5 15.5 12 9 18.5"
+    : "M7.5 10V7a4.5 4.5 0 0 1 9 0v3M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM12 14v3");
+  icon.appendChild(path);
+  return icon;
+}
+
+// La caja de Escenario puede ser mucho más ancha que la ilustración.
+// Sigue el ancho dibujado también al girar la tableta o entrar en Cine.
+export function fitChoicesToArt(tray, art) {
+  if (!art || typeof ResizeObserver === "undefined") return () => {};
+  let frame;
+  const observer = new ResizeObserver(([entry]) => {
+    const width = Math.round(entry.contentRect.width);
+    if (!width) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => tray.style.setProperty("--drawing-width", width + "px"));
+  });
+  observer.observe(art);
+  return () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+  };
+}
+
 export function buildChoicesBar(choices, tab, callbacks, panels) {
   const bar = document.createElement("div");
   bar.className = "choices-bar";
+  bar.dataset.options = String(choices.options.length);
   bar.setAttribute("role", "region");
   bar.tabIndex = -1;
   const text = key => resolveLocalizedEntry(tab.localePack, key, tab.fallbackLocalePack).text;
@@ -34,8 +67,9 @@ export function buildChoicesBar(choices, tab, callbacks, panels) {
   const origin = panels.find(rp => rp.panel.choices === choices);
   for (const opt of choices.options) {
     const unlocked = evaluateCondition(opt.condition, tab.narrativeState);
-    const btn = button((unlocked ? "▸ " : "🔒 ") + text(opt.labelKey),
+    const btn = button(text(opt.labelKey),
       () => callbacks.onSelectChoice(opt, origin?.beatIndex), "choice-btn");
+    btn.appendChild(choiceIcon(unlocked));
     if (!unlocked) {
       locked++;
       btn.disabled = true;

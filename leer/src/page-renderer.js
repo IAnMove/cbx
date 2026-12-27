@@ -1,4 +1,4 @@
-import { buildChoicesBar, buildEndBar } from "./reading-controls.js";
+import { buildChoicesBar, buildEndBar, fitChoicesToArt } from "./reading-controls.js";
 import {
   planAdvance,
   getActiveChoicesForPage,
@@ -288,7 +288,14 @@ export function renderPagedView(viewport, tab, appState, callbacks) {
       if (ch) pageChoices = ch;
     }
     if (pageChoices) {
-      viewport.appendChild(buildChoicesBar(pageChoices, tab, callbacks, visiblePages.flatMap(visibleIn)));
+      const ratio = Number(container.querySelector(".comic-page")?.style.getPropertyValue("--sheet-ratio"));
+      if (ratio > 0) {
+        container.classList.add("choice-art");
+        container.style.setProperty("--panel-ratio", String(visiblePages.length * ratio));
+      }
+      const tray = buildChoicesBar(pageChoices, tab, callbacks, visiblePages.flatMap(visibleIn));
+      viewport.appendChild(tray);
+      cleanups.push(fitChoicesToArt(tray, container.querySelector(".spread-row")));
     } else if (canFinish && planAdvance(tab).action === "end_of_comic") {
       viewport.appendChild(buildEndBar(tab, callbacks, visiblePages.flatMap(visibleIn)));
     }
