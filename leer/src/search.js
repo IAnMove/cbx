@@ -1,4 +1,4 @@
-import { evaluateCondition, resolveLocalizedEntry } from "./store.js";
+import { evaluateCondition, resolveLocalizedEntry, speakerName } from "./store.js";
 import { collectRevealedBalloonIdsForBeat, visiblePanelsInBeat } from "./navigation.js";
 
 function normalizeText(str) {
@@ -53,7 +53,7 @@ export function searchComicDialogues(tab, query, { scope = "read" } = {}) {
         const secondary = tab.secondaryLocalePack
           ? resolveLocalizedEntry(tab.secondaryLocalePack, b.textKey, null).text
           : "";
-        const speaker = b.speaker || "";
+        const speaker = speakerName(tab.localePack, b.speaker) || "";
 
         const inPrimary = normalizeText(`${speaker} ${primary}`).includes(q);
         const inSecondary = Boolean(secondary) && normalizeText(secondary).includes(q);

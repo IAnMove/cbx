@@ -335,17 +335,20 @@ export function planStepBack(tab) {
   if (tab.viewMode === "stage" && tab.currentStep > 0) {
     return { action: "step", nextStep: tab.currentStep - 1 };
   }
-  if (Array.isArray(tab.history) && tab.history.length > 0) {
+  while (Array.isArray(tab.history) && tab.history.length > 0) {
     const prev = tab.history.pop();
+    const beat = tab.timeline?.beats?.[prev?.beatIndex];
+    if (!beat || !isIndex(prev.beatIndex)) continue;
+    // Una decisión puede volver a ser visible solo al deshacer su propia acción.
+    const restoreState = prev.choiceId && isRecord(prev.stateSnapshot) ? prev.stateSnapshot : null;
+    const state = restoreState ?? tab.narrativeState;
+    if (!visiblePanelsInBeat(beat, state).length) continue;
     return {
       action: "pop_history",
       beatIndex: prev.beatIndex,
-      pageIndex:
-        typeof prev.pageIndex === "number"
-          ? prev.pageIndex
-          : tab.timeline?.beats?.[prev.beatIndex]?.pageIndex ?? 0,
-      step: prev.step ?? 0,
-      restoreState: prev.choiceId ? prev.stateSnapshot : null,
+      pageIndex: beat.pageIndex ?? (isIndex(prev.pageIndex) ? prev.pageIndex : 0),
+      step: clampStep(prev.step, beat, state),
+      restoreState,
     };
   }
   if (tab.viewMode === "paged" || tab.viewMode === "double") {
@@ -462,7 +465,82 @@ export function resolveBeatIndexByIdOrClamp(timeline, beatId, fallbackIndex) {
       return Math.max(0, Math.min(beats.length - 1, range[0]));
     }
   }
-  return Math.max(0, Math.min(beats.length - 1, fallbackIndex ?? 0));
+  return isIndex(fallbackIndex) ? Math.min(beats.length - 1, fallbackIndex) : 0;
+}
+
+const isIndex = n => Number.isSafeInteger(n) && n >= 0;
+const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const isId = value => typeof value === "string" && value.trim().length > 0;
+const asArray = value => Array.isArray(value) ? value : [];
+const clampStep = (step, beat, state) => isIndex(step) ? Math.min(step, maxStepForBeat(beat, state)) : 0;
+
+function scalarState(value) {
+  if (!isRecord(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter(([, v]) =>
+    typeof v === "boolean" || typeof v === "string" || Number.isFinite(v)));
+}
+
+/** Reanuda una partida sin ejecutar acciones, guardar ni modificar los datos de origen. */
+export function restoreReadingPosition({ savedProgress, timeline, manifest }) {
+  const raw = isRecord(savedProgress) ? savedProgress : null;
+  const beats = timeline.beats;
+  const narrativeState = { ...manifest.initialState, ...scalarState(raw?.narrativeState) };
+  const id = isId(raw?.beatId) ? raw.beatId : null;
+  const fallback = isIndex(raw?.beatIndex) ? raw.beatIndex
+    : isIndex(raw?.pageIndex) ? timeline.pages?.[raw.pageIndex]?.panels?.[0]?.beatIndex : undefined;
+  const requested = resolveBeatIndexByIdOrClamp(timeline, id, fallback);
+  let beatIndex = requested;
+  if (!visiblePanelsInBeat(beats[requested], narrativeState).length) {
+    // El estado del juego o una edición nueva pueden ocultar la viñeta guardada.
+    const next = findNextVisibleBeatIndex(beats, requested, narrativeState);
+    beatIndex = next >= 0 ? next : Math.max(0, findPrevVisibleBeatIndex(beats, requested, narrativeState));
+  }
+  const beat = beats[beatIndex];
+  const pageIndex = beat?.pageIndex ?? 0;
+  const sameBeat = id ? id === beat?.id : fallback === beatIndex;
+  const currentStep = sameBeat ? clampStep(raw?.currentStep, beat, narrativeState) : 0;
+  const position = { beatIndex, pageIndex, narrativeState, currentStep };
+  if (!raw) return { ...position, saved: null };
+
+  // Los identificadores sobreviven a la inserción de páginas. No asociar un
+  // marcador o una decisión eliminada a la escena que ahora ocupa su índice.
+  const indices = new Map(beats.map((b, i) => [b.id, i]));
+  const resolveEntries = entries => {
+    const result = [];
+    for (const entry of asArray(entries)) {
+      if (!isRecord(entry)) continue;
+      const index = isId(entry.beatId) ? indices.get(entry.beatId) : entry.beatIndex;
+      if (!isIndex(index) || !beats[index]) continue;
+      result.push({ ...entry, beatIndex: index, beatId: beats[index].id });
+    }
+    return result;
+  };
+  const history = resolveEntries(asArray(raw.history).slice(-60)).map(entry => {
+    const choiceId = isId(entry.choiceId) && isRecord(entry.stateSnapshot) ? entry.choiceId : null;
+    return {
+      beatIndex: entry.beatIndex, beatId: entry.beatId, pageIndex: beats[entry.beatIndex].pageIndex ?? 0,
+      step: isIndex(entry.step) ? entry.step : 0,
+      choiceId, stateSnapshot: choiceId ? { ...manifest.initialState, ...scalarState(entry.stateSnapshot) } : {},
+    };
+  });
+  const bookmarks = resolveEntries(raw.bookmarks).map(entry => ({
+    beatIndex: entry.beatIndex, beatId: entry.beatId,
+    label: typeof entry.label === "string" ? entry.label : "",
+    createdAt: isIndex(entry.createdAt) ? entry.createdAt : 0,
+  }));
+  const sameLayout = sameBeat && (!isIndex(raw.beatIndex) || raw.beatIndex === beatIndex)
+    && (!isIndex(raw.pageIndex) || raw.pageIndex === pageIndex);
+  const saved = {
+    ...position, beatId: beat?.id ?? null,
+    viewMode: ["stage", "paged", "double", "scroll"].includes(raw.viewMode) ? raw.viewMode : undefined,
+    scrollRatio: sameLayout && Number.isFinite(raw.scrollRatio) ? Math.max(0, Math.min(1, raw.scrollRatio)) : 0,
+    revealedHotspots: asArray(raw.revealedHotspots).filter(isId),
+    revealedBalloons: asArray(raw.revealedBalloons).filter(isId),
+    popupState: scalarState(raw.popupState),
+    revision: isIndex(raw.revision) ? raw.revision : 0,
+    totalBeats: beats.length, history, bookmarks,
+  };
+  return { ...position, saved };
 }
 
 export function buildSavedProgressPayload(tab) {
@@ -478,7 +556,8 @@ export function buildSavedProgressPayload(tab) {
     beatId: beat?.id || null,
     pageIndex: tab.pageIndex,
     currentStep: tab.currentStep || 0,
-    viewMode: tab.viewMode,
+    // Cine usa Escenario de forma temporal y no se reactiva al abrir el libro.
+    viewMode: tab.viewMode === "stage" && tab.viewBeforeCinema ? tab.viewBeforeCinema : tab.viewMode,
     locale: tab.locale,
     secondaryLocale: tab.secondaryLocale || null,
     secondaryLocaleExplicit: Boolean(tab.secondaryLocaleExplicit),

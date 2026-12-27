@@ -23,7 +23,6 @@ export function renderPanelInto(container, resolvedPanel, ctx) {
     reducedMotion = false,
     locale,
     localePack,
-    secondaryLocalePack,
     fallbackLocalePack,
     currentStep = 0,
     revealedHotspotIds = new Set(),
@@ -32,8 +31,6 @@ export function renderPanelInto(container, resolvedPanel, ctx) {
     isInert = false,
     inspectorOpen = false,
     onHotspotActivate,
-    onShowBilingualTooltip,
-    onHideBilingualTooltip,
     onOpenReadableModal,
     onExpandWidget,
     onPlaySfx,
@@ -99,6 +96,7 @@ export function renderPanelInto(container, resolvedPanel, ctx) {
       }
 
       const img = document.createElement("img");
+      if (ctx.playCamera === "view") img.loading = "lazy";
       img.src = assetUrl(tabId, chosenSrc);
       img.alt = layer.id;
       img.draggable = false;
@@ -189,7 +187,6 @@ export function renderPanelInto(container, resolvedPanel, ctx) {
     reducedMotion,
     locale,
     localePack,
-    secondaryLocalePack,
     fallbackLocalePack,
     narrativeState,
     currentStep,
@@ -197,8 +194,6 @@ export function renderPanelInto(container, resolvedPanel, ctx) {
     showAllDialogues,
     isInert,
     onHotspotActivate,
-    onShowBilingualTooltip,
-    onHideBilingualTooltip,
     onOpenReadableModal,
   });
   cleanups.push(cleanupBalloons);

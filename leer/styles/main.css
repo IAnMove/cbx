@@ -957,3 +957,34 @@ html {
     min-height: 44px;
   }
 }
+
+/* Un idioma para toda la biblioteca. */
+.language-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+}
+.language-row small {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+.language-row .select { min-width: 0; max-width: 52%; }
+.home-hero .language-row { justify-content: center; margin-bottom: 22px; }
+.popover .segmented { flex-wrap: wrap; }
+.popover .btn, .home-actions .btn { height: auto; min-height: 34px; padding-block: 6px; white-space: normal; }
+.popover .btn { justify-content: center; }
+.popover .segmented .btn { min-width: 0; }
+.slider-row input[type="range"] { min-width: 60px; }
+@media (max-width: 760px), (max-height: 480px) {
+  .popover .btn, .home-actions .btn { min-height: 44px; }
+  .narrow-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .popover .segmented { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

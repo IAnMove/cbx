@@ -34,6 +34,7 @@ import {
   planAdvance,
   planStepBack,
   resetTemporarySessionState,
+  restoreReadingPosition,
   resolveBeatIndexByIdOrClamp,
   visiblePanelsInBeat,
   visiblePanelsInPage,
@@ -48,7 +49,10 @@ import { attachInspectorCoordinateTracker, renderInspectorSidebar } from "./insp
 import { exportActiveComic } from "./exporter.js";
 import { label } from "./reading-controls.js";
 import { createWidgetLayerElement } from "./widget-bridge.js";
+import { LANGUAGE_KEY, catalogEntry, getLanguage, initLanguage, languages, localeForBook, setLanguage, supportedLanguage } from "./language.js";
+import { t } from "./strings.js";
 
+initLanguage();
 const store = createStore();
 store.state.reducedMotion =
   typeof window !== "undefined" &&
@@ -57,7 +61,7 @@ store.state.searchScope = "read"; // "read" (default, spoiler-free) | "all"
 store.state.searchQuery = "";
 
 const audio = new CbxAudioEngine(() => {
-  showToast("No se pudo reproducir el sonido. Puedes seguir leyendo.");
+  showToast(t("noAudio"));
 });
 
 const elTabbar = document.getElementById("tabbar");
@@ -69,7 +73,6 @@ const elTimeline = document.getElementById("timeline");
 const elPopover = document.getElementById("popover");
 const elModal = document.getElementById("modal-overlay");
 const elToast = document.getElementById("toast");
-const elBilingual = document.getElementById("bilingual-tooltip");
 
 let cleanupViewport = () => {};
 let cleanupInspectorCoords = () => {};
@@ -100,7 +103,7 @@ function showStatusBanner(message, { kind = "error", actions = [] } = {}) {
   dismiss.type = "button";
   dismiss.className = "tab-close";
   dismiss.textContent = "×";
-  dismiss.title = "Cerrar aviso";
+  dismiss.title = t("close");
   dismiss.addEventListener("click", hideStatusBanner);
   actionsWrap.appendChild(dismiss);
   elStatusBanner.classList.remove("hidden");
@@ -120,7 +123,7 @@ function openModal(title, buildBody) {
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="modal-title">${escapeHtml(title)}</h3>
-        <button type="button" class="btn" id="modal-close-btn">Volver a la escena</button>
+        <button type="button" class="btn" id="modal-close-btn">${t("scene")}</button>
       </div>
       <div id="modal-body"></div>
     </div>
@@ -152,23 +155,6 @@ function closeModal() {
       elViewport.querySelector(".choice-btn:not(:disabled), .widget-expand-btn")?.focus({ preventScroll: true });
     }
   }
-}
-
-function showBilingualTooltip({ x, y, langLabel, text, note }) {
-  elBilingual.innerHTML = `
-    <div class="lang-tag">${escapeHtml(langLabel)}</div>
-    <div>${escapeHtml(text)}</div>
-    ${note ? `<div class="translator-note">${escapeHtml(note)}</div>` : ""}
-  `;
-  elBilingual.classList.remove("hidden");
-  const left = Math.min(window.innerWidth - elBilingual.offsetWidth - 12, x + 12);
-  const top = Math.min(window.innerHeight - elBilingual.offsetHeight - 12, y - 16);
-  elBilingual.style.left = `${Math.max(12, left)}px`;
-  elBilingual.style.top = `${Math.max(12, top)}px`;
-}
-
-function hideBilingualTooltip() {
-  elBilingual.classList.add("hidden");
 }
 
 function escapeHtml(s) {
@@ -233,7 +219,7 @@ function getBeatDisplayTitle(tab, beat) {
   if (titleKey) {
     return resolveLocalizedEntry(tab.localePack, titleKey, tab.fallbackLocalePack).text;
   }
-  return `Paso ${beat.index + 1}`;
+  return `${t("step")} ${beat.index + 1}`;
 }
 
 function recordRevealedBalloonsForBeat(tab) {
@@ -305,19 +291,19 @@ function persistTabProgress(tab, { force = false } = {}) {
       tab.saveError = msg;
       if (msg.includes("CONFLICT:")) {
         showStatusBanner(
-          "Tu avance está pendiente de guardar porque hubo otro cambio más reciente.",
+          t("newer"),
           {
             kind: "error",
             actions: [
               {
-                label: "Guardar mi versión",
+                label: t("saveMine"),
                 onClick: () => {
                   hideStatusBanner();
                   persistTabProgress(tab, { force: true });
                 },
               },
               {
-                label: "Recargar",
+                label: t("reload"),
                 onClick: () => {
                   hideStatusBanner();
                   reloadTabFromDisk(tab);
@@ -327,11 +313,11 @@ function persistTabProgress(tab, { force = false } = {}) {
           }
         );
       } else {
-        showStatusBanner("No se pudo guardar tu progreso.", {
+        showStatusBanner(t("saveError"), {
           kind: "error",
           actions: [
             {
-              label: "Reintentar",
+              label: t("retry"),
               onClick: () => {
                 hideStatusBanner();
                 persistTabProgress(tab);
@@ -388,7 +374,7 @@ function bindStageSfx(tab) {
     cue.sounds.map(sfx => audio.prepareEffect(tab.tabId, sfx.src)), play);
 }
 
-// En Página y Doble se ven varias viñetas a la vez: suenan en orden, al ritmo de lectura.
+// En Página y Doble suenan las viñetas en orden, al ritmo de lectura.
 let sheetTimers = [];
 let playingSheet = null;
 function clearSheetSfx() {
@@ -465,20 +451,20 @@ async function handlePendingCbxlOpen(cbxlPath) {
       else renderAll();
       return;
     } catch (err) {
-      showStatusBanner(`No se pudo aplicar la traducción: ${err}`, { kind: "error" });
+      showStatusBanner(t("missingLang") + " " + err, { kind: "error" });
       return;
     }
   }
   renderAll();
-  showStatusBanner("Esta traducción (.cbxl) necesita el cómic original abierto.", {
+  showStatusBanner(t("needBook"), {
     kind: "info",
     actions: [
       {
-        label: "Elegir cómic",
+        label: t("open"),
         onClick: async () => {
           hideStatusBanner();
           const comicPath = await pickFileDialog([
-            { name: "Cómics CBX", extensions: ["cbx"] },
+            { name: "CBX", extensions: ["cbx"] },
           ]);
           if (comicPath) {
             await openPathAsTab(comicPath);
@@ -490,7 +476,20 @@ async function handlePendingCbxlOpen(cbxlPath) {
   });
 }
 
-async function openPathAsTab(path) {
+// Comparte la apertura hasta que la pestaña esté lista. Dos toques rápidos
+// en una portada no deben descargar dos copias ni competir al guardar.
+const opening = new Map();
+let requestedPath = null;
+function openPathAsTab(path) {
+  if (!isCbxlPath(path)) requestedPath = path;
+  if (!opening.has(path)) {
+    const task = loadPathAsTab(path).finally(() => opening.delete(path));
+    opening.set(path, task);
+  }
+  return opening.get(path);
+}
+
+async function loadPathAsTab(path) {
   if (isCbxlPath(path)) {
     await handlePendingCbxlOpen(path);
     return;
@@ -498,54 +497,33 @@ async function openPathAsTab(path) {
   // Un cómic ya abierto se recupera: dos pestañas de la misma obra chocan al guardar.
   const already = store.state.tabs.find((t) => t.path === path);
   if (already) {
-    store.state.activeTabId = already.tabId;
-    store.state.openPopover = null;
-    syncAudio(already);
-    renderAll();
+    activateTab(already);
     return;
   }
+  let dto;
   try {
-    const dto = await openComicTab(path);
-    const saved = dto.savedProgress;
-    const defaultLoc = dto.locales.some(l => l.locale === saved?.locale)
-      ? saved.locale : dto.manifest.reading.defaultLocale;
-    const preferred = dto.locales.find(l => l.locale === saved?.secondaryLocale && l.locale !== defaultLoc);
-    const secondaryLoc = preferred?.locale || (saved?.secondaryLocaleExplicit && !saved.secondaryLocale
-      ? null : dto.locales.find(l => l.locale !== defaultLoc)?.locale || null);
-
+    dto = await openComicTab(path);
+    const { saved, beatIndex, pageIndex, narrativeState, currentStep } = restoreReadingPosition(dto);
     const fallbackLocalePack = await loadTabLocale(
-      dto.tabId,
-      dto.manifest.reading.defaultLocale
+      dto.tabId, dto.manifest.reading.defaultLocale
     ).catch(() => ({ strings: {} }));
-
-    const localePack =
-      defaultLoc === dto.manifest.reading.defaultLocale
-        ? fallbackLocalePack
-        : await loadTabLocale(dto.tabId, defaultLoc).catch(() => fallbackLocalePack);
-
-    const secondaryLocalePack = secondaryLoc
-      ? await loadTabLocale(dto.tabId, secondaryLoc).catch(() => null)
-      : null;
+    const { locale, localePack } = await bookLanguage(dto, fallbackLocalePack);
 
     const preferredView = dto.manifest.reading.defaultView || "stage";
     const defaultView = saved?.viewMode ||
       (window.innerWidth < 768 && preferredView !== "scroll" ? "stage" : preferredView);
 
-    const restoredBeatIndex = resolveBeatIndexByIdOrClamp(
-      dto.timeline,
-      saved?.beatId,
-      saved?.beatIndex ?? 0
-    );
-    const restoredPageIndex =
-      dto.timeline.beats[restoredBeatIndex]?.pageIndex ??
-      Math.min(saved?.pageIndex ?? 0, Math.max(0, dto.timeline.pages.length - 1));
-
+    // La última portada pulsada gana aunque otra descarga termine después.
+    if (window.cbxWeb && requestedPath !== path) {
+      await closeComicTab(dto.tabId);
+      return;
+    }
     const popupState = new Map(Object.entries(saved?.popupState || {}));
-    const visited = new Set([restoredBeatIndex]);
+    const visited = new Set([beatIndex]);
     for (const h of saved?.history || []) {
       if (typeof h.beatIndex === "number") visited.add(h.beatIndex);
     }
-    for (let i = 0; i <= restoredBeatIndex; i++) {
+    for (let i = 0; i <= beatIndex; i++) {
       if (!saved?.history?.length) visited.add(i);
     }
 
@@ -560,36 +538,35 @@ async function openPathAsTab(path) {
       locales: dto.locales,
       validation: dto.validation || null,
       viewMode: defaultView,
-      beatIndex: restoredBeatIndex,
-      pageIndex: restoredPageIndex,
-      currentStep: saved?.currentStep ?? 0,
+      beatIndex,
+      pageIndex,
+      currentStep,
       revealedHotspotIds: new Set(saved?.revealedHotspots || []),
       revealedBalloonIds: new Set(saved?.revealedBalloons || []),
       popupState,
       history: Array.isArray(saved?.history) ? [...saved.history] : [],
       visitedBeatIndices: visited,
       scrollRatio: saved?.scrollRatio || 0,
-      locale: defaultLoc,
-      secondaryLocale: secondaryLoc,
-      secondaryLocaleExplicit: Boolean(saved?.secondaryLocaleExplicit),
+      locale,
       localePack,
-      secondaryLocalePack,
+      // Las partidas antiguas podían tener un segundo idioma activado.
+      secondaryLocale: null,
+      secondaryLocaleExplicit: true,
       fallbackLocalePack,
-      narrativeState: {
-        ...(dto.manifest.initialState || {}),
-        ...(saved?.narrativeState || {}),
-      },
+      narrativeState,
       sessionEpoch: 1,
       tempSessionBackup: null,
       tempSessionKind: null,
       inspectorSandboxActive: false,
       exploringMode: false,
       bookmarks: saved?.bookmarks || [],
-      progressRevision: dto.progressRevision ?? saved?.revision ?? 0,
+      progressRevision: Number.isSafeInteger(dto.progressRevision) && dto.progressRevision >= 0
+        ? dto.progressRevision : saved?.revision ?? 0,
       saveChain: Promise.resolve(),
       saveError: null,
     };
 
+    leaveCurrentTab();
     store.state.tabs.push(tab);
     store.state.activeTabId = tab.tabId;
     store.state.openPopover = null;
@@ -603,12 +580,12 @@ async function openPathAsTab(path) {
     if (dto.collision) {
       tab.collisionPending = true;
       tab.askCollision = () => showStatusBanner(
-        `Este archivo comparte el identificador editorial con «${dto.collision.existingTitle}». ¿Qué deseas hacer?`,
+        t("sameId", dto.collision.existingTitle),
         {
           kind: "info",
           actions: [
             {
-              label: "Es otra edición de la misma obra",
+              label: t("sameWork"),
               onClick: async () => {
                 hideStatusBanner();
                 try {
@@ -624,14 +601,14 @@ async function openPathAsTab(path) {
                   if (typeof res?.revision === "number") tab.progressRevision = res.revision;
                   tab.collisionPending = false;
                   persistTabProgress(tab);
-                  showToast("Vinculado a la misma obra");
+                  showToast(t("saved"));
                 } catch (e) {
-                  showStatusBanner(`No se pudo vincular la obra: ${e}`, { kind: "error" });
+                  showStatusBanner(t("saveError") + " " + e, { kind: "error" });
                 }
               },
             },
             {
-              label: "Guardar por separado",
+              label: t("separate"),
               onClick: async () => {
                 hideStatusBanner();
                 try {
@@ -649,9 +626,9 @@ async function openPathAsTab(path) {
                   // Lo cargado al abrir era la partida de la otra obra.
                   if (tab.tempSessionBackup) exitTemporarySession(tab);
                   restartComic(tab);
-                  showToast("Progreso separado para este archivo");
+                  showToast(t("saved"));
                 } catch (e) {
-                  showStatusBanner(`No se pudo separar la obra: ${e}`, { kind: "error" });
+                  showStatusBanner(t("saveError") + " " + e, { kind: "error" });
                 }
               },
             },
@@ -661,46 +638,99 @@ async function openPathAsTab(path) {
       tab.askCollision();
     }
 
-    showToast(`Abierto: ${tab.manifest.metadata.title}`);
+    showToast(tab.localePack?.metadata?.title || tab.manifest.metadata.title);
   } catch (err) {
-    renderAll();
-    showStatusBanner(`No se pudo abrir "${path}": ${err}`, { kind: "error" });
-  }
-}
-
-async function switchLocale(tab, newLocale) {
-  try {
-    const pack = await loadTabLocale(tab.tabId, newLocale);
-    if (tab.secondaryLocale === newLocale) {
-      tab.secondaryLocale = tab.locale;
-      tab.secondaryLocalePack = tab.localePack;
+    if (dto) {
+      store.state.tabs = store.state.tabs.filter(t => t.tabId !== dto.tabId);
+      if (store.state.activeTabId === dto.tabId) store.state.activeTabId = null;
+      removeTabCustomFonts(dto.tabId);
+      audio.stopTab(dto.tabId);
+      await closeComicTab(dto.tabId).catch(() => {});
     }
-    tab.locale = newLocale;
-    tab.localePack = pack;
-    syncTabCustomFonts(tab);
-    await persistTabProgress(tab);
+    if (window.cbxWeb && requestedPath !== path) return;
+    if (!store.getActiveTab()) {
+      store.state.recents = await listRecentComics().catch(() => store.state.recents);
+    }
     renderAll();
-    showToast(`Idioma: ${pack.label || newLocale}`);
-  } catch (err) {
-    showToast(`No se pudo cargar idioma ${newLocale}: ${err}`);
+    showStatusBanner(t("openError") + " " + err, { kind: "error" });
   }
 }
 
-async function switchSecondaryLocale(tab, newLocale) {
-  tab.secondaryLocaleExplicit = true;
-  tab.secondaryLocale = newLocale || null;
-  tab.secondaryLocalePack = newLocale
-    ? await loadTabLocale(tab.tabId, newLocale).catch(() => null)
-    : null;
-  await persistTabProgress(tab);
-  renderAll();
+// Conserva las traducciones externas con variantes regionales sin perder la
+// preferencia general cuando otro libro solo incluye el idioma base.
+let selectedTag = getLanguage();
+async function bookLanguage(book, fallback, requested = selectedTag) {
+  const code = localeForBook(book, requested);
+  const original = book.manifest.reading.defaultLocale;
+  const pack = code === original ? fallback : await loadTabLocale(book.tabId, code).catch(() => null);
+  if (requested !== selectedTag) return bookLanguage(book, fallback);
+  return pack ? { locale: code, localePack: pack } : { locale: original, localePack: fallback };
 }
+
+let changeId = 0;
+async function switchLocale(source, code, persist = true) {
+  if (!code || (source && !source.locales.some(l => l.locale === code))) return;
+  const id = ++changeId;
+  selectedTag = code;
+  setLanguage(code, persist);
+  const updates = await Promise.all(store.state.tabs.map(async tab => {
+    // Recargar el paquete si una traducción que acabamos de importar sustituye a otra.
+    const original = tab.manifest.reading.defaultLocale;
+    const fallback = source === tab && code === original
+      ? await loadTabLocale(tab.tabId, original).catch(() => tab.fallbackLocalePack)
+      : tab.fallbackLocalePack;
+    return { tab, fallback, active: await bookLanguage(tab, fallback) };
+  }));
+  if (id !== changeId) return;
+  elToast.classList.remove("visible");
+  store.state.searchQuery = "";
+  elViewport.querySelector(".scroll-mode")?.flushPosition?.();
+  closeModal();
+  store.state.openPopover = null;
+  for (const { tab, fallback, active } of updates) {
+    if (!store.state.tabs.includes(tab)) continue;
+    tab.fallbackLocalePack = fallback;
+    Object.assign(tab, active);
+    syncTabCustomFonts(tab);
+    // El idioma ya está guardado en el lector. Escribir todas las partidas
+    // aquí provocaría conflictos al cambiarlo desde otra ventana.
+  }
+  renderAll();
+  if (source && source.locale !== code) showToast(t("missingLang"));
+}
+
+function languageMenu(select, tab = null) {
+  select.setAttribute("aria-label", t("language"));
+  select.title = t("apply");
+  const locales = tab?.locales || Object.entries(languages).map(([locale, label]) => ({ locale, label }));
+  const current = tab?.locale || getLanguage();
+  // El orden alfabético de los archivos del ZIP no cambia el orden del menú.
+  const order = Object.keys(languages);
+  const position = code => order.includes(code) ? order.indexOf(code) : order.length;
+  for (const { locale, label, external } of [...locales].sort((a, b) => position(a.locale) - position(b.locale))) {
+    const name = locale === "und" ? t("original") : label || locale;
+    const option = new Option(external ? name + " · " + t("external") : name, locale, false, current === locale);
+    option.lang = locale;
+    select.add(option);
+  }
+  select.disabled = locales.length < 2;
+  select.addEventListener("change", () => switchLocale(tab, select.value));
+}
+
+// También al volver desde el historial o al cambiar el idioma en otra pestaña.
+function syncLanguage() {
+  let saved;
+  try { saved = supportedLanguage(localStorage.getItem(LANGUAGE_KEY)); } catch {}
+  if (saved && saved !== getLanguage()) switchLocale(null, saved, false);
+}
+window.addEventListener("storage", event => { if (event.key === LANGUAGE_KEY) syncLanguage(); });
+window.addEventListener("pageshow", event => { if (event.persisted) syncLanguage(); });
 
 function enterExploreMode(tab, targetBeatIndex) {
   const maxIdx = Math.max(0, tab.timeline.beats.length - 1);
   const clamped = Math.max(0, Math.min(maxIdx, targetBeatIndex));
   if (!visiblePanelsInBeat(tab.timeline.beats[clamped], tab.narrativeState).length) {
-    showToast("Esta escena pertenece a otra ruta. Vuelve a la decisión para elegirla.");
+    showToast(t("otherPath"));
     return;
   }
   enterTemporarySession(tab, "explore");
@@ -710,11 +740,11 @@ function enterExploreMode(tab, targetBeatIndex) {
   tab.currentStep = 0;
   syncAudio(tab);
   renderAll({ animateBeat: true });
-  showStatusBanner("Explorando el libro libremente · Sin aplicar efectos ni alterar tu progreso.", {
+  showStatusBanner(t("explore"), {
     kind: "info",
     actions: [
       {
-        label: "Volver a mi historia",
+        label: t("myStory"),
         onClick: () => exitExploreMode(tab),
       },
     ],
@@ -813,8 +843,8 @@ function advance(tab) {
     (firstEnabled || choicesBar)?.focus();
     showToast(
       plan.unlockedCount > 0
-        ? "Elige una ruta para continuar"
-        : "Resuelve el requisito en la escena antes de elegir"
+        ? t("choice")
+        : t("resolve")
     );
   } else if (plan.action === "goto_page") {
     navigateToBeat(tab, plan.beatIndex, 0, {
@@ -823,9 +853,9 @@ function advance(tab) {
       pageIndex: plan.pageIndex,
     });
   } else if (plan.action === "goto_beat") {
-    navigateToBeat(tab, plan.beatIndex, 0, { pushHistory: true, executeActions: true });
+    navigateToBeat(tab, plan.beatIndex, 0, { pushHistory: tab.viewMode !== "scroll", executeActions: true });
   } else if (plan.action === "end_of_comic") {
-    showToast("Fin de la historia");
+    showToast(t("end"));
   }
 }
 
@@ -883,23 +913,45 @@ function restartComic(tab) {
   recordRevealedBalloonsForBeat(tab);
   persistTabProgress(tab);
   renderAll({ animateBeat: true });
-  showToast(temporary ? "Desde el principio. Tu historia sigue guardada" : "Lectura reiniciada");
+  showToast(temporary ? t("explore") : t("restart"));
+}
+
+function leaveCurrentTab() {
+  const tab = store.getActiveTab();
+  if (!tab) return;
+  elViewport.querySelector(".scroll-mode")?.flushPosition?.();
+  if (store.state.cinema) toggleCinema(false);
+  if (tab.tempSessionBackup) exitTemporarySession(tab);
+  closeModal();
+  store.state.inspectorOpen = false;
+  hideStatusBanner();
+}
+
+function activateTab(tab) {
+  requestedPath = tab.path;
+  if (tab !== store.getActiveTab()) leaveCurrentTab();
+  store.state.activeTabId = tab.tabId;
+  store.state.openPopover = null;
+  syncAudio(tab);
+  renderAll();
+  if (tab.collisionPending) tab.askCollision?.();
 }
 
 async function goHome() {
   const tab = store.getActiveTab();
-  elViewport.querySelector(".scroll-mode")?.flushPosition?.();
+  requestedPath = null;
+  leaveCurrentTab();
   await tab?.saveChain;
+  if (requestedPath !== null || tab !== store.getActiveTab()) return;
   if (window.cbxDemo && tab?.saveError &&
-      !window.confirm("Tu último cambio no se ha guardado. ¿Salir de todas formas?")) return;
+      !window.confirm(t("unsaved"))) return;
   if (window.cbxDemo) return window.cbxDemo.home();
-  if (store.state.cinema) toggleCinema(false);
   store.state.activeTabId = null;
   store.state.openPopover = null;
   audio.stopAll();
   hideStatusBanner();
   store.state.recents = await listRecentComics().catch(() => store.state.recents);
-  renderAll();
+  if (!store.getActiveTab()) renderAll();
 }
 
 function renderTabbar() {
@@ -907,7 +959,7 @@ function renderTabbar() {
   const homeTab = document.createElement("button");
   homeTab.type = "button";
   homeTab.className = `tab-item${store.state.activeTabId === null ? " active" : ""}`;
-  homeTab.textContent = window.cbxDemo ? "← Otras demos" : "🏠 Biblioteca";
+  homeTab.textContent = window.cbxDemo ? "← " + t("demos") : "🏠 " + t("home");
   homeTab.addEventListener("click", () => goHome());
   elTabbar.appendChild(homeTab);
 
@@ -918,19 +970,14 @@ function renderTabbar() {
     item.innerHTML = `
       <span>${escapeHtml(title)}</span>
       <span class="tab-badge${tab.isLiveDir ? " live" : ""}">${tab.isLiveDir ? "LIVE" : tab.isLegacyCbz ? "CBZ" : "CBX"}</span>
-      <button type="button" class="tab-close" title="Cerrar pestaña">×</button>
+      <button type="button" class="tab-close" title="${t("closeTab")}">×</button>
     `;
-    item.addEventListener("click", () => {
-      store.state.activeTabId = tab.tabId;
-      if (store.state.inspectorOpen && !tab.exploringMode && !tab.inspectorSandboxActive) {
-        enterTemporarySession(tab, "inspector");
-      }
-      syncAudio(tab);
-      renderAll();
-    });
+    item.addEventListener("click", () => activateTab(tab));
     item.querySelector(".tab-close").addEventListener("click", async (ev) => {
       ev.stopPropagation();
       if (window.cbxDemo) return goHome();
+      if (store.getActiveTab() === tab) leaveCurrentTab();
+      await tab.saveChain;
       audio.stopTab(tab.tabId);
       removeTabCustomFonts(tab.tabId);
       await closeComicTab(tab.tabId);
@@ -951,7 +998,7 @@ function renderTabbar() {
     const addBtn = document.createElement("button");
     addBtn.type = "button";
     addBtn.className = "tab-add-btn";
-    addBtn.title = "Abrir cómic (.cbx / .cbz)";
+    addBtn.title = t("open") + " (.cbx / .cbz)";
     addBtn.textContent = "+";
     addBtn.addEventListener("click", () => handleOpenFile());
     elTabbar.appendChild(addBtn);
@@ -960,7 +1007,7 @@ function renderTabbar() {
 
 async function handleOpenFile() {
   const path = await pickFileDialog([
-    { name: "Cómics CBX / CBZ / Traducciones", extensions: ["cbx", "cbz", "cbxl"] },
+    { name: "CBX / CBZ / CBXL", extensions: ["cbx", "cbz", "cbxl"] },
   ]);
   if (path) await openPathAsTab(path);
 }
@@ -972,7 +1019,7 @@ async function handleOpenFolder() {
 
 async function handleImportCbxl(tab) {
   const path = await pickFileDialog([
-    { name: "Paquete de Traducción (.cbxl / .json)", extensions: ["cbxl", "json"] },
+    { name: t("addLang") + " (.cbxl / .json)", extensions: ["cbxl", "json"] },
   ]);
   if (!path) return;
   try {
@@ -982,7 +1029,7 @@ async function handleImportCbxl(tab) {
     if (lastExt) await switchLocale(tab, lastExt.locale);
     else renderAll();
   } catch (err) {
-    showStatusBanner(`No se pudo añadir la traducción: ${err}`, { kind: "error" });
+    showStatusBanner(t("missingLang") + " " + err, { kind: "error" });
   }
 }
 
@@ -1000,8 +1047,8 @@ function renderToolbar() {
   const pageCount = tab.timeline.pages.length;
   const singleSheet = pageCount === 1 && totalBeats > 1;
   const progress = stage
-    ? `${singleSheet ? "Viñeta" : "Paso"} ${tab.beatIndex + 1} de ${totalBeats}`
-    : `Página ${tab.pageIndex + 1} de ${pageCount}`;
+    ? t("progress", t(singleSheet ? "panel" : "step"), tab.beatIndex + 1, totalBeats)
+    : t("progress", t("page"), tab.pageIndex + 1, pageCount);
   const maxStep = maxStepForBeat(beat, tab.narrativeState);
   const pendingSteps =
     tab.viewMode === "stage" && !store.state.showAllDialogues && tab.currentStep < maxStep;
@@ -1011,36 +1058,38 @@ function renderToolbar() {
 
   elToolbar.innerHTML = `
     <div class="toolbar-group">
-      <button type="button" class="btn narrow-only" id="btn-home" aria-label="${window.cbxDemo ? "Otras demos" : "Biblioteca"}">⌂</button>
-      ${!stage && pageCount === 1 ? "" : `<button type="button" class="btn" id="btn-back" title="Volver al paso anterior" aria-label="Anterior">${rtl ? "→" : "←"}<span class="wide-only"> Anterior</span></button>`}
+      <button type="button" class="btn narrow-only" id="btn-home" aria-label="${window.cbxDemo ? t("demos") : t("home")}">⌂</button>
+      ${!stage && pageCount === 1 ? "" : `<button type="button" class="btn" id="btn-back" title="${t("back")}" aria-label="${t("back")}">${rtl ? "→" : "←"}<span class="wide-only"> ${t("back")}</span></button>`}
       <span class="toolbar-title"><span>${escapeHtml(sceneTitle)}</span><span class="wide-only"> · </span><small>${progress}</small></span>
       ${
         tab.exploringMode
-          ? `<button type="button" class="btn primary" id="btn-exit-explore" aria-label="Volver a mi historia">↩<span class="wide-only"> Volver a mi historia</span></button>`
+          ? `<button type="button" class="btn primary" id="btn-exit-explore" aria-label="${t("myStory")}">↩<span class="wide-only"> ${t("myStory")}</span></button>`
           : ""
       }
       ${
         pendingSteps
-          ? `<button type="button" class="btn primary" id="btn-next-step"><span class="wide-only">Siguiente diálogo (${tab.currentStep + 1} de ${maxStep})</span><span class="narrow-only">Sigue 💬</span></button>`
-          : stage && next.action === "goto_beat"
-            ? `<button type="button" class="btn primary" id="btn-next-step">Siguiente<span class="wide-only"> viñeta</span> →</button>`
+          ? `<button type="button" class="btn primary" id="btn-next-step"><span class="wide-only">${t("progress", t("nextDialogue"), tab.currentStep + 1, maxStep)}</span><span class="narrow-only">${t("next")} 💬</span></button>`
+          : tab.viewMode === "scroll" && next.action === "blocked_by_choice"
+            ? `<button type="button" class="btn primary" id="btn-next-step">${t("choice")} ↓</button>`
+          : next.action === "goto_beat"
+            ? `<button type="button" class="btn primary" id="btn-next-step"><span class="wide-only">${t("nextPanel")}</span><span class="narrow-only">${t("next")}</span> →</button>`
           : pageTurnAvailable
-            ? `<button type="button" class="btn primary" id="btn-next-page"><span class="wide-only">Página siguiente</span><span class="narrow-only">Página</span> ${rtl ? "←" : "→"}</button>`
+            ? `<button type="button" class="btn primary" id="btn-next-page"><span class="wide-only">${t("nextPage")}</span><span class="narrow-only">${t("page")}</span> ${rtl ? "←" : "→"}</button>`
             : ""
       }
-      ${singleSheet ? `<button type="button" class="btn" id="btn-sheet-view">${stage ? "Ver página" : "Ver por viñetas"}</button>` : ""}
+      ${singleSheet ? `<button type="button" class="btn" id="btn-sheet-view">${stage ? t("sheet") : t("panels")}</button>` : ""}
     </div>
     <div class="toolbar-group toolbar-tools">
-      <button type="button" class="btn ${store.state.cinema ? "active" : "wide-only"}" id="btn-cine" aria-label="${store.state.cinema ? "Pausar el modo cine" : "Modo cine"}" aria-pressed="${Boolean(store.state.cinema)}" title="Avanza solo, a tu ritmo de lectura (C)">${store.state.cinema ? '⏸<span class="wide-only"> Pausa</span>' : "▶ Cine"}</button>
-      <select class="select wide-only" id="sel-locale" aria-label="Idioma principal" title="Idioma principal"></select>
+      <button type="button" class="btn ${store.state.cinema ? "active" : "wide-only"}" id="btn-cine" aria-label="${t(store.state.cinema ? "pause" : "cine")}" aria-pressed="${Boolean(store.state.cinema)}" title="${t("auto")}">${store.state.cinema ? `⏸<span class="wide-only"> ${t("pause")}</span>` : "▶ " + t("cine")}</button>
+      <select class="select wide-only" id="sel-locale"></select>
       <button type="button" class="btn wide-only ${store.state.audio.activeTrackIds.length && !store.state.audio.muted ? "active" : ""}" id="btn-audio">
-        ${store.state.audio.muted ? "Silencio" : audio.output === "effects" ? "Sonido básico" : audio.output === "silent" ? "Sin sonido" : "Sonido"}
+        ${store.state.audio.muted ? t("mute") : audio.output === "effects" ? t("basic") : audio.output === "silent" ? t("silent") : t("audio")}
       </button>
-      <button type="button" class="btn wide-only ${store.state.showAllDialogues ? "active" : ""}" id="btn-show-all" title="Mostrar todos los diálogos de la escena">
-        💬 Ver diálogos
+      <button type="button" class="btn wide-only ${store.state.showAllDialogues ? "active" : ""}" id="btn-show-all" title="${t("allLines")}">
+        💬 ${t("allLines")}
       </button>
-      <button type="button" class="btn wide-only ${store.state.openPopover === "search" ? "active" : ""}" id="btn-search" title="Buscar diálogos (Ctrl+F)">🔍</button>
-      <button type="button" class="btn ${store.state.openPopover === "more" ? "active" : ""}" id="btn-more">Más ▾</button>
+      <button type="button" class="btn wide-only ${store.state.openPopover === "search" ? "active" : ""}" id="btn-search" title="${t("searchLines")} (Ctrl+F)">🔍</button>
+      <button type="button" class="btn ${store.state.openPopover === "more" ? "active" : ""}" id="btn-more">${t("more")} ▾</button>
     </div>
   `;
 
@@ -1057,15 +1106,7 @@ function renderToolbar() {
   elToolbar.querySelector("#btn-next-step")?.addEventListener("click", () => advance(tab));
   elToolbar.querySelector("#btn-next-page")?.addEventListener("click", () => advance(tab));
 
-  const selLoc = elToolbar.querySelector("#sel-locale");
-  for (const loc of tab.locales) {
-    const opt = document.createElement("option");
-    opt.value = loc.locale;
-    opt.textContent = loc.external ? `${loc.label} (externa)` : loc.label;
-    if (loc.locale === tab.locale) opt.selected = true;
-    selLoc.appendChild(opt);
-  }
-  selLoc.addEventListener("change", () => switchLocale(tab, selLoc.value));
+  languageMenu(elToolbar.querySelector("#sel-locale"), tab);
 
   elToolbar.querySelector("#btn-audio").addEventListener("click", () => {
     store.state.openPopover = store.state.openPopover === "audio" ? null : "audio";
@@ -1099,56 +1140,51 @@ function renderPopover() {
     const nextMode = modes[(modes.indexOf(store.state.artLayerMode) + 1) % modes.length];
     const isBookmarked = (tab.bookmarks || []).some((b) => b.beatIndex === tab.beatIndex);
     elPopover.innerHTML = `
-      <h3>Opciones de Lectura <button type="button" class="tab-close" id="pop-close" aria-label="Cerrar">×</button></h3>
+      <h3>${t("options")} <button type="button" class="tab-close" id="pop-close" aria-label="${t("close")}">×</button></h3>
+      <label class="language-row">
+        <span>${t("language")}<small>${t("apply")}</small></span>
+        <select class="select" id="sel-main-locale"></select>
+      </label>
       <div class="narrow-only narrow-tools">
-        <select class="select" id="sel-main-locale" aria-label="Idioma principal"></select>
-        <button type="button" class="btn ${store.state.cinema ? "active" : ""}" id="btn-cine-narrow">${store.state.cinema ? "⏸ Pausa" : "▶ Cine"}</button>
-        <button type="button" class="btn" data-open="audio">🔊 Sonido</button>
-        <button type="button" class="btn" data-open="search">🔍 Buscar</button>
-        <button type="button" class="btn ${store.state.showAllDialogues ? "active" : ""}" id="btn-all-narrow">💬 Ver todo</button>
+        <button type="button" class="btn ${store.state.cinema ? "active" : ""}" id="btn-cine-narrow">${store.state.cinema ? "⏸ " + t("pause") : "▶ " + t("cine")}</button>
+        <button type="button" class="btn" data-open="audio">🔊 ${t("audio")}</button>
+        <button type="button" class="btn" data-open="search">🔍 ${t("search")}</button>
+        <button type="button" class="btn ${store.state.showAllDialogues ? "active" : ""}" id="btn-all-narrow">💬 ${t("allLines")}</button>
       </div>
-      <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">Modo de vista</div>
+      <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">${t("view")}</div>
       <div class="segmented" style="margin-bottom:10px;width:100%;justify-content:space-between;">
-        <button type="button" class="btn ${tab.viewMode === "stage" ? "active" : ""}" data-view="stage">Escenario</button>
-        <button type="button" class="btn ${tab.viewMode === "paged" ? "active" : ""}" data-view="paged">Página</button>
-        <button type="button" class="btn ${tab.viewMode === "double" ? "active" : ""}" data-view="double">Doble</button>
-        <button type="button" class="btn ${tab.viewMode === "scroll" ? "active" : ""}" data-view="scroll">Scroll</button>
+        <button type="button" class="btn ${tab.viewMode === "stage" ? "active" : ""}" data-view="stage">${t("stage")}</button>
+        <button type="button" class="btn ${tab.viewMode === "paged" ? "active" : ""}" data-view="paged">${t("page")}</button>
+        <button type="button" class="btn ${tab.viewMode === "double" ? "active" : ""}" data-view="double">${t("double")}</button>
+        <button type="button" class="btn ${tab.viewMode === "scroll" ? "active" : ""}" data-view="scroll">${t("scroll")}</button>
       </div>
       ${
         tab.viewMode !== "stage"
-          ? `<div class="slider-row"><span>Zoom</span><button type="button" class="btn" id="btn-zoom-out">−</button><button type="button" class="btn" id="btn-zoom-in">+</button></div>`
+          ? `<div class="slider-row"><span>${t("zoomView")}</span><button type="button" class="btn" id="btn-zoom-out">−</button><button type="button" class="btn" id="btn-zoom-in">+</button></div>`
           : ""
       }
-      <div class="slider-row">
-        <span>Segundo idioma</span>
-        <select class="select" id="sel-sec-locale" style="flex:1;"></select>
-      </div>
       <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
         ${
           canPickFiles()
-            ? `<button type="button" class="btn" id="btn-add-cbxl">🌍 Añadir traducción (.cbxl)</button>`
+            ? `<button type="button" class="btn" id="btn-add-cbxl">🌍 ${t("addLang")} (.cbxl)</button>`
             : ""
         }
-        <button type="button" class="btn ${isBookmarked ? "active" : ""}" id="btn-bookmark">🔖 ${isBookmarked ? "Quitar marcador" : "Añadir marcador (Ctrl+D)"}</button>
-        <button type="button" class="btn ${store.state.artLayerMode !== "final" ? "active" : ""}" id="btn-dc" ${modes.length < 2 ? "disabled" : ""}>✏️ ${{final:"Ver arte final", sketch:"Ver boceto original", inks:"Ver tintas"}[nextMode]}</button>
-        <label class="slider-row" style="margin:4px 0;"><input type="checkbox" id="chk-reduced" ${store.state.reducedMotion ? "checked" : ""}> Reducir movimiento y efectos</label>
+        <button type="button" class="btn ${isBookmarked ? "active" : ""}" id="btn-bookmark">🔖 ${isBookmarked ? t("removeMark") : t("addMark") + " (Ctrl+D)"}</button>
+        <button type="button" class="btn ${store.state.artLayerMode !== "final" ? "active" : ""}" id="btn-dc" ${modes.length < 2 ? "disabled" : ""}>✏️ ${t(nextMode)}</button>
+        <label class="slider-row" style="margin:4px 0;"><input type="checkbox" id="chk-reduced" ${store.state.reducedMotion ? "checked" : ""}> ${t("reduced")}</label>
         ${
           isTauriEnv()
-            ? `<button type="button" class="btn" id="btn-open-export">🖨️ Exportar a PDF o CBZ</button>`
-            : `<div style="font-size:11px;color:#64748b;">${canPickFiles() ? "La exportación a PDF o CBZ está en la app de escritorio." : "La exportación PDF/CBZ y añadir .cbxl están disponibles en la app de escritorio."}</div>`
+            ? `<button type="button" class="btn" id="btn-open-export">🖨️ ${t("export")} PDF / CBZ</button>`
+            : `<div style="font-size:11px;color:#64748b;">${t("desktop")}</div>`
         }
-        <button type="button" class="btn ${store.state.inspectorOpen ? "active" : ""}" id="btn-inspector">🛠️ Herramientas de autor (F12)</button>
+        <button type="button" class="btn ${store.state.inspectorOpen ? "active" : ""}" id="btn-inspector">🛠️ ${t("tools")} (F12)</button>
       </div>
     `;
     elPopover.querySelector("#pop-close").addEventListener("click", () => {
       store.state.openPopover = null;
       renderPopover();
     });
-    const mainLoc = elPopover.querySelector("#sel-main-locale");
-    for (const loc of tab.locales) {
-      mainLoc.add(new Option(loc.label, loc.locale, false, loc.locale === tab.locale));
-    }
-    mainLoc.addEventListener("change", () => switchLocale(tab, mainLoc.value));
+    languageMenu(elPopover.querySelector("#sel-main-locale"), tab);
     elPopover.querySelectorAll("[data-open]").forEach((btn) =>
       btn.addEventListener("click", () => {
         store.state.openPopover = btn.dataset.open;
@@ -1178,25 +1214,10 @@ function renderPopover() {
       store.state.zoom = Math.max(0.5, +(store.state.zoom - 0.15).toFixed(2));
       renderViewportAndInspector({ animateBeat: false });
     });
-    const selSec = elPopover.querySelector("#sel-sec-locale");
-    const noneOpt = document.createElement("option");
-    noneOpt.value = "";
-    noneOpt.textContent = "Desactivado";
-    selSec.appendChild(noneOpt);
-    for (const loc of tab.locales) {
-      if (loc.locale === tab.locale) continue;
-      const opt = document.createElement("option");
-      opt.value = loc.locale;
-      opt.textContent = loc.label;
-      if (loc.locale === tab.secondaryLocale) opt.selected = true;
-      selSec.appendChild(opt);
-    }
-    selSec.addEventListener("change", () => switchSecondaryLocale(tab, selSec.value));
-
     elPopover.querySelector("#btn-add-cbxl")?.addEventListener("click", () => handleImportCbxl(tab));
     elPopover.querySelector("#btn-bookmark").addEventListener("click", async () => {
       const beat = tab.timeline.beats[tab.beatIndex];
-      const label = `${getBeatDisplayTitle(tab, beat)} (Paso ${tab.beatIndex + 1})`;
+      const label = `${getBeatDisplayTitle(tab, beat)} (${t("step")} ${tab.beatIndex + 1})`;
       const updated = await toggleBookmark(
         tab.workKey,
         tab.manifest.id,
@@ -1237,17 +1258,17 @@ function renderPopover() {
     });
   } else if (kind === "audio") {
     elPopover.innerHTML = `
-      <h3>Sonido <button type="button" class="tab-close" id="pop-close">×</button></h3>
-      ${audio.output === "effects" ? "<p>Solo efectos breves. Para oír el ambiente en Linux, instala los complementos Good de GStreamer y reinicia el lector.</p>" : ""}
-      ${audio.output === "silent" ? "<p>Sin salida de audio. Puedes seguir leyendo y usar los controles de la obra.</p>" : ""}
-      <div class="slider-row"><span>Maestro</span><input type="range" id="vol-master" min="0" max="1" step="0.05" value="${store.state.audio.master}"></div>
-      <div class="slider-row"><span>Ambiente</span><input type="range" id="vol-ambient" min="0" max="1" step="0.05" value="${store.state.audio.ambient}" ${audio.output === "web" ? "" : "disabled"}></div>
-      <div class="slider-row"><span>Efectos SFX</span><input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="${store.state.audio.sfx}"></div>
+      <h3>${t("audio")} <button type="button" class="tab-close" id="pop-close">×</button></h3>
+      ${audio.output === "effects" ? `<p>${t("linux")}</p>` : ""}
+      ${audio.output === "silent" ? `<p>${t("noAudio")}</p>` : ""}
+      <div class="slider-row"><span>${t("master")}</span><input type="range" id="vol-master" min="0" max="1" step="0.05" value="${store.state.audio.master}"></div>
+      <div class="slider-row"><span>${t("ambient")}</span><input type="range" id="vol-ambient" min="0" max="1" step="0.05" value="${store.state.audio.ambient}" ${audio.output === "web" ? "" : "disabled"}></div>
+      <div class="slider-row"><span>${t("effects")}</span><input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="${store.state.audio.sfx}"></div>
       <div class="slider-row">
-        <label><input type="checkbox" id="chk-mute" ${store.state.audio.muted ? "checked" : ""}> Silenciar todo (M)</label>
+        <label><input type="checkbox" id="chk-mute" ${store.state.audio.muted ? "checked" : ""}> ${t("muteAll")} (M)</label>
       </div>
       <div class="slider-row">
-        <label><input type="checkbox" id="chk-battery" ${store.state.batterySaver ? "checked" : ""}> Ahorro batería (solo carteles estáticos)</label>
+        <label><input type="checkbox" id="chk-battery" ${store.state.batterySaver ? "checked" : ""}> ${t("battery")}</label>
       </div>
     `;
     elPopover.querySelector("#pop-close").addEventListener("click", () => {
@@ -1271,15 +1292,15 @@ function renderPopover() {
     });
   } else if (kind === "search") {
     elPopover.innerHTML = `
-      <h3>Buscar diálogos (Ctrl+F) <button type="button" class="tab-close" id="pop-close">×</button></h3>
-      <input type="text" class="search-input" id="search-box" placeholder="Escribe texto o personaje..." value="${escapeHtml(store.state.searchQuery)}" />
+      <h3>${t("searchLines")} (Ctrl+F) <button type="button" class="tab-close" id="pop-close">×</button></h3>
+      <input type="text" class="search-input" id="search-box" placeholder="${t("query")}" value="${escapeHtml(store.state.searchQuery)}" />
       <div class="segmented" style="margin-bottom:8px;width:100%;">
-        <button type="button" class="btn ${store.state.searchScope === "read" ? "active" : ""}" id="scope-read" style="flex:1;justify-content:center;">Solo lo leído</button>
-        <button type="button" class="btn ${store.state.searchScope === "all" ? "active" : ""}" id="scope-all" style="flex:1;justify-content:center;">Toda la obra</button>
+        <button type="button" class="btn ${store.state.searchScope === "read" ? "active" : ""}" id="scope-read" style="flex:1;justify-content:center;">${t("readOnly")}</button>
+        <button type="button" class="btn ${store.state.searchScope === "all" ? "active" : ""}" id="scope-all" style="flex:1;justify-content:center;">${t("all")}</button>
       </div>
       ${
         store.state.searchScope === "all"
-          ? `<div style="font-size:11px;color:#fbbf24;margin-bottom:8px;">⚠️ Puede mostrar escenas aún no leídas o rutas bloqueadas.</div>`
+          ? `<div style="font-size:11px;color:#fbbf24;margin-bottom:8px;">⚠️ ${t("spoilers")}</div>`
           : ""
       }
       <div id="search-results"></div>
@@ -1298,11 +1319,11 @@ function renderPopover() {
       const hits = searchComicDialogues(tab, box.value, { scope: store.state.searchScope });
       resDiv.innerHTML = "";
       if (!box.value.trim()) {
-        resDiv.innerHTML = `<div style="color:#64748b;font-size:12px;">Escribe una palabra para buscar</div>`;
+        resDiv.innerHTML = `<div style="color:#64748b;font-size:12px;">${t("query")}</div>`;
         return;
       }
       if (hits.length === 0) {
-        resDiv.innerHTML = `<div style="color:#64748b;font-size:12px;">Sin resultados en «${store.state.searchScope === "read" ? "Solo lo leído" : "Toda la obra"}»</div>`;
+        resDiv.innerHTML = `<div style="color:#64748b;font-size:12px;">${t("noHits")}</div>`;
         return;
       }
       for (const h of hits) {
@@ -1314,15 +1335,14 @@ function renderPopover() {
         card.style.background = "transparent";
         card.style.color = "inherit";
         const tags = [];
-        if (h.matchedInSecondary && h.secondaryLangLabel) tags.push(`en ${h.secondaryLangLabel}`);
-        if (h.isLocked) tags.push("🔒 bloqueado");
+        if (h.isLocked) tags.push("🔒 " + t("locked"));
         card.innerHTML = `
-          <div style="color:#38bdf8;font-weight:600;margin-bottom:2px;">Paso ${h.beatIndex + 1} ${h.speaker ? `· ${escapeHtml(h.speaker)}` : ""} ${tags.length ? `· ${escapeHtml(tags.join(" · "))}` : ""}</div>
+          <div style="color:#38bdf8;font-weight:600;margin-bottom:2px;">${t("step")} ${h.beatIndex + 1} ${h.speaker ? `· ${escapeHtml(h.speaker)}` : ""} ${tags.length ? `· ${escapeHtml(tags.join(" · "))}` : ""}</div>
           <div>${escapeHtml(h.text)}</div>
         `;
         card.addEventListener("click", () => {
           if (h.isLocked) {
-            showToast("Este diálogo depende de otra decisión o de una pista pendiente.");
+            showToast(t("lockedLine"));
           } else if (h.isUnread) {
             enterExploreMode(tab, h.beatIndex);
             if (tab.exploringMode) {
@@ -1359,13 +1379,13 @@ function renderPopover() {
     runQuery();
   } else if (kind === "export") {
     elPopover.innerHTML = `
-      <h3>Exportación Estática <button type="button" class="tab-close" id="pop-close">×</button></h3>
+      <h3>${t("export")} <button type="button" class="tab-close" id="pop-close">×</button></h3>
       <p style="font-size:12px;color:#94a3b8;margin-top:0;">
-        Exporta el cómic en <strong>${escapeHtml(tab.localePack?.label || tab.locale)}</strong> usando los carteles estáticos de vídeos y widgets.
+        <strong>${escapeHtml(tab.localePack?.label || tab.locale)}</strong> · ${t("exportNote")}
       </p>
       <div style="display:flex;gap:8px;">
-        <button type="button" class="btn primary" id="do-export-pdf" style="flex:1;justify-content:center;">Exportar PDF</button>
-        <button type="button" class="btn" id="do-export-cbz" style="flex:1;justify-content:center;">Exportar CBZ</button>
+        <button type="button" class="btn primary" id="do-export-pdf" style="flex:1;justify-content:center;">${t("export")} PDF</button>
+        <button type="button" class="btn" id="do-export-cbz" style="flex:1;justify-content:center;">${t("export")} CBZ</button>
       </div>
     `;
     elPopover.querySelector("#pop-close").addEventListener("click", () => {
@@ -1410,12 +1430,13 @@ function renderTimelineStrip() {
     const visited = reachable && tab.visitedBeatIndices.has(idx);
     if (!reachable) {
       chip.disabled = true;
-      chip.title = "Disponible en otra ruta";
+      chip.title = t("otherPath");
     }
     const label = getBeatDisplayTitle(tab, beat);
     const mark = bookmarkedSet.has(idx) ? " 🔖" : "";
-    chip.textContent = `${idx + 1}. ${visited ? label : `Paso ${idx + 1}`}${mark}`;
+    chip.textContent = `${idx + 1}. ${visited ? label : `${t("step")} ${idx + 1}`}${mark}`;
     chip.addEventListener("click", () => {
+      if (!visiblePanelsInBeat(beat, tab.narrativeState).length) return;
       if (visited) {
         navigateToBeat(tab, idx, 0, { pushHistory: true, executeActions: false });
       } else {
@@ -1433,37 +1454,44 @@ function renderTimelineStrip() {
 function renderHomeScreen() {
   elInspector.classList.add("hidden");
   elPopover.classList.add("hidden");
+  const recentTitle = r => store.state.tabs.find(tab => tab.path === r.path)?.localePack?.metadata?.title
+    || r.titles?.[getLanguage()] || r.title;
   const firstRecent = store.state.recents[0];
   elViewport.innerHTML = `
     <div class="home-screen">
       <div class="home-hero">
+        <label class="language-row">
+          <span>${t("language")}<small>${t("apply")}</small></span>
+          <select class="select" id="home-locale"></select>
+        </label>
         <h1>CBX Reader</h1>
-        <p>Lee cómics interactivos, traducibles y sonoros en formato abierto <strong>.cbx</strong> y tus <strong>.cbz</strong> de siempre.</p>
+        <p>${t("intro")}</p>
         <div class="home-actions">
           ${
             firstRecent
-              ? `<button type="button" class="btn primary" id="home-continue">▶ Continuar «${escapeHtml(firstRecent.title)}» (Paso ${(firstRecent.progress?.beatIndex ?? 0) + 1})</button>`
+              ? `<button type="button" class="btn primary" id="home-continue">▶ ${t("resume")} «${escapeHtml(recentTitle(firstRecent))}» (${t("step")} ${(firstRecent.progress?.beatIndex ?? 0) + 1})</button>`
               : ""
           }
           ${
             canPickFiles()
-              ? `<button type="button" class="btn ${firstRecent ? "" : "primary"}" id="home-open-file">📂 Abrir cómic (.cbx / .cbz)</button>
-                 ${isTauriEnv() ? `<button type="button" class="btn" id="home-open-folder">🛠️ Abrir como creador (carpeta en vivo)</button>` : ""}`
-              : `<div style="color:#94a3b8;font-size:13px;">Modo vista previa web: inicia <code>cbx serve archivo.cbx</code> para abrir un cómic.</div>`
+              ? `<button type="button" class="btn ${firstRecent ? "" : "primary"}" id="home-open-file">📂 ${t("open")} (.cbx / .cbz)</button>
+                 ${isTauriEnv() ? `<button type="button" class="btn" id="home-open-folder">🛠️ ${t("creator")}</button>` : ""}`
+              : `<div style="color:#94a3b8;font-size:13px;">${t("open")} · <code>cbx serve comic.cbx</code></div>`
           }
         </div>
       </div>
       <div class="recents-section">
-        <h2>Recientes</h2>
+        <h2>${t("recents")}</h2>
         <div class="recents-grid" id="recents-grid"></div>
       </div>
       <div class="recents-section hidden" id="catalogue">
-        <h2>Cómics incluidos</h2>
+        <h2>${t("catalog")}</h2>
         <div class="recents-grid" id="catalogue-grid"></div>
       </div>
     </div>
   `;
 
+  languageMenu(elViewport.querySelector("#home-locale"));
   elViewport.querySelector("#home-continue")?.addEventListener("click", () => {
     openPathAsTab(firstRecent.path);
   });
@@ -1474,23 +1502,23 @@ function renderHomeScreen() {
   renderCatalogue();
   const grid = elViewport.querySelector("#recents-grid");
   if (store.state.recents.length === 0) {
-    grid.innerHTML = `<div style="color:#94a3b8;font-size:13px;">Aún no hay lecturas recientes. ${
-      window.cbxWeb ? "Elige un cómic incluido o abre uno tuyo. Tus archivos no salen de este dispositivo." : "Abre <code>dist/las-diez-y-diez.cbx</code> para probar la demo."
+    grid.innerHTML = `<div style="color:#94a3b8;font-size:13px;">${t("empty")} ${
+      window.cbxWeb ? t("privateFiles") : "<code>dist/las-diez-y-diez.cbx</code>"
     }</div>`;
   } else {
     for (const r of store.state.recents) {
-      const total = r.progress?.totalBeats || 1;
+      const total = r.progress?.totalBeats || r.totalBeats || 1;
       const cur = (r.progress?.beatIndex ?? 0) + 1;
-      const pct = Math.min(100, Math.round((cur / total) * 100));
+      const pct = r.progress ? Math.min(100, Math.round((cur / total) * 100)) : 0;
       const card = document.createElement("div");
       card.className = "recent-card";
       card.tabIndex = 0;
       const relocateNote = r.needsRelocate
-        ? `<div style="font-size:11px;color:#fbbf24;">⚠️ Archivo movido · Clic para localizar</div>`
+        ? `<div style="font-size:11px;color:#fbbf24;">⚠️ ${t("locate")}</div>`
         : "";
       card.innerHTML = `
-        <div class="recent-title">${escapeHtml(r.title)}</div>
-        <div style="font-size:12px;color:#7dd3fc;">Paso ${cur} de ${total} · Idioma: ${escapeHtml(r.progress?.locale || "es")}</div>
+        <div class="recent-title">${escapeHtml(recentTitle(r))}</div>
+        <div style="font-size:12px;color:#7dd3fc;">${t("progress", t("step"), cur, total)}</div>
         ${relocateNote}
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
       `;
@@ -1500,10 +1528,10 @@ function renderHomeScreen() {
         del.type = "button";
         del.className = "tab-close card-remove";
         del.textContent = "×";
-        del.setAttribute("aria-label", `Quitar «${r.title}» de este dispositivo`);
+        del.setAttribute("aria-label", t("delete") + " · " + recentTitle(r));
         del.addEventListener("click", async (ev) => {
           ev.stopPropagation();
-          if (!window.confirm(`¿Quitar «${r.title}» de la biblioteca? Tu avance se conserva.`)) return;
+          if (!window.confirm(t("deleteConfirm", recentTitle(r)))) return;
           const tab = store.state.tabs.find((t) => t.path === r.path);
           if (tab) {
             removeTabCustomFonts(tab.tabId);
@@ -1518,7 +1546,7 @@ function renderHomeScreen() {
       const openOrRelocate = async () => {
         if (r.needsRelocate && isTauriEnv()) {
           const picked = await pickFileDialog([
-            { name: "Cómics CBX / CBZ", extensions: ["cbx", "cbz"] },
+            { name: "CBX / CBZ", extensions: ["cbx", "cbz"] },
           ]);
           if (picked) await openPathAsTab(picked);
           return;
@@ -1557,7 +1585,8 @@ async function renderCatalogue() {
   box.classList.remove("hidden");
   const grid = box.querySelector("#catalogue-grid");
   grid.replaceChildren(
-    ...items.map((it) => {
+    ...items.map((item) => {
+      const it = catalogEntry(item);
       const card = document.createElement("button");
       card.type = "button";
       card.className = "recent-card";
@@ -1572,7 +1601,7 @@ async function renderCatalogue() {
       guide.textContent = it.guia;
       card.appendChild(guide);
       card.addEventListener("click", () => {
-        showToast(`Abriendo ${it.titulo}…`);
+        showToast(`${t("opening")} ${it.titulo}…`);
         openPathAsTab(new URL(`./comics/${it.archivo}`, location.href).href);
       });
       return card;
@@ -1588,7 +1617,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
   const layerId = focused?.closest("[data-layer-id]")?.dataset.layerId;
   cleanupViewport();
   cleanupInspectorCoords();
-  hideBilingualTooltip();
+  cleanupViewport = cleanupInspectorCoords = () => {};
 
   const tab = store.getActiveTab();
   if (playingSheet && (playingSheet.tab !== tab || playingSheet.viewMode !== tab.viewMode ||
@@ -1599,6 +1628,13 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
     return;
   }
 
+  // Una pista puede desbloquear o retirar viñetas del recorrido.
+  const refreshStory = () => {
+    syncAudio(tab);
+    renderToolbar();
+    renderTimelineStrip();
+    renderViewportAndInspector({ animateBeat: false });
+  };
   const capturedEpoch = tab.sessionEpoch;
   const callbacks = {
     animateBeat,
@@ -1631,8 +1667,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
       }
       persistTabProgress(tab);
     },
-    onOpenReadableModal: (speaker, text, { translated, language, note } = {}) => {
-      hideBilingualTooltip();
+    onOpenReadableModal: (speaker, text, { note } = {}) => {
       openModal(speaker, body => {
         body.className = "readable-dialogue";
         const line = (tag, content, lang) => {
@@ -1642,11 +1677,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
           body.appendChild(el);
         };
         line("p", text, tab.locale);
-        if (translated) {
-          line("strong", language);
-          line("p", translated, tab.secondaryLocale);
-        }
-        if (note) line("aside", note);
+        if (note) line("aside", note, tab.locale);
       });
     },
     onExpandWidget: (layer) => {
@@ -1661,8 +1692,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
             tab.narrativeState[k] = v;
             recordRevealedBalloonsForBeat(tab);
             persistTabProgress(tab);
-            syncAudio(tab);
-            renderViewportAndInspector({ animateBeat: false });
+            refreshStory();
           },
           onPlaySfx: (src, vol) => {
             if (tab.sessionEpoch !== modalEpoch) return;
@@ -1711,12 +1741,8 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
         navigateToTargetId(tab, hs.goto);
         return;
       }
-      syncAudio(tab);
-      renderToolbar();
-      renderViewportAndInspector({ animateBeat: false });
+      refreshStory();
     },
-    onShowBilingualTooltip: showBilingualTooltip,
-    onHideBilingualTooltip: hideBilingualTooltip,
     onPlaySfx: (src, vol) => {
       if (tab.sessionEpoch !== capturedEpoch) return;
       audio.unlockFromGesture();
@@ -1727,8 +1753,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
       if (applyActions(acts, tab.narrativeState)) {
         recordRevealedBalloonsForBeat(tab);
         persistTabProgress(tab);
-        syncAudio(tab);
-        renderViewportAndInspector({ animateBeat: false });
+        refreshStory();
       }
     },
     onSetState: (key, val) => {
@@ -1736,8 +1761,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
       tab.narrativeState[key] = val;
       recordRevealedBalloonsForBeat(tab);
       persistTabProgress(tab);
-      syncAudio(tab);
-      renderViewportAndInspector({ animateBeat: false });
+      refreshStory();
     },
     onPopupStateChange: (layerId, val) => {
       if (tab.sessionEpoch !== capturedEpoch) return;
@@ -1761,12 +1785,12 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
     onSelectChoice: (opt, origin) => {
       if (tab.sessionEpoch !== capturedEpoch) return;
       if (tab.exploringMode) {
-        showToast("Sal del modo Explorar para tomar decisiones en la historia");
+        showToast(t("exitExplore"));
         return;
       }
       const res = applyChoiceSelection(tab, opt, origin);
       if (!res.ok) {
-        showToast("Opción no disponible todavía");
+        showToast(t("locked"));
         return;
       }
       navigateToBeat(tab, res.targetBeatIndex, 0, {
@@ -1845,7 +1869,7 @@ function toggleCinema(on = !store.state.cinema) {
   audio.unlockFromGesture();
   if (tab) persistTabProgress(tab);
   renderAll({ animateBeat: on });
-  if (on) showToast("Modo cine: avanza solo. Pulsa ⏸ para parar");
+  if (on) showToast(t("playing"));
 }
 
 setInterval(() => {
@@ -1873,11 +1897,17 @@ setInterval(() => {
   else if (next === "blocked_by_choice") cinemaClock.waiting = true;
   else if (next !== "step" && needsReader(panels, tab.narrativeState, tab.revealedHotspotIds)) {
     cinemaClock.waiting = true;
-    showToast("Aquí te toca a ti: explora la escena y pulsa Siguiente");
+    showToast(t("interact"));
   } else advance(tab);
 }, CINEMA_TICK);
 
 function renderAll({ animateBeat = false } = {}) {
+  document.documentElement.lang = getLanguage();
+  elViewport.lang = store.getActiveTab()?.locale || getLanguage();
+  elTabbar.setAttribute("aria-label", t("tabs"));
+  const active = store.getActiveTab();
+  window.cbxWeb?.setCurrent(active);
+  document.title = active ? (active.localePack?.metadata?.title || active.manifest.metadata.title) + " · CBX" : "CBX Reader";
   document.documentElement.classList.toggle("cinema", Boolean(store.state.cinema && store.getActiveTab()));
   document.documentElement.classList.toggle("reduced-motion", store.state.reducedMotion);
   renderTabbar();
@@ -1992,11 +2022,10 @@ window.addEventListener("keydown", (ev) => {
     store.state.audio.muted = !store.state.audio.muted;
     audio.setVolumes(store.state.audio);
     renderToolbar();
-    showToast(store.state.audio.muted ? "Audio silenciado" : "Audio activado");
+    showToast(store.state.audio.muted ? t("mute") : t("audio"));
   } else if (ev.key.toLowerCase() === "l" && tab.locales.length > 1) {
-    const idx = tab.locales.findIndex((l) => l.locale === tab.locale);
-    const next = tab.locales[(idx + 1) % tab.locales.length];
-    switchLocale(tab, next.locale);
+    const menu = elToolbar.querySelector("#sel-locale");
+    switchLocale(tab, menu.options[(menu.selectedIndex + 1) % menu.length].value);
   }
 });
 
@@ -2036,7 +2065,7 @@ if (window.cbxWeb) {
 
 window.addEventListener("pointerdown", () => audio.unlockFromGesture(), { once: true });
 
-// Complete Hot-Reload updating default, active & secondary locales + stable beatId (E4)
+// Hot reload preserves the preferred language and stable beatId (E4).
 onHotReload(async (payload) => {
   const tab = store.state.tabs.find((t) => t.tabId === payload?.tabId);
   if (!tab) return;
@@ -2047,10 +2076,7 @@ onHotReload(async (payload) => {
       tab.tabId,
       fresh.manifest.reading.defaultLocale
     ).catch(() => tab.fallbackLocalePack);
-    const freshActive = await loadTabLocale(tab.tabId, tab.locale).catch(() => freshFallback);
-    const freshSec = tab.secondaryLocale
-      ? await loadTabLocale(tab.tabId, tab.secondaryLocale).catch(() => null)
-      : null;
+    const active = await bookLanguage({ ...fresh, tabId: tab.tabId }, freshFallback);
 
     tab.manifest = fresh.manifest;
     audio.clearEffects(tab.tabId);
@@ -2058,8 +2084,7 @@ onHotReload(async (payload) => {
     tab.locales = fresh.locales;
     tab.validation = fresh.validation;
     tab.fallbackLocalePack = freshFallback;
-    tab.localePack = freshActive;
-    tab.secondaryLocalePack = freshSec;
+    Object.assign(tab, active);
     tab.beatIndex = resolveBeatIndexByIdOrClamp(fresh.timeline, currentBeatId, tab.beatIndex);
     tab.pageIndex = fresh.timeline.beats[tab.beatIndex]?.pageIndex ?? 0;
     if (tab.tempSessionBackup) {
@@ -2075,10 +2100,10 @@ onHotReload(async (payload) => {
     syncTabCustomFonts(tab);
     syncAudio(tab);
     renderAll();
-    showToast("🟢 Hot-Reload aplicado");
+    showToast("🟢 " + t("refreshed"));
   } catch (err) {
     // Keep last valid view intact on reload failure (E4)
-    showStatusBanner(`Hot-Reload detenido (se mantiene la última vista válida): ${err}`, {
+    showStatusBanner(t("liveError") + " " + err, {
       kind: "error",
     });
   }
@@ -2086,16 +2111,24 @@ onHotReload(async (payload) => {
 
 async function boot() {
   audio.output = await getAudioOutput().catch(() => "silent");
-  store.state.recents = await listRecentComics().catch(() => []);
   const startup = await getStartupFiles().catch(() => []);
   if (startup.length > 0) {
+    if (window.cbxWeb) {
+      // Un primer acceso con mala cobertura debe permitir volver a la biblioteca.
+      showStatusBanner(t("opening") + "…", {
+        kind: "info", actions: [{ label: t("home"), onClick: goHome }],
+      });
+      renderTabbar();
+    } else showToast(t("opening") + "…");
     for (const p of startup) {
       await openPathAsTab(p);
+      if (window.cbxWeb && requestedPath !== p) return;
     }
     const params = new URLSearchParams(window.location.search);
     const tab = store.getActiveTab();
     if (tab && params.size > 0) {
-      if (params.get("locale")) await switchLocale(tab, params.get("locale"));
+      // Paquetes externos con idiomas que no están en la interfaz.
+      if (params.get("locale") && !supportedLanguage(params.get("locale"))) await switchLocale(tab, params.get("locale"));
       if (params.get("view")) tab.viewMode = params.get("view");
       if (params.get("sketch") === "1") store.state.artLayerMode = "sketch";
       if (params.get("showAll") === "1") store.state.showAllDialogues = true;
@@ -2112,14 +2145,15 @@ async function boot() {
       if (params.get("beat") !== null) {
         const bIdx = Number(params.get("beat"));
         const st = Number(params.get("step") || 0);
-        if (Number.isFinite(bIdx)) {
-          navigateToBeat(tab, bIdx, st, { pushHistory: false, executeActions: false });
+        if (Number.isInteger(bIdx) && visiblePanelsInBeat(tab.timeline.beats[bIdx], tab.narrativeState).length) {
+          navigateToBeat(tab, bIdx, Number.isInteger(st) && st >= 0 ? st : 0, { pushHistory: false, executeActions: false });
         }
-      } else {
+      } else if (["view", "sketch", "showAll", "inspector", "hotspot", "unlock"].some(k => params.has(k))) {
         renderAll();
       }
     }
   } else {
+    store.state.recents = await listRecentComics().catch(() => []);
     renderAll();
   }
   // E1 guarantee: if all startup opens failed, ensure Biblioteca is visible

@@ -3,24 +3,37 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CBX — Comic Book Extended · Estándar Abierto y Lector de Cómics Interactivos</title>
+  <title data-i18n="title">CBX — Comic Book Extended · Estándar Abierto y Lector de Cómics Interactivos</title>
   <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./formato.i18n.js"></script>
+  <script defer src="./idioma.js"></script>
+<script id="catalogo" type="application/json">{"las-diez-y-diez":{"titulos":{"es":"Las diez y diez","de":"Zehn nach zehn","en":"Ten Past Ten","fr":"Dix heures dix","it":"Le dieci e dieci","ja":"十時十分","pt":"Dez e dez","zh":"十点十分"},"textos":{"es":["Crimen interactivo","Han matado a un relojero y el reloj roto miente. El caso lo resuelves tú."],"en":["Interactive whodunit","A watchmaker has been murdered and the broken clock is lying. It’s your case to solve."],"fr":["Polar interactif","Un horloger a été assassiné et l’horloge brisée ment. À toi de résoudre l’affaire."],"de":["Interaktiver Krimi","Ein Uhrmacher wurde ermordet und die kaputte Uhr lügt. Löse den Fall."],"it":["Giallo interattivo","Hanno ucciso un orologiaio e l’orologio rotto mente. Tocca a te risolvere il caso."],"pt":["Mistério interativo","Um relojoeiro foi assassinado, e o relógio quebrado está mentindo. Cabe a você resolver o caso."],"ja":["体験型ミステリー","時計職人が殺された。壊れた時計が嘘をついている。事件を解くのはあなた。"],"zh":["互动推理漫画","钟表匠遇害了，那只坏钟在撒谎。轮到你来破案了。"]}}}</script>
 </head>
 <body>
-  <nav class="site-nav" aria-label="Navegación principal">
+  <nav class="site-nav" data-i18n-aria-label="nav" aria-label="Navegación principal">
     <div class="container nav-inner">
-      <a class="brand" href="../" title="Volver a los cómics">
+      <a class="brand" href="../" title="Volver a los cómics" data-i18n-title="back">
         <span>CBX</span>
-        <span class="brand-badge">v1.0 Open Standard</span>
+        <span class="brand-badge" data-i18n="standard">Estándar abierto v1.0</span>
       </a>
       <div class="nav-links">
-        <a href="#demo-interactiva">Probar en vivo</a>
-        <a href="#capacidades">Capacidades</a>
-        <a href="#comparativa">Comparativa</a>
-        <a href="#anatomia">Formato .cbx / .cbxl</a>
+        <a href="#demo-interactiva" data-i18n="try">Probar en vivo</a>
+        <a href="#capacidades" data-i18n="features">Capacidades</a>
+        <a href="#comparativa" data-i18n="compare">Comparativa</a>
+        <a href="#anatomia" data-i18n="format">Formato .cbx / .cbxl</a>
         <a href="#galeria">CBX Reader</a>
-        <a href="recursos/SPEC_CBX_V1.md">Especificación</a>
+        <a href="recursos/SPEC_CBX_V1.md" data-i18n="spec">Especificación</a>
       </div>
+      <select id="language" aria-label="Idioma" data-i18n-aria-label="language">
+        <option value="es" lang="es">Español</option>
+        <option value="en" lang="en">English</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="it" lang="it">Italiano</option>
+        <option value="pt" lang="pt-BR">Português (Brasil)</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh" lang="zh-Hans">简体中文</option>
+      </select>
     </div>
   </nav>
 
@@ -28,30 +41,30 @@
     <div class="container hero-grid">
       <div>
         <div class="pill-row">
-          <span class="pill">📦 Contenedor ZIP O(1)</span>
-          <span class="pill">🌍 Traducciones .cbxl</span>
-          <span class="pill">🌧️ Audio por Rangos</span>
+          <span class="pill" data-i18n="zip">📦 ZIP con acceso O(1)</span>
+          <span class="pill" data-i18n="locales">🌍 Traducciones .cbxl</span>
+          <span class="pill" data-i18n="audio">🌧️ Audio por tramos</span>
           <span class="pill">🦀 Rust + Tauri v2</span>
         </div>
-        <h1>
-          El nuevo estándar abierto para el <span class="gradient-text">cómic digital vivo</span>.
+        <h1 data-i18n="heading">
+          Un estándar abierto para el <span class="gradient-text">cómic digital vivo</span>.
         </h1>
-        <p class="hero-lead">
-          <strong>CBX (<em>Comic Book Extended</em>)</strong> separa el arte limpio de los bocadillos traducibles y añade sonido ambiente continuo, vídeos <em>scrubbable</em>, mecánicas <em>Pop-Up</em> y decisiones con memoria en un archivo <code>.cbx</code> abierto, sin servidores y tan duradero como un PDF o un CBZ.
+        <p class="hero-lead" data-i18n="lead">
+          <strong>CBX (<em>Comic Book Extended</em>)</strong> separa el dibujo de los bocadillos traducibles. El sonido ambiente, los vídeos que controlas con el dedo, los elementos desplegables y las decisiones que recuerda la historia caben en un solo archivo <code>.cbx</code> abierto y sin servidor.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo-interactiva">▶ Leer un cómic aquí mismo</a>
-          <a class="btn" href="../leer/comics/las-diez-y-diez.cbx" download>⬇ Descargar «Las diez y diez» (.cbx)</a>
-          <a class="btn" href="recursos/SPEC_CBX_V1.md">📖 Leer SPEC v1.0</a>
+          <a class="btn btn-primary" href="#demo-interactiva" data-i18n="play">▶ Leer un cómic aquí mismo</a>
+          <a class="btn" href="../leer/comics/las-diez-y-diez.cbx" download data-i18n="download">⬇ Descargar «Las diez y diez» (.cbx)</a>
+          <a class="btn" href="recursos/SPEC_CBX_V1.md" data-i18n="readSpec">📖 Leer la especificación v1.0</a>
         </div>
       </div>
 
       <div class="video-showcase">
         <div class="video-bar">
           <div class="window-dots"><span></span><span></span><span></span></div>
-          <span>Las diez y diez · CBX Reader</span>
+          <span data-i18n="showcase">Las diez y diez · CBX Reader</span>
         </div>
-        <a href="#demo-interactiva"><img src="./capturas/escenario.webp" alt="La inspectora Vera Luna y el sargento Olmo hablan bajo la lluvia" /></a>
+        <a href="#demo-interactiva"><img src="./capturas/escenario.webp" data-i18n-alt="heroAlt" alt="La inspectora Vera Luna y el sargento Olmo hablan bajo la lluvia" /></a>
       </div>
     </div>
   </header>
@@ -61,27 +74,27 @@
     <section id="demo-interactiva">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Sin instalar nada</div>
-          <h2>El lector de verdad, con cómics de verdad</h2>
-          <p>
-            Elige una historia y pulsa <strong>Siguiente</strong>. Prueba <strong>▶ Cine</strong> para que avance sola, cambia de idioma y toca lo que brilla.
+          <div class="section-eyebrow" data-i18n="live">Sin instalar nada</div>
+          <h2 data-i18n="demo">El lector de verdad, con cómics de verdad</h2>
+          <p data-i18n="instructions">
+            Elige una historia y pulsa <strong>Siguiente</strong>. Prueba <strong>▶ Cine</strong> para que avance sola y toca lo que brilla. El idioma que elijas se aplica a todos los cómics.
           </p>
         </div>
         <div class="live-reader">
-          <div class="toolbar-cluster" role="group" aria-label="Elegir cómic">
-            <button type="button" class="btn btn-sm active" data-comic="las-diez-y-diez">Misterio</button>
+          <div class="toolbar-cluster" role="group" data-i18n-aria-label="choose" aria-label="Elegir cómic">
+            <button type="button" class="btn btn-sm active" data-comic="las-diez-y-diez" data-i18n="mystery">Misterio</button>
             <button type="button" class="btn btn-sm" data-comic="pdf-arena">PDF Arena</button>
-            <button type="button" class="btn btn-sm" data-comic="una-bala-de-agua">Western</button>
-            <button type="button" class="btn btn-sm" data-comic="ultimo-asalto">Boxeo</button>
-            <button type="button" class="btn btn-sm" data-comic="el-mar-de-arriba">Fantasía</button>
-            <button type="button" class="btn btn-sm" data-comic="frecuencia-cero">Ciencia ficción</button>
-            <button type="button" class="btn btn-sm" data-comic="planta-menos-siete">Terror</button>
-            <button type="button" class="btn btn-sm" data-comic="ramen-relampago">Manga</button>
-            <button type="button" class="btn btn-sm" data-comic="capitana-cometa">Superhéroes</button>
-            <button type="button" class="btn btn-sm" data-comic="gato-y-cactus">Humor</button>
-            <button type="button" class="btn btn-sm" data-comic="luz-de-noche">El faro</button>
+            <button type="button" class="btn btn-sm" data-comic="una-bala-de-agua" data-i18n="western">Western</button>
+            <button type="button" class="btn btn-sm" data-comic="ultimo-asalto" data-i18n="boxing">Boxeo</button>
+            <button type="button" class="btn btn-sm" data-comic="el-mar-de-arriba" data-i18n="fantasy">Fantasía</button>
+            <button type="button" class="btn btn-sm" data-comic="frecuencia-cero" data-i18n="scifi">Ciencia ficción</button>
+            <button type="button" class="btn btn-sm" data-comic="planta-menos-siete" data-i18n="horror">Terror</button>
+            <button type="button" class="btn btn-sm" data-comic="ramen-relampago" data-i18n="manga">Manga</button>
+            <button type="button" class="btn btn-sm" data-comic="capitana-cometa" data-i18n="heroes">Superhéroes</button>
+            <button type="button" class="btn btn-sm" data-comic="gato-y-cactus" data-i18n="humor">Humor</button>
+            <button type="button" class="btn btn-sm" data-comic="luz-de-noche" data-i18n="beacon">El faro</button>
           </div>
-          <iframe id="live-reader" title="CBX Reader" loading="lazy" allow="autoplay; fullscreen" src="../leer/?abrir=./comics/las-diez-y-diez.cbx"></iframe>
+          <iframe id="live-reader" title="CBX Reader" loading="lazy" allow="autoplay; fullscreen" data-reader="../leer/"></iframe>
         </div>
       </div>
     </section>
@@ -90,41 +103,41 @@
     <section id="capacidades">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Diseñado para Autores, Traductores y Lectores</div>
-          <h2>Seis pilares de CBX v1.0</h2>
-          <p>Pensado desde cero para que cualquier creador independiente o editorial publique obras ricas sin depender de plataformas cerradas.</p>
+          <div class="section-eyebrow" data-i18n="audience">Para autores, traductores y lectores</div>
+          <h2 data-i18n="pillars">Seis pilares de CBX v1.0</h2>
+          <p data-i18n="publish">Pensado desde cero para que cualquier creador independiente o editorial publique obras ricas sin depender de plataformas cerradas.</p>
         </div>
 
         <div class="cards-grid">
           <article class="card">
             <div class="card-icon">🖼️</div>
-            <h3>Modelo Dual: Escenario y Páginas</h3>
-            <p>Lee viñeta a viñeta sin márgenes muertos en móvil (<em>Stage Flow</em> con <em>peek</em> anti-spoiler) o en composición clásica de Página, Doble Página (LTR/RTL) y Scroll con 10 plantillas vectoriales.</p>
+            <h3 data-i18n="layouts">Escenario y páginas</h3>
+            <p data-i18n="layoutsText">Lee viñeta a viñeta en el móvil, sin márgenes ni adelantos de la historia. También hay 10 plantillas vectoriales para página, doble página en ambos sentidos y lectura vertical.</p>
           </article>
           <article class="card">
             <div class="card-icon">🌍</div>
-            <h3>Textos Separados y Packs <code>.cbxl</code></h3>
-            <p>El dibujo viaja limpio. Los globos vectoriales se adaptan a cada idioma, muestran traducción bilingüe al pulsar y admiten paquetes comunitarios externos <code>.cbxl</code> sin tocar el archivo original.</p>
+            <h3 data-i18n="languages">Textos independientes y paquetes <code>.cbxl</code></h3>
+            <p data-i18n="languagesText">Los bocadillos se adaptan al idioma del lector. Tócalos para ampliar el texto y ver las notas de ese idioma, si las hay. Puedes añadir traducciones <code>.cbxl</code> sin modificar el original.</p>
           </article>
           <article class="card">
             <div class="card-icon">🌧️</div>
-            <h3>Paisaje Sonoro al Ritmo Humano</h3>
-            <p>El sonido ambiente (como la lluvia en un callejón) se define por rangos de escenas o páginas y continúa sin cortes mientras lees a tu propio ritmo, fundiéndose suavemente al cambiar de lugar.</p>
+            <h3 data-i18n="sound">El sonido sigue tu ritmo</h3>
+            <p data-i18n="soundText">La lluvia en un callejón puede durar varias escenas o páginas. El ambiente sigue sonando mientras lees a tu ritmo y se funde con el siguiente al cambiar de lugar.</p>
           </article>
           <article class="card">
             <div class="card-icon">🎞️</div>
-            <h3>Cámara, modo cine y vídeo</h3>
-            <p>La cámara recorre la ilustración, cada viñeta entra con su transición y el modo cine avanza a tu ritmo de lectura. Integra vídeos en bucle sutil o controlados por el dedo del lector fotograma a fotograma, con degradación automática a póster estático en ahorro de batería o al exportar a PDF.</p>
+            <h3 data-i18n="camera">Cámara, modo cine y vídeo</h3>
+            <p data-i18n="cameraText">La cámara recorre el dibujo y Cine pasa las viñetas con sus transiciones. Los vídeos se repiten en bucle o se recorren con el dedo. Al ahorrar batería o exportar a PDF se muestra una imagen fija.</p>
           </article>
           <article class="card">
             <div class="card-icon">🧩</div>
-            <h3>Pop-Up sin Código y CBXBridge</h3>
-            <p>Solapas (<code>flap</code>), lengüetas deslizables (<code>slider</code>) y linterna UV (<code>flashlight</code>) declarativas en YAML, más cartuchos HTML/JS en Sandbox estricto sin acceso a red.</p>
+            <h3 data-i18n="interactions">Interacción sin código y CBXBridge</h3>
+            <p data-i18n="interactionsText">Define solapas (<code>flap</code>), tiradores (<code>slider</code>) y linternas UV (<code>flashlight</code>) en YAML. Los módulos HTML/JS se ejecutan en un entorno aislado sin acceso a la red.</p>
           </article>
           <article class="card">
             <div class="card-icon">🦀</div>
-            <h3>Motor Rust con Streaming O(1)</h3>
-            <p>Los recursos multimedia se leen por rangos de bytes (<code>HTTP 206</code>) directamente desde el ZIP sin descomprimir a disco. Incluye retrocompatibilidad nativa con tus <code>.cbz</code> actuales.</p>
+            <h3 data-i18n="engine">Motor Rust con acceso O(1)</h3>
+            <p data-i18n="engineText">El lector pide rangos de bytes (<code>HTTP 206</code>) directamente al ZIP sin extraer archivos a disco. También abre tus archivos <code>.cbz</code>.</p>
           </article>
         </div>
       </div>
@@ -134,56 +147,56 @@
     <section id="comparativa">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Estándar Abierto vs Formatos Actuales</div>
-          <h2>¿Por qué hacía falta una nueva extensión?</h2>
+          <div class="section-eyebrow" data-i18n="alternatives">El estándar abierto frente a otros formatos</div>
+          <h2 data-i18n="why">¿Por qué hacía falta una nueva extensión?</h2>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Capacidad</th>
-                <th>PDF / CBZ tradicional</th>
-                <th>Plataformas cerradas</th>
+                <th data-i18n="feature">Capacidad</th>
+                <th data-i18n="classic">PDF / CBZ tradicional</th>
+                <th data-i18n="closed">Plataformas cerradas</th>
                 <th>CBX + CBXL v1.0</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Archivo local abierto (ZIP estándar, sin DRM ni servidor)</td>
-                <td>✅ Sí</td>
-                <td>❌ No</td>
-                <td><strong>✅ Sí (<code>application/vnd.cbx+zip</code>)</strong></td>
+                <td data-i18n="local">Archivo local abierto (ZIP estándar, sin DRM ni servidor)</td>
+                <td data-i18n="yes">✅ Sí</td>
+                <td data-i18n="no">❌ No</td>
+                <td><strong data-i18n="yesMime">✅ Sí (<code>application/vnd.cbx+zip</code>)</strong></td>
               </tr>
               <tr>
-                <td>Arte limpio separado de textos escalables y buscables</td>
-                <td>❌ Texto quemado en imagen</td>
-                <td>❌ Propietario</td>
-                <td><strong>✅ Globos SVG + JSON por idioma</strong></td>
+                <td data-i18n="art">Arte limpio separado de textos escalables y buscables</td>
+                <td data-i18n="baked">❌ Texto quemado en imagen</td>
+                <td data-i18n="proprietary">❌ Propietario</td>
+                <td><strong data-i18n="svg">✅ Globos SVG + JSON por idioma</strong></td>
               </tr>
               <tr>
-                <td>Traducciones externas compartibles por la comunidad</td>
-                <td>❌ Requiere re-editar imágenes</td>
-                <td>❌ Imposible</td>
-                <td><strong>✅ Archivo lateral <code>.cbxl</code></strong></td>
+                <td data-i18n="community">Traducciones externas compartibles por la comunidad</td>
+                <td data-i18n="edit">❌ Requiere re-editar imágenes</td>
+                <td data-i18n="impossible">❌ Imposible</td>
+                <td><strong data-i18n="sidecar">✅ Archivo lateral <code>.cbxl</code></strong></td>
               </tr>
               <tr>
-                <td>Audio continuo entre viñetas y vídeo controlado por gesto</td>
-                <td>❌ No</td>
-                <td>Parcial</td>
-                <td><strong>✅ Web Audio 3 buses + Scrub</strong></td>
+                <td data-i18n="av">Audio continuo entre viñetas y vídeo controlado por gesto</td>
+                <td data-i18n="no">❌ No</td>
+                <td data-i18n="partial">Parcial</td>
+                <td><strong data-i18n="buses">✅ Web Audio con 3 canales y control por gesto</strong></td>
               </tr>
               <tr>
-                <td>Ramas narrativas, acertijos e historial reversible</td>
-                <td>❌ No</td>
-                <td>❌ Cerrado</td>
-                <td><strong>✅ Estado determinista Rust/JS</strong></td>
+                <td data-i18n="choices">Ramas narrativas, acertijos e historial reversible</td>
+                <td data-i18n="no">❌ No</td>
+                <td data-i18n="restricted">❌ Cerrado</td>
+                <td><strong data-i18n="state">✅ Estado determinista en Rust/JS</strong></td>
               </tr>
               <tr>
-                <td>Exportación estática de respaldo a PDF / CBZ</td>
+                <td data-i18n="export">Exportación estática de respaldo a PDF / CBZ</td>
                 <td>—</td>
-                <td>❌ No</td>
-                <td><strong>✅ Integrada por idioma</strong></td>
+                <td data-i18n="no">❌ No</td>
+                <td><strong data-i18n="integrated">✅ Integrada por idioma</strong></td>
               </tr>
             </tbody>
           </table>
@@ -195,34 +208,34 @@
     <section id="anatomia">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Transparencia Total</div>
-          <h2>Anatomía de un proyecto CBX</h2>
-          <p>Un autor trabaja sobre una carpeta normal con recarga en vivo (<em>Hot-Reload</em>) y publica un único archivo <code>.cbx</code> validado por esquema.</p>
+          <div class="section-eyebrow" data-i18n="transparent">Todo a la vista</div>
+          <h2 data-i18n="anatomy">Anatomía de un proyecto CBX</h2>
+          <p data-i18n="workflow">Trabaja en una carpeta normal con recarga automática y publica un solo archivo <code>.cbx</code> validado con el esquema.</p>
         </div>
 
         <div class="anatomy-grid">
           <div class="code-panel">
             <div class="code-header">
-              <span>Estructura interna del contenedor ZIP</span>
+              <span data-i18n="structure">Estructura interna del contenedor ZIP</span>
             </div>
             <pre>mi-comic.cbx
 ├── mimetype                  # application/vnd.cbx+zip (STORE)
-├── comic.json                # Manifiesto canónico validado
+├── comic.json                # <span data-i18n="manifest">Manifiesto canónico validado</span>
 ├── locales/
-│   ├── es.json               # Idioma base + notas culturales
-│   └── en.json               # Idiomas incluidos
+│   ├── es.json               # <span data-i18n="base">Idioma base + notas culturales</span>
+│   └── en.json               # <span data-i18n="included">Idiomas incluidos</span>
 ├── assets/
-│   ├── images/               # Arte limpio + bocetos opcionales
-│   ├── audio/                # Pistas OGG/Opus por rangos
-│   ├── video/                # WebM/MP4 con póster estático
-│   ├── fonts/                # Tipografías embebidas
-│   └── widgets/keypad/       # Mini-puzle HTML/JS sin red
-└── thumbs/                   # Miniaturas rápidas
+│   ├── images/               # <span data-i18n="images">Arte limpio + bocetos opcionales</span>
+│   ├── audio/                # <span data-i18n="tracks">Pistas OGG/Opus por rangos</span>
+│   ├── video/                # <span data-i18n="videos">WebM/MP4 con póster estático</span>
+│   ├── fonts/                # <span data-i18n="fonts">Tipografías embebidas</span>
+│   └── widgets/keypad/       # <span data-i18n="puzzle">Mini-puzle HTML/JS sin red</span>
+└── thumbs/                   # <span data-i18n="thumbs">Miniaturas rápidas</span>
 
-mi-comic.fr.cbxl              # Traducción externa opcional
+mi-comic.fr.cbxl              # <span data-i18n="translation">Traducción externa opcional</span>
 ├── mimetype                  # application/vnd.cbxl+zip
-├── locale.json               # Claves traducidas + escalas
-└── assets/                   # Onomatopeyas o fuentes propias</pre>
+├── locale.json               # <span data-i18n="strings">Claves traducidas + escalas</span>
+└── assets/                   # <span data-i18n="extras">Onomatopeyas o fuentes propias</span></pre>
           </div>
 
           <div class="code-panel">
@@ -230,9 +243,9 @@ mi-comic.fr.cbxl              # Traducción externa opcional
               <div class="toolbar-cluster">
                 <button type="button" class="btn btn-sm active" data-code-tab="yaml">comic.yaml</button>
                 <button type="button" class="btn btn-sm" data-code-tab="cbxl">locale.json (.cbxl)</button>
-                <button type="button" class="btn btn-sm" data-code-tab="cli">Comandos CLI</button>
+                <button type="button" class="btn btn-sm" data-code-tab="cli" data-i18n="commands">Comandos CLI</button>
               </div>
-              <button type="button" class="btn btn-sm" id="btn-copy-code">Copiar</button>
+              <button type="button" class="btn btn-sm" id="btn-copy-code" data-i18n="copy">Copiar</button>
             </div>
             <pre id="anatomy-code"></pre>
           </div>
@@ -244,9 +257,9 @@ mi-comic.fr.cbxl              # Traducción externa opcional
     <section id="galeria">
       <div class="container">
         <div class="section-header">
-          <div class="section-eyebrow">Lector Oficial Multiplataforma</div>
-          <h2>CBX Reader en acción</h2>
-          <p>Construido con Rust y Tauri v2 para escritorio y móvil: pestañas múltiples, biblioteca con revisión atómica, buscador sin spoilers e inspector de autor <code>F12</code>.</p>
+          <div class="section-eyebrow" data-i18n="platform">Lector oficial multiplataforma</div>
+          <h2 data-i18n="action">CBX Reader en acción</h2>
+          <p data-i18n="desktop">En escritorio y móvil, el lector usa Rust y Tauri v2. Ofrece pestañas, actualizaciones atómicas de la biblioteca, búsqueda sin destripes e inspector de autor con <code>F12</code>.</p>
         </div>
 
         <div class="gallery-layout">
@@ -264,15 +277,15 @@ mi-comic.fr.cbxl              # Traducción externa opcional
     <div class="container footer-inner">
       <div>
         <strong>CBX — Comic Book Extended v1.0</strong><br />
-        Especificación abierta (CC-BY-4.0 libre de regalías) · Motor y lector Open Source (MIT).
+        <span data-i18n="footer">Especificación abierta (CC-BY-4.0 libre de regalías) · Motor y lector de código abierto (MIT).</span>
       </div>
       <div style="display:flex;gap:16px;flex-wrap:wrap;">
-        <a href="https://github.com/IAnMove/cbx">Proyecto en GitHub</a>
+        <a href="https://github.com/IAnMove/cbx" data-i18n="github">Proyecto en GitHub</a>
         <a href="recursos/SPEC_CBX_V1.md">SPEC_CBX_V1.md</a>
-        <a href="recursos/STUDIO_PLAN.md">Plan CBX Studio</a>
+        <a href="recursos/STUDIO_PLAN.md" data-i18n="studio">Plan CBX Studio</a>
         <a href="recursos/cbx.schema.json">cbx.schema.json</a>
         <a href="recursos/cbxl.schema.json">cbxl.schema.json</a>
-        <a href="recursos/LICENSE">Licencia</a>
+        <a href="recursos/LICENSE" data-i18n="license">Licencia</a>
       </div>
     </div>
   </footer>

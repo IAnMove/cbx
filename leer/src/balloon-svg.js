@@ -1,6 +1,6 @@
 import { label } from "./reading-controls.js";
 import { assetUrl } from "./backend.js";
-import { evaluateCondition, resolveLocalizedEntry } from "./store.js";
+import { evaluateCondition, resolveLocalizedEntry, speakerName } from "./store.js";
 
 import { COLUMN_RATIO, TEXT_AREA, anchorBox, balloonShape, letterSize, sfxColors } from "./lettering.js";
 
@@ -141,7 +141,6 @@ export function renderBalloonsAndHotspots({
   locale,
   reducedMotion,
   localePack,
-  secondaryLocalePack,
   fallbackLocalePack,
   narrativeState,
   currentStep,
@@ -149,8 +148,6 @@ export function renderBalloonsAndHotspots({
   showAllDialogues,
   isInert = false,
   onHotspotActivate,
-  onShowBilingualTooltip,
-  onHideBilingualTooltip,
   onOpenReadableModal,
 }) {
   const cleanups = [];
@@ -250,8 +247,9 @@ export function renderBalloonsAndHotspots({
       el.style.rotate = `${b.style.rotation}deg`;
     }
 
-    if (b.speaker) {
-      el.setAttribute("aria-label", `${b.speaker}: ${entry.text}`);
+    const speaker = speakerName(localePack, b.speaker);
+    if (speaker) {
+      el.setAttribute("aria-label", `${speaker}: ${entry.text}`);
     } else if (entry.text) {
       el.setAttribute("aria-label", entry.text);
     }
@@ -308,53 +306,21 @@ export function renderBalloonsAndHotspots({
 
     if (!isInert && onOpenReadableModal && entry.text) {
       // The entire bubble is the target, including short lines in a very small panel.
-      const translated = secondaryLocalePack?.strings?.[b.textKey] != null
-        ? resolveLocalizedEntry(secondaryLocalePack, b.textKey) : null;
-      const language = secondaryLocalePack?.label || secondaryLocalePack?.locale;
-      const note = entry.note || translated?.note;
       el.tabIndex = 0;
       el.setAttribute("role", "button");
       el.setAttribute("aria-haspopup", "dialog");
       el.title = label(locale, "zoom");
-      const open = () => onOpenReadableModal(b.speaker || label(locale, "dialogue"),
-        entry.text, { translated: translated?.text, language, note });
+      const open = () => onOpenReadableModal(speaker || label(locale, "dialogue"),
+        entry.text, { note: entry.note });
       el.addEventListener("keydown", ev => {
         if (ev.key !== "Enter" && ev.key !== " ") return;
         ev.preventDefault();
         open();
       });
-      let held = false;
       el.addEventListener("click", ev => {
         ev.stopPropagation();
-        if (!held && !window.getSelection()?.toString()) open();
-        held = false;
+        if (!window.getSelection()?.toString()) open();
       });
-      if (translated) {
-        let holdTimer;
-        const showTip = (x, y) => onShowBilingualTooltip?.({ x, y,
-          langLabel: language, text: translated.text, note });
-        el.addEventListener("pointerenter", ev => {
-          if (ev.altKey) showTip(ev.clientX, ev.clientY);
-        });
-        el.addEventListener("contextmenu", ev => {
-          ev.preventDefault();
-          showTip(ev.clientX, ev.clientY);
-        });
-        el.addEventListener("pointerdown", ev => {
-          held = false;
-          clearTimeout(holdTimer);
-          holdTimer = setTimeout(() => {
-            held = true;
-            showTip(ev.clientX, ev.clientY);
-          }, 380);
-        });
-        const cancel = () => {
-          clearTimeout(holdTimer);
-          onHideBilingualTooltip?.();
-        };
-        for (const event of ["pointerleave", "pointerup", "pointercancel"]) el.addEventListener(event, cancel);
-        cleanups.push(() => clearTimeout(holdTimer));
-      }
     }
 
     balloonsLayer.appendChild(el);

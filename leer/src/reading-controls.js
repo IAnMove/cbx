@@ -1,30 +1,7 @@
 import { evaluateCondition, resolveLocalizedEntry } from "./store.js";
 
-// Texto de los controles que viven dentro de la ilustración.
-const labels = {
-  slide: ["Abrir tapa", "Slide open", "Faire glisser"],
-  open: ["Abrir solapa", "Open flap", "Soulever le rabat"],
-  close: ["Cerrar solapa", "Close flap", "Fermer le rabat"],
-  lock: ["Fijar la luz", "Pin light", "Fixer la lumière"],
-  unlock: ["Soltar la luz", "Release light", "Libérer la lumière"],
-  expand: ["Ampliar", "Enlarge", "Agrandir"],
-  widget: ["Panel interactivo", "Interactive panel", "Panneau interactif"],
-  choice: ["Elige una ruta", "Choose a path", "Choisis un chemin"],
-  locked: ["Bloqueada", "Locked", "Verrouillé"],
-  previous: ["Volver a buscar pistas", "Go back for clues", "Rechercher des indices"],
-  solve: ["Resolver en esta escena", "Solve in this scene", "Résoudre dans cette scène"],
-  end: ["Fin de la historia", "The end", "Fin de l’histoire"],
-  home: ["Biblioteca", "Library", "Bibliothèque"],
-  replay: ["Volver a empezar", "Read again", "Relire"],
-  dialogue: ["Diálogo", "Dialogue", "Dialogue"],
-  zoom: ["Leer en grande", "Enlarge text", "Agrandir le texte"],
-  scrub: ["Arrastra para explorar", "Drag to explore", "Fais glisser pour explorer"],
-  noVideo: ["Vídeo no disponible en este lector", "Video unavailable", "Vidéo indisponible"],
-};
-export function label(locale, key) {
-  const idx = ["es", "en", "fr"].indexOf(locale?.split("-")[0]);
-  return labels[key][Math.max(0, idx)];
-}
+import { translate as label } from "./strings.js";
+export { label };
 
 function button(text, fn, cls = "btn") {
   const el = document.createElement("button");

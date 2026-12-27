@@ -1,6 +1,7 @@
 [
  {
   "archivo": "pdf-arena.cbx",
+  "version": "0297f6fd723cbcb57f41",
   "portada": "pdf-arena.jpg",
   "titulo": "PDF Arena · El lector más lento",
   "genero": "Sátira interactiva",
@@ -8,15 +9,69 @@
   "resumen": "El simcluster de X Tech España busca al lector más rápido del mundo. En la página 42 hay alguien que preferiría que fueras más despacio.",
   "guia": "En la página 42 puedes pulsar Siguiente para batir el récord o doblar el papel y esperar a que cruce Pliegue.",
   "vista": "stage",
+  "textos": {
+   "en": {
+    "genero": "Interactive satire",
+    "guia": "On page 42, press Next to break the record or fold the paper and wait for the fox to cross.",
+    "resumen": "Spain’s tech crowd on X is looking for the fastest reader in the world. Someone on page 42 would rather you slowed down."
+   },
+   "fr": {
+    "genero": "Satire interactive",
+    "guia": "À la page 42, appuie sur « Suite » pour battre le record ou plie le papier et attends que le renard traverse.",
+    "resumen": "Sur X, la communauté tech espagnole cherche qui lit le plus vite au monde. À la page 42, quelqu’un aimerait que tu ralentisses."
+   },
+   "de": {
+    "genero": "Interaktive Satire",
+    "guia": "Auf Seite 42 kannst du mit „Weiter“ den Rekord knacken. Oder falte das Papier und warte, bis der Fuchs drüben ist.",
+    "resumen": "Spaniens Tech-Szene auf X will wissen, wer auf der Welt am schnellsten liest. Auf Seite 42 hätte es jemand lieber etwas langsamer."
+   },
+   "it": {
+    "genero": "Satira interattiva",
+    "guia": "A pagina 42 premi «Avanti» per battere il record oppure piega il foglio e aspetta che la volpe attraversi il ponte.",
+    "resumen": "Su X, la comunità tech spagnola cerca il lettore più veloce del mondo. A pagina 42 c’è qualcuno che vorrebbe farti rallentare."
+   },
+   "pt": {
+    "genero": "Sátira interativa",
+    "guia": "Na página 42, toque em “Avançar” para bater o recorde ou dobre o papel e espere a raposa atravessar.",
+    "resumen": "A turma de tecnologia da Espanha no X está atrás de quem lê mais rápido no mundo. Na página 42, alguém gostaria que você fosse mais devagar."
+   },
+   "ja": {
+    "genero": "参加型風刺漫画",
+    "guia": "42ページで「次へ」を押して記録を破るか、紙を折ってキツネが渡るのを待つか。決めるのはあなた。",
+    "resumen": "Xに集うスペインの技術者たちが、世界一速く本を読める人を探している。でも42ページには、もう少しゆっくり読んでほしい誰かがいる。"
+   },
+   "zh": {
+    "genero": "互动讽刺漫画",
+    "guia": "翻到第42页，点“下一步”打破纪录，或者把纸折起来，等狐狸过桥。",
+    "resumen": "X 上的西班牙科技圈正在寻找全世界读书最快的人。可是在第42页，有人巴不得你慢一点。"
+   }
+  },
+  "titulos": {
+   "de": "PDF Arena · Der langsamste Leser",
+   "en": "PDF Arena · The Slowest Reader",
+   "es": "PDF Arena · El lector más lento",
+   "fr": "PDF Arena · Le lecteur le plus lent",
+   "it": "PDF Arena · Il lettore più lento",
+   "ja": "PDF Arena · いちばん遅いリーダー",
+   "pt": "PDF Arena · O leitor mais lento",
+   "zh": "PDF Arena · 最慢的阅读器"
+  },
   "idiomas": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "traducciones": [],
   "paginas": 12
  },
  {
   "archivo": "una-bala-de-agua.cbx",
+  "version": "e316346464f32b9e5400",
   "portada": "una-bala-de-agua.jpg",
   "titulo": "Una bala de agua",
   "genero": "Western sin palabras",
@@ -24,15 +79,69 @@
   "resumen": "Un pistolero de hueso, un pájaro muerto de sed y la última nube del desierto. Solo queda un cartucho.",
   "guia": "Pulsa Cine con el sonido encendido. Fíjate en el reflejo de la nube y escucha cuándo calla la guitarra.",
   "vista": "stage",
+  "textos": {
+   "en": {
+    "genero": "Wordless western",
+    "guia": "Turn the sound on and press Cinema. Watch the cloud’s reflection and listen for the moment the guitar falls silent.",
+    "resumen": "A gunslinger made of bones, a bird dying of thirst and the last cloud in the desert. One round left."
+   },
+   "fr": {
+    "genero": "Western sans paroles",
+    "guia": "Mets le son et appuie sur « Cinéma ». Observe le reflet du nuage et tends l’oreille au moment où la guitare se tait.",
+    "resumen": "Un pistolero tout en os, un oiseau qui meurt de soif et le dernier nuage du désert. Il ne reste qu’une cartouche."
+   },
+   "de": {
+    "genero": "Western ohne Worte",
+    "guia": "Schalte den Ton ein und wähle „Kino“. Achte auf das Spiegelbild der Wolke und darauf, wann die Gitarre verstummt.",
+    "resumen": "Ein Revolverheld aus Knochen, ein halb verdursteter Vogel und die letzte Wolke der Wüste. Noch eine Patrone."
+   },
+   "it": {
+    "genero": "Western senza parole",
+    "guia": "Attiva l’audio e premi «Cinema». Osserva il riflesso della nuvola e fai caso a quando la chitarra tace.",
+    "resumen": "Un pistolero di sole ossa, un uccellino che muore di sete e l’ultima nuvola del deserto. Resta una sola cartuccia."
+   },
+   "pt": {
+    "genero": "Faroeste sem palavras",
+    "guia": "Ligue o som e toque em “Cinema”. Repare no reflexo da nuvem e no momento em que a guitarra se cala.",
+    "resumen": "Um pistoleiro feito de ossos, um passarinho morrendo de sede e a última nuvem do deserto. Só resta uma bala."
+   },
+   "ja": {
+    "genero": "セリフのない西部劇",
+    "guia": "音を出して「シネマ」を選択。映り込んだ雲と、ギターの音がふっと途切れる瞬間に注目。",
+    "resumen": "骨だけのガンマン、のどが渇いて死にそうな小鳥、そして砂漠に残る最後の雲。弾はあと一発。"
+   },
+   "zh": {
+    "genero": "无对白西部漫画",
+    "guia": "打开声音，点“影院”。留意云的倒影，听听吉他声在什么时候戛然而止。",
+    "resumen": "一个骷髅枪手，一只快渴死的小鸟，还有沙漠上空最后一朵云。子弹只剩一发。"
+   }
+  },
+  "titulos": {
+   "de": "Eine Kugel aus Wasser",
+   "en": "A Bullet of Water",
+   "es": "Una bala de agua",
+   "fr": "Une balle d’eau",
+   "it": "Un proiettile d’acqua",
+   "ja": "水の弾丸",
+   "pt": "Uma bala de água",
+   "zh": "一颗水弹"
+  },
   "idiomas": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "traducciones": [],
   "paginas": 9
  },
  {
   "archivo": "ultimo-asalto.cbx",
+  "version": "ab2bdf69ac62d7d9e50d",
   "portada": "ultimo-asalto.jpg",
   "titulo": "El último asalto",
   "genero": "Boxeo a dos tintas",
@@ -40,15 +149,69 @@
   "resumen": "Vera se despide del boxeo en su pueblo. Solo pide que alguien grabe hasta el último segundo.",
   "guia": "Activa Cine y escucha la campana. Fíjate en la guardia de Vera y en el móvil de su hermano.",
   "vista": "stage",
+  "textos": {
+   "en": {
+    "genero": "Boxing in two inks",
+    "guia": "Press Cinema and listen for the bell. Watch Vera’s guard and her brother’s phone.",
+    "resumen": "Vera’s last fight is in her hometown. She has just one request. Keep filming until the very last second."
+   },
+   "fr": {
+    "genero": "Boxe en bichromie",
+    "guia": "Appuie sur « Cinéma » et guette le gong. Garde un œil sur la garde de Vera et sur le téléphone de son frère.",
+    "resumen": "Vera fait ses adieux à la boxe dans son village. Elle ne demande qu’une chose, qu’on filme jusqu’à la dernière seconde."
+   },
+   "de": {
+    "genero": "Boxen in zwei Farben",
+    "guia": "Wähle „Kino“ und lausche dem Gong. Achte auf Veras Deckung und das Handy ihres Bruders.",
+    "resumen": "In ihrem Heimatdorf nimmt Vera Abschied vom Boxen. Sie hat nur eine Bitte. Jemand soll bis zur letzten Sekunde mitfilmen."
+   },
+   "it": {
+    "genero": "Boxe a due colori",
+    "guia": "Premi «Cinema» e ascolta il gong. Tieni d’occhio la guardia di Vera e il telefono di suo fratello.",
+    "resumen": "Vera dice addio alla boxe nel suo paese. Chiede solo che qualcuno filmi fino all’ultimo secondo."
+   },
+   "pt": {
+    "genero": "Boxe em duas cores",
+    "guia": "Toque em “Cinema” e ouça o gongo. Fique de olho na guarda de Vera e no celular do irmão dela.",
+    "resumen": "Vera se despede do boxe na cidade onde cresceu. Ela só pede que alguém filme até o último segundo."
+   },
+   "ja": {
+    "genero": "二色刷りのボクシング漫画",
+    "guia": "「シネマ」でゴングの音に耳を澄ませて。ベラのガードと弟のスマホに注目。",
+    "resumen": "故郷の村でボクシングに別れを告げるベラ。願いはただ一つ。最後の一秒まで、誰かに撮っていてほしい。"
+   },
+   "zh": {
+    "genero": "双色拳击漫画",
+    "guia": "点“影院”，听拳赛的钟声。留心薇拉的防守动作和她弟弟的手机。",
+    "resumen": "薇拉回到家乡，向拳台告别。她只有一个请求，希望有人一直拍到最后一秒。"
+   }
+  },
+  "titulos": {
+   "de": "Die letzte Runde",
+   "en": "The Final Round",
+   "es": "El último asalto",
+   "fr": "Le dernier round",
+   "it": "L’ultimo round",
+   "ja": "ラストラウンド",
+   "pt": "O último round",
+   "zh": "最后一回合"
+  },
   "idiomas": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "traducciones": [],
   "paginas": 9
  },
  {
   "archivo": "el-mar-de-arriba.cbx",
+  "version": "ad5da115ce7d98397e18",
   "portada": "el-mar-de-arriba.jpg",
   "titulo": "El mar de arriba",
   "genero": "Fantasía en acuarela",
@@ -56,15 +219,69 @@
   "resumen": "En Puerto Hondo los barcos pasan sobre los tejados. Camino del cole, a Nela le cae una ballena en el paraguas.",
   "guia": "Desliza hacia arriba con el sonido encendido o elige Cine en Más.",
   "vista": "scroll",
+  "textos": {
+   "en": {
+    "genero": "Watercolor fantasy",
+    "guia": "Turn on the sound and swipe up, or choose Cinema under More.",
+    "resumen": "In Deep Harbour, ships sail over the rooftops. On the way to school, a whale lands on Nela’s umbrella."
+   },
+   "fr": {
+    "genero": "Fantaisie à l’aquarelle",
+    "guia": "Active le son et balaie l’écran vers le haut, ou choisis « Cinéma » dans « Plus ».",
+    "resumen": "À Port-Profond, les bateaux naviguent au-dessus des toits. Sur le chemin de l’école, une baleine atterrit sur le parapluie de Nela."
+   },
+   "de": {
+    "genero": "Fantasy in Aquarell",
+    "guia": "Schalte den Ton ein und wische nach oben oder wähle unter „Mehr“ die Option „Kino“.",
+    "resumen": "In Tiefhafen segeln die Schiffe über die Dächer. Auf dem Schulweg landet ein Wal auf Nelas Regenschirm."
+   },
+   "it": {
+    "genero": "Fantasy ad acquerello",
+    "guia": "Attiva l’audio e scorri verso l’alto oppure scegli «Cinema» in «Altro».",
+    "resumen": "A Porto Fondo le navi passano sopra i tetti. Mentre Nela va a scuola, una balena le piove sull’ombrello."
+   },
+   "pt": {
+    "genero": "Fantasia em aquarela",
+    "guia": "Ligue o som e deslize para cima ou escolha “Cinema” em “Mais”.",
+    "resumen": "Em Porto Fundo, os barcos navegam por cima dos telhados. A caminho da escola, Nela vê uma baleia cair bem no seu guarda-chuva."
+   },
+   "ja": {
+    "genero": "水彩ファンタジー",
+    "guia": "音を出して上にスワイプするか、「その他」から「シネマ」を選んでね。",
+    "resumen": "屋根の上を船が行き交うふかみ港。学校に向かうネラの傘に、クジラが一頭降ってきた。"
+   },
+   "zh": {
+    "genero": "水彩奇幻漫画",
+    "guia": "打开声音，向上滑动，或在“更多”里选择“影院”。",
+    "resumen": "在深水港，船从屋顶上驶过。上学路上，一头鲸鱼落在了内拉的雨伞上。"
+   }
+  },
+  "titulos": {
+   "de": "Das Meer über uns",
+   "en": "The Sea Overhead",
+   "es": "El mar de arriba",
+   "fr": "La mer là-haut",
+   "it": "Il mare lassù",
+   "ja": "空の上の海",
+   "pt": "O mar lá de cima",
+   "zh": "天上的海"
+  },
   "idiomas": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "traducciones": [],
   "paginas": 13
  },
  {
   "archivo": "frecuencia-cero.cbx",
+  "version": "b5f5ac321854a271e89d",
   "portada": "frecuencia-cero.jpg",
   "titulo": "Frecuencia cero",
   "genero": "Ciencia ficción interactiva",
@@ -72,15 +289,69 @@
   "resumen": "Ana acaba de desenchufar la radio. Al otro lado, su padre lleva cuarenta años intentando llegar a tiempo para su cumpleaños.",
   "guia": "Escucha el altavoz, explora el armario con la linterna y decide cómo responder. Hay tres finales.",
   "vista": "stage",
+  "textos": {
+   "en": {
+    "genero": "Interactive sci-fi",
+    "guia": "Listen to the speaker, search the cabinet with the flashlight and decide how to answer. There are three endings.",
+    "resumen": "Ana just unplugged the radio. On the other end, her father has spent forty years trying to make it home in time for her birthday."
+   },
+   "fr": {
+    "genero": "Science-fiction interactive",
+    "guia": "Écoute le haut-parleur, fouille l’armoire avec la lampe torche et choisis ta réponse. Trois fins sont possibles.",
+    "resumen": "Ana vient de débrancher la radio. À l’autre bout, son père essaie depuis quarante ans d’arriver à temps pour son anniversaire."
+   },
+   "de": {
+    "genero": "Interaktive Science-Fiction",
+    "guia": "Hör auf die Stimme aus dem Lautsprecher, durchsuche den Schrank mit der Taschenlampe und wähle deine Antwort. Es gibt drei mögliche Enden.",
+    "resumen": "Ana hat gerade den Stecker des Radios gezogen. Am anderen Ende versucht ihr Vater seit vierzig Jahren, es rechtzeitig zu ihrem Geburtstag zu schaffen."
+   },
+   "it": {
+    "genero": "Fantascienza interattiva",
+    "guia": "Ascolta l’altoparlante, esplora l’armadio con la torcia e decidi come rispondere. Ci sono tre finali.",
+    "resumen": "Ana ha appena staccato la spina della radio. Dall’altra parte, suo padre cerca da quarant’anni di arrivare in tempo per il suo compleanno."
+   },
+   "pt": {
+    "genero": "Ficção científica interativa",
+    "guia": "Ouça o alto-falante, examine o armário com a lanterna e decida como responder. Há três finais.",
+    "resumen": "Ana acaba de tirar o rádio da tomada. Do outro lado, faz quarenta anos que o pai tenta chegar a tempo para o aniversário dela."
+   },
+   "ja": {
+    "genero": "選択式SF",
+    "guia": "スピーカーの音を聞き、懐中電灯で戸棚を探ってから、どう答えるか決めよう。結末は3通り。",
+    "resumen": "たった今、アナはラジオのプラグを抜いた。電波の向こうでは、父がもう40年も娘の誕生日に間に合おうと急いでいる。"
+   },
+   "zh": {
+    "genero": "互动科幻漫画",
+    "guia": "听听扬声器里的声音，用手电筒搜查柜子，再决定怎么回答。共有三种结局。",
+    "resumen": "安娜刚拔掉收音机的电源。电波那头，父亲为了赶上她的生日，已经赶了四十年的路。"
+   }
+  },
+  "titulos": {
+   "de": "Frequenz Null",
+   "en": "Frequency Zero",
+   "es": "Frecuencia cero",
+   "fr": "Fréquence zéro",
+   "it": "Frequenza zero",
+   "ja": "周波数ゼロ",
+   "pt": "Frequência zero",
+   "zh": "零频率"
+  },
   "idiomas": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "traducciones": [],
   "paginas": 16
  },
  {
   "archivo": "las-diez-y-diez.cbx",
+  "version": "d6f768af4ca4d9ffb960",
   "portada": "las-diez-y-diez.jpg",
   "titulo": "Las diez y diez",
   "genero": "Crimen interactivo",
@@ -88,15 +359,69 @@
   "resumen": "Han matado a un relojero y el reloj roto miente. El caso lo resuelves tú.",
   "guia": "Registra la tienda, interroga a tres sospechosos y reconstruye el crimen en el tablero. Hay cuatro finales.",
   "vista": "stage",
+  "textos": {
+   "en": {
+    "genero": "Interactive whodunit",
+    "guia": "Search the shop, question three suspects and piece the crime together on the evidence board. There are four endings.",
+    "resumen": "A watchmaker has been murdered and the broken clock is lying. It’s your case to solve."
+   },
+   "fr": {
+    "genero": "Polar interactif",
+    "guia": "Fouille la boutique, interroge trois suspects et reconstitue le crime sur le tableau d’enquête. Quatre fins sont possibles.",
+    "resumen": "Un horloger a été assassiné et l’horloge brisée ment. À toi de résoudre l’affaire."
+   },
+   "de": {
+    "genero": "Interaktiver Krimi",
+    "guia": "Durchsuche den Laden, befrage drei Verdächtige und rekonstruiere die Tat an der Pinnwand. Es gibt vier mögliche Enden.",
+    "resumen": "Ein Uhrmacher wurde ermordet und die kaputte Uhr lügt. Löse den Fall."
+   },
+   "it": {
+    "genero": "Giallo interattivo",
+    "guia": "Perquisisci il negozio, interroga tre sospettati e ricostruisci il delitto sulla lavagna. Ci sono quattro finali.",
+    "resumen": "Hanno ucciso un orologiaio e l’orologio rotto mente. Tocca a te risolvere il caso."
+   },
+   "pt": {
+    "genero": "Mistério interativo",
+    "guia": "Vasculhe a loja, interrogue três suspeitos e reconstrua o crime no quadro de pistas. Há quatro finais.",
+    "resumen": "Um relojoeiro foi assassinado, e o relógio quebrado está mentindo. Cabe a você resolver o caso."
+   },
+   "ja": {
+    "genero": "体験型ミステリー",
+    "guia": "店を調べ、容疑者3人に話を聞き、捜査ボードで事件を再現しよう。結末は4通り。",
+    "resumen": "時計職人が殺された。壊れた時計が嘘をついている。事件を解くのはあなた。"
+   },
+   "zh": {
+    "genero": "互动推理漫画",
+    "guia": "搜查店铺，盘问三名嫌疑人，再到线索板上还原案发经过。共有四种结局。",
+    "resumen": "钟表匠遇害了，那只坏钟在撒谎。轮到你来破案了。"
+   }
+  },
+  "titulos": {
+   "de": "Zehn nach zehn",
+   "en": "Ten Past Ten",
+   "es": "Las diez y diez",
+   "fr": "Dix heures dix",
+   "it": "Le dieci e dieci",
+   "ja": "十時十分",
+   "pt": "Dez e dez",
+   "zh": "十点十分"
+  },
   "idiomas": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "traducciones": [],
   "paginas": 25
  },
  {
   "archivo": "planta-menos-siete.cbx",
+  "version": "790dba09ff7133f04550",
   "portada": "planta-menos-siete.jpg",
   "titulo": "Planta −7",
   "genero": "Terror en vertical",
@@ -104,15 +429,69 @@
   "resumen": "El edificio tiene tres sótanos. El ascensor marca el séptimo.",
   "guia": "Baja en el ascensor. Examina la pared con la linterna antes de decidir a quién dejas entrar.",
   "vista": "scroll",
+  "textos": {
+   "en": {
+    "genero": "Vertical horror",
+    "guia": "Ride the elevator down. Check the wall with the flashlight before deciding who to let in.",
+    "resumen": "The building has three basement levels. The elevator says you’re seven floors down."
+   },
+   "fr": {
+    "genero": "Horreur à la verticale",
+    "guia": "Prends l’ascenseur pour descendre. Examine le mur à la lampe torche avant de choisir qui laisser entrer.",
+    "resumen": "L’immeuble a trois sous-sols. L’ascenseur affiche moins sept."
+   },
+   "de": {
+    "genero": "Horror zum Scrollen",
+    "guia": "Fahr mit dem Aufzug nach unten. Leuchte die Wand mit der Taschenlampe ab, bevor du entscheidest, wen du hereinlässt.",
+    "resumen": "Das Gebäude hat drei Untergeschosse. Der Aufzug zeigt das siebte an."
+   },
+   "it": {
+    "genero": "Horror verticale",
+    "guia": "Scendi in ascensore. Esamina la parete con la torcia prima di decidere chi far entrare.",
+    "resumen": "L’edificio ha tre piani interrati. L’ascensore segna meno sette."
+   },
+   "pt": {
+    "genero": "Terror na vertical",
+    "guia": "Desça de elevador. Examine a parede com a lanterna antes de decidir quem deixar entrar.",
+    "resumen": "O prédio tem três subsolos. O elevador marca o sétimo."
+   },
+   "ja": {
+    "genero": "縦読みホラー",
+    "guia": "エレベーターで地下へ。誰を乗せるか決める前に、懐中電灯で壁を調べよう。",
+    "resumen": "このビルは地下3階まで。でもエレベーターの表示は地下7階。"
+   },
+   "zh": {
+    "genero": "竖屏恐怖漫画",
+    "guia": "坐电梯下楼。先用手电筒照照墙，再决定让谁进来。",
+    "resumen": "这栋楼只有三层地下室。电梯却显示地下七层。"
+   }
+  },
+  "titulos": {
+   "de": "Etage −7",
+   "en": "Floor −7",
+   "es": "Planta −7",
+   "fr": "Étage −7",
+   "it": "Piano −7",
+   "ja": "地下７階",
+   "pt": "Andar −7",
+   "zh": "地下七层"
+  },
   "idiomas": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "traducciones": [],
   "paginas": 9
  },
  {
   "archivo": "ramen-relampago.cbx",
+  "version": "0eb3896a79bc2ffb33fc",
   "portada": "ramen-relampago.jpg",
   "titulo": "¡Ramen relámpago!",
   "genero": "Manga de acción",
@@ -120,15 +499,69 @@
   "resumen": "Queda un solo bol de ramen y dos maestros de los palillos.",
   "guia": "Escucha el choque de palillos en la tercera viñeta. Para leer de derecha a izquierda, elige «Doble» en «Más».",
   "vista": "stage",
+  "textos": {
+   "en": {
+    "genero": "Action manga",
+    "guia": "Listen for the clack of chopsticks in the third panel. To read right to left, choose Spread under More.",
+    "resumen": "One last bowl of ramen. Two masters of the chopsticks."
+   },
+   "fr": {
+    "genero": "Manga d’action",
+    "guia": "Écoute le choc des baguettes à la troisième case. Pour lire de droite à gauche, choisis « Double » dans « Plus ».",
+    "resumen": "Il reste un seul bol de ramen pour deux maîtres des baguettes."
+   },
+   "de": {
+    "genero": "Action-Manga",
+    "guia": "Achte im dritten Panel auf das Klacken der Stäbchen. Wähle unter „Mehr“ die „Doppelseite“, um von rechts nach links zu lesen.",
+    "resumen": "Zwei Meister der Essstäbchen. Nur noch eine Schüssel Ramen."
+   },
+   "it": {
+    "genero": "Manga d’azione",
+    "guia": "Ascolta lo scontro delle bacchette nella terza vignetta. Per leggere da destra a sinistra scegli «Doppia» in «Altro».",
+    "resumen": "Resta una sola ciotola di ramen per due maestri delle bacchette."
+   },
+   "pt": {
+    "genero": "Mangá de ação",
+    "guia": "Ouça o choque dos hashis no terceiro quadrinho. Para ler da direita para a esquerda, escolha “Dupla” em “Mais”.",
+    "resumen": "Dois mestres dos hashis e uma última tigela de lámen."
+   },
+   "ja": {
+    "genero": "アクション漫画",
+    "guia": "3コマ目で箸がぶつかる音に注目。右から左に読むには「その他」で「見開き」を選ぼう。",
+    "resumen": "残るラーメンは一杯。箸の達人は二人。"
+   },
+   "zh": {
+    "genero": "动作漫画",
+    "guia": "听听第三格里筷子碰撞的声音。想从右往左读，可以在“更多”里选择“双页”。",
+    "resumen": "两位用筷高手，只剩最后一碗拉面。"
+   }
+  },
+  "titulos": {
+   "de": "Blitz-Ramen!",
+   "en": "Lightning Ramen!",
+   "es": "¡Ramen relámpago!",
+   "fr": "Ramen éclair !",
+   "it": "Ramen fulmine!",
+   "ja": "稲妻ラーメン！",
+   "pt": "Lámen relâmpago!",
+   "zh": "闪电拉面！"
+  },
   "idiomas": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "traducciones": [],
   "paginas": 6
  },
  {
   "archivo": "capitana-cometa.cbx",
+  "version": "2d8897130a08bb20ea85",
   "portada": "capitana-cometa.jpg",
   "titulo": "Capitana Cometa contra el Lunes",
   "genero": "Superhéroes retro",
@@ -136,15 +569,69 @@
   "resumen": "Un villano con cabeza de despertador y una heroína sin desayunar.",
   "guia": "Avanza viñeta a viñeta o pulsa «Cine». Oirás el golpe justo cuando aparezca el ¡PAAAF! También puedes elegir «Página» en «Más».",
   "vista": "stage",
+  "textos": {
+   "en": {
+    "genero": "Retro superheroes",
+    "guia": "Go panel by panel or press Cinema. You’ll hear the punch as the sound effect bursts onto the screen. You can also choose Page under More.",
+    "resumen": "A villain with an alarm clock for a head. A heroine who hasn’t had breakfast."
+   },
+   "fr": {
+    "genero": "Super-héros rétro",
+    "guia": "Avance case par case ou appuie sur « Cinéma ». Le coup retentit dès que l’onomatopée apparaît. Tu peux aussi choisir « Page » dans « Plus ».",
+    "resumen": "Un méchant à tête de réveil et une héroïne qui n’a pas pris son petit déjeuner."
+   },
+   "de": {
+    "genero": "Retro-Superhelden",
+    "guia": "Lies Panel für Panel oder wähle „Kino“. Der Schlag ist genau dann zu hören, wenn der Schriftzug erscheint. Unter „Mehr“ findest du auch „Seite“.",
+    "resumen": "Ein Schurke mit einem Wecker als Kopf und eine Heldin, die noch nicht gefrühstückt hat."
+   },
+   "it": {
+    "genero": "Supereroi rétro",
+    "guia": "Avanza vignetta per vignetta o premi «Cinema». Sentirai il colpo appena compare l’onomatopea. Puoi anche scegliere «Pagina» in «Altro».",
+    "resumen": "Un cattivo con una sveglia al posto della testa e un’eroina ancora a digiuno."
+   },
+   "pt": {
+    "genero": "Super-heróis retrô",
+    "guia": "Avance quadro a quadro ou toque em “Cinema”. Você vai ouvir o soco assim que a onomatopeia aparecer. Também dá para escolher “Página” em “Mais”.",
+    "resumen": "Um vilão com um despertador no lugar da cabeça e uma heroína que ainda não tomou café da manhã."
+   },
+   "ja": {
+    "genero": "レトロヒーロー漫画",
+    "guia": "1コマずつ進むか「シネマ」を選ぼう。描き文字が飛び出すと同時にパンチの音が響く。「その他」から「ページ」も選べる。",
+    "resumen": "頭が目覚まし時計の悪党と、まだ朝ごはんを食べていないヒロイン。"
+   },
+   "zh": {
+    "genero": "复古超级英雄漫画",
+    "guia": "一格格往下读，或点“影院”。拟声字跳出来的瞬间，你就会听见拳头击中的声音。也可以在“更多”里选“单页”。",
+    "resumen": "一个脑袋是闹钟的反派，碰上一位还没吃早饭的女英雄。"
+   }
+  },
+  "titulos": {
+   "de": "Kapitänin Komet gegen den Montag",
+   "en": "Captain Comet vs. Monday",
+   "es": "Capitana Cometa contra el Lunes",
+   "fr": "Capitaine Comète contre le lundi",
+   "it": "Capitana Cometa contro il lunedì",
+   "ja": "キャプテン・コメット対月曜日",
+   "pt": "Capitã Cometa contra a segunda-feira",
+   "zh": "彗星队长大战星期一"
+  },
   "idiomas": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "traducciones": [],
   "paginas": 4
  },
  {
   "archivo": "gato-y-cactus.cbx",
+  "version": "11a2e6ee2260cb17ea6f",
   "portada": "gato-y-cactus.jpg",
   "titulo": "Gato y Cactus",
   "genero": "Tiras de humor",
@@ -152,15 +639,69 @@
   "resumen": "Un gato que quiere mimos y un cactus que pincha.",
   "guia": "Seis tiras de tres viñetas. Lee los remates a tu ritmo, viñeta a viñeta o de un vistazo.",
   "vista": "paged",
+  "textos": {
+   "en": {
+    "genero": "Comic strips",
+    "guia": "Six three-panel strips. Take in each joke one panel at a time or all at once.",
+    "resumen": "A cat who wants cuddles and a very prickly cactus."
+   },
+   "fr": {
+    "genero": "Strips humoristiques",
+    "guia": "Six strips de trois cases. Savoure chaque chute à ton rythme, case par case ou d’un seul coup d’œil.",
+    "resumen": "Un chat en quête de câlins et un cactus qui pique."
+   },
+   "de": {
+    "genero": "Comicstrips",
+    "guia": "Sechs Strips mit je drei Bildern. Lass die Pointen in deinem Tempo wirken, Bild für Bild oder auf einen Blick.",
+    "resumen": "Eine Katze, die kuscheln will, und ein Kaktus, der sticht."
+   },
+   "it": {
+    "genero": "Strisce umoristiche",
+    "guia": "Sei strisce di tre vignette. Gustati le battute con i tuoi tempi, una vignetta alla volta o tutte in un colpo d’occhio.",
+    "resumen": "Un gatto in cerca di coccole e un cactus che punge."
+   },
+   "pt": {
+    "genero": "Tirinhas de humor",
+    "guia": "Seis tirinhas de três quadros. Curta cada piada no seu ritmo, um quadro por vez ou tudo de uma vez.",
+    "resumen": "Um gato que quer carinho e um cacto cheio de espinhos."
+   },
+   "ja": {
+    "genero": "ギャグ漫画",
+    "guia": "3コマ漫画が全6話。1コマずつでも、ひと目で全部でも。好きなテンポでオチを楽しもう。",
+    "resumen": "甘えたい猫と、チクチクするサボテン。"
+   },
+   "zh": {
+    "genero": "幽默短漫",
+    "guia": "六篇三格漫画。可以一格格慢慢品，也可以一眼看到笑点。",
+    "resumen": "一只想要抱抱的猫，一棵浑身是刺的仙人掌。"
+   }
+  },
+  "titulos": {
+   "de": "Kater und Kaktus",
+   "en": "Cat and Cactus",
+   "es": "Gato y Cactus",
+   "fr": "Chat et Cactus",
+   "it": "Gatto e Cactus",
+   "ja": "ネコとサボテン",
+   "pt": "Gato e Cacto",
+   "zh": "小猫和仙人掌"
+  },
   "idiomas": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "traducciones": [],
   "paginas": 7
  },
  {
   "archivo": "luz-de-noche.cbx",
+  "version": "df7071b4f2e0fd677f71",
   "portada": "luz-de-noche.jpg",
   "titulo": "Luz de noche",
   "genero": "Viñeta a viñeta",
@@ -168,9 +709,62 @@
   "resumen": "Una farera, una radio y una llamada desde muy arriba.",
   "guia": "Atiende la llamada del faro y responde a la Luna. Prueba otra vez sin sintonizar la radio.",
   "vista": "stage",
+  "textos": {
+   "en": {
+    "genero": "Panel by panel",
+    "guia": "Pick up the call at the lighthouse and answer the Moon. Try again without tuning the radio.",
+    "resumen": "A lighthouse keeper, a radio and a call from way up above."
+   },
+   "fr": {
+    "genero": "Case par case",
+    "guia": "Décroche au phare et réponds à la Lune. Recommence sans régler la radio.",
+    "resumen": "Une gardienne de phare, une radio et un appel venu de très haut."
+   },
+   "de": {
+    "genero": "Panel für Panel",
+    "guia": "Nimm den Ruf im Leuchtturm an und antworte dem Mond. Versuche es noch einmal, ohne das Radio einzustellen.",
+    "resumen": "Eine Leuchtturmwärterin, ein Radio und ein Ruf von hoch oben."
+   },
+   "it": {
+    "genero": "Vignetta per vignetta",
+    "guia": "Raccogli la chiamata al faro e rispondi alla Luna. Riprova senza sintonizzare la radio.",
+    "resumen": "Una guardiana del faro, una radio e una chiamata da molto in alto."
+   },
+   "pt": {
+    "genero": "Quadro a quadro",
+    "guia": "Atenda à chamada no farol e responda à Lua. Tente de novo sem sintonizar o rádio.",
+    "resumen": "Uma faroleira, um rádio e uma chamada lá do alto."
+   },
+   "ja": {
+    "genero": "1コマずつ読む物語",
+    "guia": "灯台で呼びかけを受けて月に返事をしよう。今度はラジオの周波数を合わせずに試してみて。",
+    "resumen": "灯台を守る女性とラジオ、そしてはるか上空からの呼びかけ。"
+   },
+   "zh": {
+    "genero": "逐格阅读",
+    "guia": "在灯塔接听呼叫，给月亮回个话。再试试不调收音机的频率会怎样。",
+    "resumen": "一位女守塔人，一台收音机，还有一声来自高空的呼唤。"
+   }
+  },
+  "titulos": {
+   "de": "Nachtlicht",
+   "en": "Night Light",
+   "es": "Luz de noche",
+   "fr": "La veilleuse",
+   "it": "Luce di notte",
+   "ja": "おやすみの灯り",
+   "pt": "Luz da noite",
+   "zh": "小夜灯"
+  },
   "idiomas": [
    "es",
-   "en"
+   "en",
+   "fr",
+   "de",
+   "it",
+   "pt",
+   "ja",
+   "zh"
   ],
   "traducciones": [],
   "paginas": 1

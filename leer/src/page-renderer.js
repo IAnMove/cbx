@@ -19,6 +19,20 @@ export function scrollAnchorY({ scrollTop, scrollHeight, clientHeight }) {
   return scrollTop + clientHeight * 0.4;
 }
 
+// On a short panel, aligning its top with the viewport would put the next
+// panel under the reading line. Keep the requested panel on that line.
+export function scrollTargetY({ scrollHeight, clientHeight }, top, height, ratio) {
+  const end = Math.max(0, scrollHeight - clientHeight);
+  const saved = Math.min(end, ratio * end);
+  // After rotation or a change of zoom, the saved fraction may miss the panel.
+  if (saved > 0 && saved < top + height && saved + clientHeight > top) return saved;
+  // Align a large panel at the top. On a tall phone put the reading line
+  // in the first quarter of a short panel, leaving room for the next step.
+  const line = clientHeight * 0.4;
+  const inset = height > line ? 0 : line - height / 4;
+  return Math.max(0, Math.min(end, top - inset));
+}
+
 // A sliver of the next page must not add its dialogue to "Solo lo leído".
 export function inReadingArea(rect, bounds) {
   const overlap = Math.min(rect.bottom, bounds.bottom) - Math.max(rect.top, bounds.top);
@@ -83,7 +97,6 @@ function buildPageElement(resolvedPage, tab, appState, callbacks, cleanups) {
       reducedMotion: appState.reducedMotion,
       locale: tab.locale,
       localePack: tab.localePack,
-      secondaryLocalePack: tab.secondaryLocalePack,
       fallbackLocalePack: tab.fallbackLocalePack,
       currentStep: Infinity,
       revealedHotspotIds: tab.revealedHotspotIds,
@@ -92,8 +105,6 @@ function buildPageElement(resolvedPage, tab, appState, callbacks, cleanups) {
       isInert: false,
       inspectorOpen: appState.inspectorOpen,
       onHotspotActivate: callbacks.onHotspotActivate,
-      onShowBilingualTooltip: callbacks.onShowBilingualTooltip,
-      onHideBilingualTooltip: callbacks.onHideBilingualTooltip,
       onOpenReadableModal: callbacks.onOpenReadableModal,
       onExpandWidget: callbacks.onExpandWidget,
       onPlaySfx: callbacks.onPlaySfx,
@@ -143,8 +154,10 @@ function buildPageElement(resolvedPage, tab, appState, callbacks, cleanups) {
 export function renderPagedView(viewport, tab, appState, callbacks) {
   const cleanups = [];
   const previous = viewport.querySelector(".paged-viewport");
-  const keyFor = (index) => JSON.stringify([tab.tabId, tab.viewMode, index, appState.zoom]);
-  const sheetKey = keyFor(tab.pageIndex);
+  const keyFor = (page, beat) => JSON.stringify([
+    tab.tabId, tab.sessionEpoch, tab.viewMode, page, tab.viewMode === "scroll" ? beat : null, appState.zoom,
+  ]);
+  const sheetKey = keyFor(tab.pageIndex, tab.beatIndex);
   const keepScroll = previous?.dataset.sheet === sheetKey;
   const offset = keepScroll ? [previous.scrollLeft, previous.scrollTop] : null;
   viewport.innerHTML = "";
@@ -161,6 +174,7 @@ export function renderPagedView(viewport, tab, appState, callbacks) {
   const visiblePages = [];
   const visibleIn = pg => visiblePanelsInPage(pg, tab.narrativeState);
   const canFinish = !tab.exploringMode && !tab.inspectorSandboxActive;
+  let restoreScroll;
 
   if (tab.viewMode === "scroll") {
     const { pages: reachablePages, pendingChoices } = getReachablePagesForScroll(tab);
@@ -194,19 +208,21 @@ export function renderPagedView(viewport, tab, appState, callbacks) {
       }
       callbacks.onReadBalloons?.(ids);
     };
-    const frame = requestAnimationFrame(() => {
+    // Restore as soon as the strip has layout. A second render before the first
+    // animation frame must see the real position, not the initial zero offset.
+    let restoredTop;
+    restoreScroll = () => {
       if (!offset) {
-        if (tab.scrollRatio > 0 && container.scrollHeight > container.clientHeight) {
-          container.scrollTop = tab.scrollRatio * (container.scrollHeight - container.clientHeight);
-        } else {
-          const target = pageEls.find((p) => p.pg.index === tab.pageIndex);
-          const panel = target?.el.querySelector(`[data-beat-index="${tab.beatIndex}"]`);
-          const anchor = target && target.el.offsetHeight > container.clientHeight ? panel : null;
-          if (target) container.scrollTop = target.el.offsetTop + (anchor?.offsetTop || 0);
+        const page = pageEls.find(p => p.pg.index === tab.pageIndex)?.el;
+        if (page) {
+          const panel = page.querySelector(`.panel-inner[data-beat-index="${tab.beatIndex}"]`);
+          container.scrollTop = scrollTargetY(container, page.offsetTop + (panel?.offsetTop || 0),
+            panel?.offsetHeight ?? page.offsetHeight, tab.scrollRatio);
         }
       }
-      recordVisible();
-    });
+      restoredTop = container.scrollTop;
+    };
+    const frame = requestAnimationFrame(recordVisible);
 
     let scrollTimer = null;
     const updatePosition = () => {
@@ -226,11 +242,15 @@ export function renderPagedView(viewport, tab, appState, callbacks) {
       const panel = at.find(el => Number(el.dataset.beatIndex) === tab.beatIndex &&
         el.offsetTop + active.el.offsetTop + el.offsetHeight >= anchorY) || at.at(-1);
       const beatIndex = Number(panel?.dataset.beatIndex ?? active.el.dataset.beatIndex);
-      container.dataset.sheet = keyFor(pageIndex);
+      container.dataset.sheet = keyFor(pageIndex, beatIndex);
       recordVisible();
       callbacks.onScrollPositionChange?.({ scrollRatio, pageIndex, beatIndex });
     };
     const onScroll = () => {
+      // At the ends of the strip several panels can share a clamped position.
+      // A synthetic scroll from restoration must not undo a Back/Next command.
+      if (container.scrollTop === restoredTop) return;
+      restoredTop = null;
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(updatePosition, 120);
     };
@@ -283,6 +303,7 @@ export function renderPagedView(viewport, tab, appState, callbacks) {
     container.scrollLeft = offset[0];
     container.scrollTop = offset[1];
   }
+  restoreScroll?.();
   return () => {
     for (const fn of cleanups) {
       try {

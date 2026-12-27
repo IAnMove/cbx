@@ -1,3 +1,4 @@
+import { diagnostic } from "./diagnostics.js";
 import { COLUMN_RATIO, TEXT_AREA, anchorBox, balloonShape, letterSize, sfxColors } from "./lettering.js";
 import { assetUrl, exportComicStatic, saveFileDialog } from "./backend.js";
 import { evaluateCondition, resolveLocalizedEntry } from "./store.js";
@@ -7,7 +8,7 @@ function loadImageStrict(url) {
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`No se pudo cargar el recurso: ${url}`));
+    img.onerror = () => reject(new Error(diagnostic("assetError", url)));
     img.src = url;
   });
 }
@@ -87,12 +88,41 @@ function fontFamilyFor(tab, b) {
   return [font && `"cbx-${tab.tabId}-${b.fontId}"`, font && JSON.stringify(font.family), '"Comic Neue", sans-serif'].filter(Boolean).join(", ");
 }
 
-function wrapLines(ctx, text, maxW) {
+const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}、。！？：；，．「」『』（）【】《》]/u;
+const OPENING = /^[「『（【《〈［“‘(]/u;
+const CLOSING = /^[、。！？：；，．」』）】》〉］”’…ーぁぃぅぇぉっゃゅょァィゥェォッャュョヵヶ・々,.!?)]/u;
+
+// Canvas no aplica las reglas de salto de línea del navegador. Separamos los
+// caracteres CJK sin introducir espacios ni partir los números y palabras latinas.
+function letteringUnits(text) {
+  const units = [];
+  for (const word of text.split(/[ \t\r\n]+/).filter(Boolean)) {
+    let unit = units.length ? " " : "";
+    if (!CJK.test(word)) {
+      units.push(unit + word);
+      continue;
+    }
+    let previous = "";
+    for (const ch of word) {
+      if (previous && (CJK.test(previous) || CJK.test(ch)) &&
+          !OPENING.test(previous) && !CLOSING.test(ch) && !/\p{Mark}/u.test(ch)) {
+        units.push(unit);
+        unit = "";
+      }
+      unit += ch;
+      previous = ch;
+    }
+    units.push(unit);
+  }
+  return units;
+}
+
+function wrapLines(ctx, units, maxW) {
   const lines = [];
-  for (const word of text.split(/\s+/).filter(Boolean)) {
-    const joined = lines.length ? `${lines.at(-1)} ${word}` : word;
+  for (const unit of units) {
+    const joined = (lines.at(-1) || "") + unit;
     if (lines.length && ctx.measureText(joined).width <= maxW) lines[lines.length - 1] = joined;
-    else lines.push(word);
+    else lines.push(unit.trimStart());
   }
   return lines;
 }
@@ -109,9 +139,10 @@ export function drawLettering(ctx, b, entry, panel, [sheetW, sheetH], family) {
   const innerW = boxW * kx - padX, innerH = boxH * ky - padY;
   const leading = kind === "sfx" ? 1 : 1.18;
   const text = kind === "sfx" ? entry.text.toUpperCase() : entry.text;
+  const units = letteringUnits(text);
   const layout = (size, column = innerW) => {
     ctx.font = `${kind === "whisper" ? "italic " : ""}700 ${size}px ${family}`;
-    const lines = wrapLines(ctx, text, column);
+    const lines = wrapLines(ctx, units, column);
     const w = Math.max(...lines.map((l) => ctx.measureText(l).width));
     return { size, lines, w, h: lines.length * size * leading, ok: w <= innerW && lines.length * size * leading <= innerH };
   };
@@ -188,7 +219,7 @@ export async function exportActiveComic(tab, format, onToast) {
   ]);
   if (!outPath) return;
 
-  onToast?.(`Renderizando ${tab.timeline.pages.length} páginas en ${tab.locale.toUpperCase()}...`);
+  onToast?.(diagnostic("rendering", tab.timeline.pages.length, tab.locale.toUpperCase()));
 
   const renderedPages = [];
   const failedAssets = [];
@@ -268,7 +299,7 @@ export async function exportActiveComic(tab, format, onToast) {
             draw.dh
           );
         } catch {
-          failedAssets.push(`Página ${i + 1} (${rp.panel.id}): ${rel}`);
+          failedAssets.push(diagnostic("pageAsset", i + 1, rp.panel.id, rel));
         }
       }
 
@@ -307,7 +338,7 @@ export async function exportActiveComic(tab, format, onToast) {
               draw.dh
             );
           } catch {
-            failedAssets.push(`Página ${i + 1} (${rp.panel.id}): ${entry.altAsset}`);
+            failedAssets.push(diagnostic("pageAsset", i + 1, rp.panel.id, entry.altAsset));
           }
           continue;
         }
@@ -330,10 +361,10 @@ drawLettering(ctx, b, entry, { x: fx, y: fy, w: fw, h: fh }, [width, height], fo
 
   if (failedAssets.length > 0) {
     throw new Error(
-      `Exportación cancelada (no se reemplazó el destino): fallaron ${failedAssets.length} recurso(s) — ${failedAssets.slice(0, 3).join("; ")}`
+      diagnostic("exportFailed", failedAssets.length, failedAssets.slice(0, 3).join(" · "))
     );
   }
 
   await exportComicStatic(tab.tabId, format, outPath, renderedPages);
-  onToast?.(`Exportado correctamente a ${outPath}`);
+  onToast?.(diagnostic("exported", outPath));
 }

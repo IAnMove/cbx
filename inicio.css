@@ -103,3 +103,13 @@ footer a { padding: 6px 0; }
   .boton { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+#language { border: 2px solid var(--tinta); border-radius: 0; background: white; color: var(--tinta); font: 600 15px/1.2 system-ui, sans-serif; min-height: 42px; padding: 6px 10px; cursor: pointer; }
+h1, h2, h3, .boton, .numero { overflow-wrap: anywhere; hyphens: auto; }
+.numero, .sitios > *, .titular { min-width: 0; }
+.boton { max-width: 100%; text-align: center; }
+:is(:lang(ja), :lang(zh)):is(h1, h2, h3) { font-family: system-ui, sans-serif; font-weight: 900; line-height: 1.15; }
+.titular h1:is(:lang(ja), :lang(zh)) { font-size: clamp(42px, 6.6vw, 82px); }
+@media (max-width: 950px) {
+  header nav { order: 1; width: 100%; }
+}

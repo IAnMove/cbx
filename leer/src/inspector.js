@@ -1,8 +1,12 @@
+import { diagnostic } from "./diagnostics.js";
+
+const escapeText = (value) => String(value).replace(/[&<>"]/g, ch => `&#${ch.charCodeAt(0)};`);
+
 /**
  * Creator Inspector (F12):
  * - Live cursor (x%, y%) coordinate readout + Shift+Click JSON copy
  * - Isolated Test State sandbox: edits here DO NOT overwrite the reader's real saved progress (E4)
- * - Displays "Sin evaluar (vista web)" when validation report isn't provided (E1)
+ * - Marks the web preview as unchecked when no validation report is provided (E1)
  */
 export function renderInspectorSidebar(sidebarEl, tab, callbacks) {
   if (!tab) {
@@ -17,29 +21,29 @@ export function renderInspectorSidebar(sidebarEl, tab, callbacks) {
 
   sidebarEl.innerHTML = `
     <div class="inspector-section">
-      <h4>Inspector de Creador (F12)</h4>
+      <h4>${diagnostic("inspector")} (F12)</h4>
       <div class="coord-readout" id="inspector-coords">
-        Mueve el ratón sobre una viñeta.<br/>
-        <strong>Shift+Clic</strong> copia coordenadas JSON.
+        ${diagnostic("hover")}<br/>
+        ${diagnostic("copyCoords", `<strong>${diagnostic("shortcut")}</strong>`)}
       </div>
     </div>
     <div class="inspector-section">
-      <h4>Estado de Prueba (Aislado)</h4>
+      <h4>${diagnostic("testState")}</h4>
       <div style="font-size:11px;color:#fbbf24;margin-bottom:8px;">
-        ${tab.inspectorSandboxActive ? "⚠️ Simulando estado (no modifica tu progreso guardado)" : "Los cambios aquí se prueban sin sobrescribir tu partida."}
+        ${tab.inspectorSandboxActive ? "⚠️ " + diagnostic("testing") : diagnostic("testHint")}
       </div>
       <div id="inspector-state-list"></div>
-      ${tab.inspectorSandboxActive ? `<button class="btn" id="inspector-reset-state" style="margin-top:8px;width:100%;justify-content:center;">Restaurar estado real</button>` : ""}
+      ${tab.inspectorSandboxActive ? `<button class="btn" id="inspector-reset-state" style="margin-top:8px;width:100%;justify-content:center;">${diagnostic("resetState")}</button>` : ""}
     </div>
     <div class="inspector-section">
-      <h4>Validación ${hasValidation ? `(${errors.length} err / ${warnings.length} warn)` : "(Sin evaluar)"}</h4>
+      <h4>${diagnostic("validation")} (${hasValidation ? diagnostic("validationCount", errors.length, warnings.length) : diagnostic("unchecked")})</h4>
       <div id="inspector-val-list"></div>
     </div>
     <div class="inspector-section">
-      <h4>Fuente</h4>
+      <h4>${diagnostic("source")}</h4>
       <div style="color:#94a3b8;word-break:break-all;">
-        ${tab.isLiveDir ? "🟢 Carpeta en Vivo (Hot-Reload activo)" : tab.isLegacyCbz ? "📦 Archivo .cbz retrocompatible" : "📦 Archivo .cbx empaquetado"}<br/>
-        ${String(tab.path).replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`)}
+        ${tab.isLiveDir ? "🟢 " + diagnostic("live") : "📦 " + diagnostic(tab.isLegacyCbz ? "cbzFile" : "cbxFile")}<br/>
+        ${escapeText(tab.path)}
       </div>
     </div>
   `;
@@ -47,7 +51,7 @@ export function renderInspectorSidebar(sidebarEl, tab, callbacks) {
   const stateList = sidebarEl.querySelector("#inspector-state-list");
   const keys = Object.keys(tab.narrativeState || {});
   if (keys.length === 0) {
-    stateList.innerHTML = `<div style="color:#64748b">Sin variables en initialState</div>`;
+    stateList.innerHTML = `<div style="color:#64748b">${diagnostic("emptyState")}</div>`;
   } else {
     for (const key of keys) {
       const val = tab.narrativeState[key];
@@ -91,22 +95,22 @@ export function renderInspectorSidebar(sidebarEl, tab, callbacks) {
 
   const valList = sidebarEl.querySelector("#inspector-val-list");
   if (!hasValidation) {
-    valList.innerHTML = `<div style="color:#94a3b8">Sin evaluar en vista previa web</div>`;
+    valList.innerHTML = `<div style="color:#94a3b8">${diagnostic("webUnchecked")}</div>`;
   } else if (errors.length === 0 && warnings.length === 0) {
-    valList.innerHTML = `<div style="color:#4ade80">✓ Sin errores ni avisos</div>`;
+    valList.innerHTML = `<div style="color:#4ade80">✓ ${diagnostic("clean")}</div>`;
   } else {
     for (const e of errors) {
       const div = document.createElement("div");
       div.style.color = "#fb7185";
       div.style.marginBottom = "4px";
-      div.textContent = `[ERR] ${e.path}: ${e.message}`;
+      div.textContent = `[${diagnostic("error")}] ${e.path}: ${e.message}`;
       valList.appendChild(div);
     }
     for (const w of warnings) {
       const div = document.createElement("div");
       div.style.color = "#fbbf24";
       div.style.marginBottom = "4px";
-      div.textContent = `[WARN] ${w.path}: ${w.message}`;
+      div.textContent = `[${diagnostic("warning")}] ${w.path}: ${w.message}`;
       valList.appendChild(div);
     }
   }
@@ -122,9 +126,9 @@ export function attachInspectorCoordinateTracker(viewport, sidebarEl, onToast) {
     const x = (((ev.clientX - rect.left) / Math.max(1, rect.width)) * 100).toFixed(1);
     const y = (((ev.clientY - rect.top) / Math.max(1, rect.height)) * 100).toFixed(1);
     coordsEl.innerHTML = `
-      Panel: <strong>${panelEl.dataset.panelId}</strong><br/>
+      ${diagnostic("panel")}: <strong>${escapeText(panelEl.dataset.panelId)}</strong><br/>
       x: <strong>${x}%</strong> | y: <strong>${y}%</strong><br/>
-      <span style="color:#64748b">Shift+Clic para copiar JSON</span>
+      <span style="color:#64748b">${diagnostic("copyJson", diagnostic("shortcut"))}</span>
     `;
   };
 
@@ -139,7 +143,7 @@ export function attachInspectorCoordinateTracker(viewport, sidebarEl, onToast) {
     const y = Number((((ev.clientY - rect.top) / Math.max(1, rect.height)) * 100).toFixed(1));
     const snippet = JSON.stringify({ x, y, w: 35, h: 18 });
     navigator.clipboard?.writeText(snippet).catch(() => {});
-    onToast?.(`Copiado: ${snippet}`);
+    onToast?.(diagnostic("copied", snippet));
   };
 
   viewport.addEventListener("pointermove", onMove);
