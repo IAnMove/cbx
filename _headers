@@ -1,0 +1,14 @@
+/leer/*
+  Cache-Control: no-cache, must-revalidate, no-transform
+
+/actualizar/*
+  Cache-Control: no-store
+
+/
+  Cache-Control: no-cache, must-revalidate
+
+/idioma.js
+  Cache-Control: no-cache, must-revalidate
+
+/inicio.i18n.js
+  Cache-Control: no-cache, must-revalidate

@@ -8,21 +8,36 @@
   <!-- Los minijuegos van en marcos sandbox con su propia política, más estricta. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' https: blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'self'" />
   <meta name="theme-color" content="#101011" />
+  <meta name="cbx-version" content="680a5fbdbf1d7958" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="CBX Reader" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./app.webmanifest" />
   <link rel="icon" href="./iconos/192.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./pliegue.svg" />
   <link rel="apple-touch-icon" href="./iconos/180.png" />
   <link rel="stylesheet" href="./styles/main.css" />
   <link rel="stylesheet" href="./styles/stage.css" />
   <link rel="stylesheet" href="./styles/balloons.css" />
   <link rel="stylesheet" href="./styles/choices.css" />
+  <style>
+    #reader-update { flex-wrap: wrap; gap: 6px 12px; }
+    #reader-update .status-banner-actions { margin-inline-start: auto; }
+    #reader-update .btn { min-height: 42px; }
+    .cinema #reader-update, #app:has(#modal-overlay:not(.hidden)) #reader-update { display: none; }
+  </style>
 </head>
 <body>
   <div id="app">
     <nav id="tabbar" class="tabbar" aria-label="Pestañas de cómics"></nav>
+    <aside id="reader-update" class="status-banner info" role="status" hidden>
+      <span></span>
+      <div class="status-banner-actions">
+        <button type="button" class="btn" id="update-later"></button>
+        <button type="button" class="btn primary" id="update-now"></button>
+      </div>
+    </aside>
     <header id="toolbar" class="toolbar hidden"></header>
     <div id="status-banner" class="status-banner hidden" role="alert"></div>
     <main class="workspace">
@@ -37,11 +52,6 @@
   <noscript>El lector necesita JavaScript.</noscript>
   <script type="module" src="./src/web-library.js"></script>
   <script type="module" src="./src/app.js"></script>
-  <script>
-    // En la app Android los archivos ya son locales: no hace falta servicio sin conexión.
-    if ("serviceWorker" in navigator && location.hostname !== "cbx.local") {
-      addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-    }
-  </script>
+  <script type="module" src="./updates.js"></script>
 </body>
 </html>

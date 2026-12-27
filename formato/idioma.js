@@ -71,7 +71,7 @@
     if (temporary) {
       for (const link of document.querySelectorAll("a[href]:not([download])")) {
         const href = link.getAttribute("href");
-        if (!/^(?:\.\.?\/|leer\/|formato\/)($|\?)/.test(href)) continue;
+        if (!/^(?:\.\.?\/|leer\/|formato\/|actualizar\/)($|\?)/.test(href)) continue;
         const [path, query] = href.split("?");
         const params = new URLSearchParams(query);
         params.set("lang", lang);
@@ -98,4 +98,13 @@
     if (event.key === key && supported(event.newValue)) render(supported(event.newValue));
   });
   window.addEventListener("pageshow", () => render(temporary ? lang : stored() || lang));
+
+  // La portada está fuera del alcance del antiguo lector instalado. Adelanta
+  // la actualización para que el primer enlace ya encuentre la copia nueva.
+  if (document.getElementById("update-reader") && "serviceWorker" in navigator) {
+    const reader = new URL("leer/", location.href);
+    navigator.serviceWorker.getRegistration(reader).then(registration => {
+      if (registration?.scope === reader.href && !registration.installing) return registration.update();
+    }).catch(() => {});
+  }
 })();

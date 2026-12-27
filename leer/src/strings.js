@@ -2,6 +2,10 @@ import { getLanguage, languages, supportedLanguage } from "./language.js";
 
 // Columnas en el orden de languages: es, en, fr, de, it, pt, ja, zh.
 export const messages = {
+  updateReady: ["Hay una nueva versión del lector.", "A new reader version is ready.", "Une nouvelle version du lecteur est prête.", "Eine neue Version des Readers ist verfügbar.", "È pronta una nuova versione del lettore.", "Uma nova versão do leitor está disponível.", "リーダーの新しいバージョンが使えます。", "阅读器有新版本可用。"],
+  updateLater: ["Más tarde", "Later", "Plus tard", "Später", "Più tardi", "Mais tarde", "あとで", "稍后"],
+  updateNow: ["Actualizar", "Update", "Mettre à jour", "Aktualisieren", "Aggiorna", "Atualizar", "更新", "更新"],
+  updateDeferred: ["Hay cambios sin guardar. Puedes seguir leyendo.", "Some changes aren’t saved yet. You can keep reading.", "Certains changements ne sont pas enregistrés. Tu peux continuer à lire.", "Einige Änderungen sind noch nicht gespeichert. Du kannst weiterlesen.", "Alcune modifiche non sono salvate. Puoi continuare a leggere.", "Há alterações não salvas. Você pode continuar lendo.", "未保存の変更があります。そのまま読み続けられます。", "还有更改未保存。你可以继续阅读。"],
   theme: ["Aspecto", "Appearance", "Apparence", "Darstellung", "Aspetto", "Aparência", "外観", "外观"],
   graphite: ["Grafito", "Graphite", "Graphite", "Graphit", "Grafite", "Grafite", "グラファイト", "石墨"],
   paper: ["Papel", "Paper", "Papier", "Papier", "Carta", "Papel", "紙", "纸张"],

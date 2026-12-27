@@ -8,8 +8,13 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
+
+/* Un barrido lateral en la viñeta no debe activar también el historial.
+   Al ampliar, se devuelve el desplazamiento del detalle al navegador. */
+.paged-viewport:not(.scroll-mode, .zoomed) { touch-action: pan-y pinch-zoom; }
+[data-magnified] :is(.stage-container, .paged-viewport) { touch-action: manipulation; }
 
 .ambilight-backdrop {
   position: absolute;

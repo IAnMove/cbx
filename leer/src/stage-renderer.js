@@ -267,7 +267,7 @@ export function renderStageView(viewport, tab, appState, callbacks) {
     "touchstart",
     (ev) => {
       touchStartX = ev.touches[0]?.clientX;
-      touchStartY = ev.touches.length === 1 && !ev.target?.closest?.(".choices-bar, .end-comic-bar")
+      touchStartY = ev.touches.length === 1 && !ev.target?.closest?.("[data-magnified], .choices-bar, .end-comic-bar")
         ? ev.touches[0].clientY : null;
     },
     { passive: true }

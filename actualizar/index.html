@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../leer/iconos/192.png">
+  <title>CBX Reader</title>
+  <style>
+    body { margin: 0; background: #101011; color: #f5f4f1; font: 17px/1.5 system-ui,sans-serif; }
+    main { padding: 12vh 24px; max-width: 32rem; margin: auto; }
+    h1 { font-size: 24px; }
+    a { color: #efbd87; text-underline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>CBX Reader</h1>
+    <p role="status">Actualizando el lector…</p>
+    <a href="../leer/">Abrir el lector</a>
+  </main>
+  <!-- Esta página vive fuera de /leer/. No depende del JavaScript que pueda
+       estar devolviendo la versión anterior del servicio sin conexión. -->
+  <script>
+    const target = "680a5fbdbf1d7958";
+    const labels = {
+      es: ["Actualizando el lector…", "No se pudo actualizar. Tu biblioteca sigue intacta.", "Abrir el lector"],
+      en: ["Updating the reader…", "The update failed. Your library is unchanged.", "Open reader"],
+      fr: ["Mise à jour du lecteur…", "La mise à jour a échoué. Ta bibliothèque est intacte.", "Ouvrir le lecteur"],
+      de: ["Reader wird aktualisiert…", "Die Aktualisierung ist fehlgeschlagen. Deine Bibliothek bleibt erhalten.", "Reader öffnen"],
+      it: ["Aggiornamento del lettore…", "Aggiornamento non riuscito. La tua libreria è intatta.", "Apri il lettore"],
+      pt: ["Atualizando o leitor…", "Não foi possível atualizar. Sua biblioteca continua intacta.", "Abrir o leitor"],
+      ja: ["リーダーを更新しています…", "更新できませんでした。ライブラリはそのまま残っています。", "リーダーを開く"],
+      zh: ["正在更新阅读器…", "更新失败。书库未受影响。", "打开阅读器"]
+    };
+    const requested = new URL(location.href).searchParams.get("lang");
+    let stored;
+    try { stored = localStorage.getItem("cbx.language"); } catch {}
+    const lang = [requested, stored, ...(navigator.languages || [navigator.language]), "es"]
+      .map(tag => tag?.toLowerCase().split(/[-_]/)[0]).find(code => Object.prototype.hasOwnProperty.call(labels, code));
+    document.documentElement.lang = lang;
+    const message = document.querySelector("p");
+    const link = document.querySelector("a");
+    if (requested) link.href += "?lang=" + lang;
+    message.textContent = labels[lang][0];
+    link.textContent = labels[lang][2];
+
+    async function install() {
+      if (!target || !("serviceWorker" in navigator)) return;
+      const registration = await navigator.serviceWorker.register("../leer/sw.js", { updateViaCache: "none" });
+      if (!registration.installing) await registration.update();
+      // Aquí navigator.serviceWorker.ready no sirve, ya que el alcance es /leer/.
+      const pending = registration.installing || registration.waiting || registration.active;
+      if (!pending) throw new Error();
+      await new Promise((resolve, reject) => {
+        function check() {
+          if (pending.state === "redundant") reject();
+          if (pending.state !== "activated") return;
+          pending.removeEventListener("statechange", check);
+          const channel = new MessageChannel();
+          channel.port1.onmessage = event => {
+            channel.port1.close();
+            if (event.data === target) resolve();
+            else reject();
+          };
+          pending.postMessage("cbx-version", [channel.port2]);
+        }
+        pending.addEventListener("statechange", check);
+        check();
+      });
+    }
+    const timeout = new Promise((_, reject) => setTimeout(reject, 30000));
+    Promise.race([install(), timeout]).then(() => location.replace(link.href))
+      .catch(() => { message.textContent = labels[lang][1]; });
+  </script>
+</body>
+</html>

@@ -1,5 +1,14 @@
 // El texto en español está en la plantilla. Los títulos entre llaves vienen del catálogo.
 window.cbxMessages = {
+  "refreshReader": {
+    "en": "Update the web reader and keep your library",
+    "fr": "Mettre à jour le lecteur web en gardant ta bibliothèque",
+    "de": "Web-Reader aktualisieren und Bibliothek behalten",
+    "it": "Aggiorna il lettore web e conserva la tua libreria",
+    "pt": "Atualizar o leitor web e manter sua biblioteca",
+    "ja": "ライブラリを残したままウェブリーダーを更新",
+    "zh": "更新网页版阅读器并保留书库"
+  },
   "language": {
     "en": "Language",
     "fr": "Langue",
