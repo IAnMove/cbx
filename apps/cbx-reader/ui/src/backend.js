@@ -163,8 +163,10 @@ export async function saveReadingProgress(
   } catch {
     // Un guardado ilegible se sustituye.
   }
-  if (!force && stored > (progress.revision || 0)) throw new Error(`CONFLICT:${stored}`);
-  const revision = Math.max(stored, progress.revision || 0) + 1;
+  if (!Number.isSafeInteger(stored) || stored < 0) stored = 0;
+  const current = Number.isSafeInteger(progress.revision) ? progress.revision : 0;
+  if (!force && stored > current) throw new Error(`CONFLICT:${stored}`);
+  const revision = Math.max(stored, current) + 1;
   localStorage.setItem(key, JSON.stringify({ ...progress, revision }));
   return revision;
 }

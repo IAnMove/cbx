@@ -59,7 +59,8 @@ def lector(destino):
             if traduccion["locale"] not in idiomas:
                 idiomas.append(traduccion["locale"])
             shutil.copy(t, libros / t.name)
-        catalogo.append(dict(archivo=archivo.name, portada=f"{slug}.jpg", titulo=m["metadata"]["title"], genero=genero,
+        version = hashlib.sha256(archivo.read_bytes()).hexdigest()[:20]
+        catalogo.append(dict(archivo=archivo.name, version=version, portada=f"{slug}.jpg", titulo=m["metadata"]["title"], genero=genero,
                              encuadre=encuadre, resumen=resumen, guia=guia, vista=m["reading"].get("defaultView", "stage"),
                              textos=textos_catalogo(slug), titulos=titulos,
                              idiomas=idiomas, traducciones=traducciones, paginas=len(m.get("pages", []) or m["scenes"])))

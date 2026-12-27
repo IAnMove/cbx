@@ -96,6 +96,7 @@ export function renderPanelInto(container, resolvedPanel, ctx) {
       }
 
       const img = document.createElement("img");
+      if (ctx.playCamera === "view") img.loading = "lazy";
       img.src = assetUrl(tabId, chosenSrc);
       img.alt = layer.id;
       img.draggable = false;

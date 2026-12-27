@@ -9,14 +9,24 @@ const open = new Map(); // tabId -> ComicPackage
 const memory = new Map(); // respaldo si el navegador no permite IndexedDB (modo privado)
 let serial = 0;
 
+// Algunas WebView dejan pendiente la apertura de IndexedDB al volver del
+// segundo plano. En ese caso mantenemos el lector operativo en memoria.
 const db = new Promise((resolve) => {
+  let settled = false;
+  const finish = value => {
+    if (settled) return value?.close();
+    settled = true;
+    clearTimeout(timer);
+    resolve(value);
+  };
+  const timer = setTimeout(() => finish(null), 3000);
   try {
     const rq = indexedDB.open("cbx-library", 1);
     rq.onupgradeneeded = () => rq.result.createObjectStore("books", { keyPath: "path" });
-    rq.onsuccess = () => resolve(rq.result);
-    rq.onerror = rq.onblocked = () => resolve(null);
+    rq.onsuccess = () => finish(rq.result);
+    rq.onerror = rq.onblocked = () => finish(null);
   } catch {
-    resolve(null);
+    finish(null);
   }
 });
 
@@ -26,8 +36,15 @@ async function books(mode, action) {
   return new Promise((resolve, reject) => {
     const tx = d.transaction("books", mode);
     const rq = action(tx.objectStore("books"));
-    tx.oncomplete = () => resolve(rq?.result);
-    tx.onerror = tx.onabort = () => reject(tx.error || new Error(diagnostic("saveFailed")));
+    const timer = setTimeout(() => {
+      try { tx.abort(); } catch { /* La transacción ya terminó. */ }
+      reject(new Error(diagnostic("saveFailed")));
+    }, 5000);
+    tx.oncomplete = () => { clearTimeout(timer); resolve(rq?.result); };
+    tx.onerror = tx.onabort = () => {
+      clearTimeout(timer);
+      reject(tx.error || new Error(diagnostic("saveFailed")));
+    };
   });
 }
 
@@ -35,6 +52,7 @@ async function put(record) {
   try {
     if (await db) {
       await books("readwrite", (s) => s.put(record));
+      memory.delete(record.path);
       navigator.storage?.persist?.().catch(() => {});
       return;
     }
@@ -76,19 +94,46 @@ function pick(extensions) {
   });
 }
 
-async function download(url) {
-  const path = new URL(url, location.href).href;
-  if (new URL(path).protocol !== location.protocol && !path.startsWith("https:")) throw new Error(diagnostic("invalidUrl"));
+// El límite incluye la lectura del cuerpo, no solo las cabeceras.
+async function fetchFile(url, timeout, format = "blob") {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
   try {
-    const res = await fetch(path);
+    const res = await fetch(url, { signal: controller.signal });
     if (!res.ok) throw new Error(diagnostic("httpError", res.status));
-    const blob = await res.blob(), old = await get(path);
-    const record = { ...(old || {}), path, name: decodeURIComponent(path.split("/").pop().split("?")[0]), blob, added: old?.added || Date.now() };
-    await put(record);
-    return record;
+    return await res[format]();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function libraryEntry(path) {
+  const base = new URL("./comics/", location.href);
+  if (!path.startsWith(base.href)) return null;
+  const items = await window.cbxWeb.catalogue();
+  return items.find(item => new URL(item.archivo, base).href === path);
+}
+
+// Primero la copia ya comprobada si el catálogo sigue ofreciendo la misma
+// edición. Una actualización interrumpida nunca sustituye a la última válida.
+async function openRemote(path, saved, entry) {
+  const url = new URL(path);
+  if (url.protocol !== location.protocol && url.protocol !== "https:") throw new Error(diagnostic("invalidUrl"));
+  const current = entry?.version && entry.version === saved?.version;
+  const unavailable = !entry && path.startsWith(new URL("./comics/", location.href).href);
+  let failedLocal = false;
+  if (saved?.blob && (current || unavailable)) {
+    try {
+      return [saved, await ComicPackage.open(saved.blob, saved.name)];
+    } catch { failedLocal = true; }
+  }
+  try {
+    const blob = await fetchFile(path, saved?.blob && !failedLocal ? 5000 : 45000);
+    const name = decodeURIComponent(url.pathname.split("/").pop());
+    const pkg = await ComicPackage.open(blob, name);
+    return [{ ...saved, path, name, blob, version: entry?.version, added: saved?.added || Date.now() }, pkg];
   } catch (err) {
-    const saved = await get(path); // sin conexión
-    if (saved) return saved;
+    if (saved?.blob && !failedLocal) return [saved, await ComicPackage.open(saved.blob, saved.name)];
     throw new Error(diagnostic("downloadFailed", err.message || err));
   }
 }
@@ -114,19 +159,15 @@ function workKeyFor(manifest) {
 
 // Use only the local catalogue for bundled sidecars. Keep the last working
 // translation with its book, so reopening without a connection still works.
-async function bundledLocales(record, pkg) {
+async function bundledLocales(record, pkg, entry) {
   const base = new URL("./comics/", location.href);
   if (!record.path.startsWith(base.href) || pkg.isCbz) return;
-  const items = await window.cbxWeb.catalogue();
-  const entry = items.find(item => new URL(item.archivo, base).href === record.path);
   const files = entry?.traducciones || Object.keys(record.translations || {});
   record.translations ||= {};
   for (const name of files) {
     if (!/^[\w.-]+\.cbxl$/i.test(name)) continue;
     try {
-      const response = await fetch(new URL(name, base));
-      if (!response.ok) throw new Error();
-      const blob = await response.blob();
+      const blob = await fetchFile(new URL(name, base), 5000);
       await pkg.addLocale(blob, name);
       record.translations[name] = blob;
     } catch {
@@ -136,7 +177,39 @@ async function bundledLocales(record, pkg) {
   }
 }
 
+let lastKey;
+try { lastKey = localStorage.getItem("cbx.lastRead"); } catch {}
+let activePath;
+
 window.cbxWeb = {
+  // Si la biblioteca se abrió con un enlace directo, actualizarlo al cambiar
+  // de libro. No publicar nunca en la URL nombres de archivos del dispositivo.
+  setCurrent(tab) {
+    const path = tab?.path || null;
+    if (path === activePath) return;
+    const previous = activePath;
+    activePath = path;
+    if (tab) {
+      lastKey = tab.workKey;
+      try { localStorage.setItem("cbx.lastRead", lastKey); } catch {}
+    }
+    if (location.hostname === "cbx.local") return;
+    const url = new URL(location.href);
+    const base = new URL("./comics/", url).href;
+    if (path?.startsWith(base) && /^[\w.-]+\.cbx$/i.test(path.slice(base.length))) {
+      url.searchParams.set("abrir", "comics/" + path.slice(base.length));
+    } else if (previous !== undefined || !path) {
+      url.searchParams.delete("abrir");
+    }
+    if (previous !== undefined) {
+      for (const k of ["beat", "step", "view", "showAll", "hotspot", "unlock", "inspector", "sketch"]) url.searchParams.delete(k);
+    }
+    if (url.href !== location.href) {
+      try { history.replaceState(history.state, "", url.href.replace("abrir=comics%2F", "abrir=comics/")); }
+      catch { /* Un iframe restringido puede impedir cambiar la URL. */ }
+    }
+  },
+
   extensions: ["cbx", "cbz", "cbxl"],
   importFile,
   pickFile: (filters) => pick(filters?.flatMap((f) => f.extensions) || ["cbx", "cbz", "cbxl"]),
@@ -148,29 +221,33 @@ window.cbxWeb = {
   },
 
   async openTab(path) {
-    let record = await get(path);
-    if (/^https?:/.test(path)) record = await download(path);
-    if (!record?.blob) throw new Error(diagnostic("notOnDevice"));
-    let pkg;
-    try {
-      pkg = await ComicPackage.open(record.blob, record.name);
-    } catch (err) {
-      if (record.pending) await this.remove(path);
-      throw err;
+    const [saved, entry] = await Promise.all([get(path), libraryEntry(path)]);
+    let record = saved, pkg;
+    if (/^https?:/.test(path)) {
+      [record, pkg] = await openRemote(path, saved, entry);
+    } else {
+      if (!record?.blob) throw new Error(diagnostic("notOnDevice"));
+      try {
+        pkg = await ComicPackage.open(record.blob, record.name);
+      } catch (err) {
+        if (record.pending) await this.remove(path);
+        throw err;
+      }
     }
-    await bundledLocales(record, pkg);
+    await bundledLocales(record, pkg, entry);
     const m = pkg.manifest, workKey = workKeyFor(m), tabId = `web${++serial}`;
     open.set(tabId, pkg);
     delete record.pending;
     record.titles = Object.fromEntries([...pkg.packs].map(([lang, pack]) => [lang, pack.metadata?.title]));
-    Object.assign(record, { title: m.metadata.title, comicId: m.id, workKey, opened: Date.now() });
+    Object.assign(record, { title: m.metadata.title, comicId: m.id, workKey, opened: Date.now(),
+      totalBeats: pkg.timeline.beats.length });
     const cover = pkg.blobs.get(m.metadata.coverAsset || pkg.timeline.pages[0].panels[0]?.panel.layers[0]?.src);
     if (cover && cover.size < 4e6) record.cover = cover;
     await put(record);
-    const saved = progress(workKey);
+    const savedProgress = progress(workKey);
     return structuredClone({
       tabId, path, workKey, isLiveDir: false, isLegacyCbz: pkg.isCbz, manifest: m, timeline: pkg.timeline,
-      locales: pkg.locales, savedProgress: saved, progressRevision: saved?.revision || 0,
+      locales: pkg.locales, savedProgress, progressRevision: savedProgress?.revision || 0,
     });
   },
 
@@ -193,10 +270,10 @@ window.cbxWeb = {
 
   async recents() {
     const stored = (await books("readonly", (s) => s.getAll()).catch(() => [])) || [];
-    return [...stored, ...memory.values()]
+    return [...stored.filter(r => !memory.has(r.path)), ...memory.values()]
       .filter((r) => r.workKey)
-      .sort((a, b) => (b.opened || 0) - (a.opened || 0))
-      .map((r) => ({ title: r.title, titles: r.titles, path: r.path, comicId: r.comicId, workKey: r.workKey, cover: r.cover || null, progress: progress(r.workKey) }));
+      .sort((a, b) => Number(b.workKey === lastKey) - Number(a.workKey === lastKey) || (b.opened || 0) - (a.opened || 0))
+      .map((r) => ({ title: r.title, titles: r.titles, totalBeats: r.totalBeats, path: r.path, comicId: r.comicId, workKey: r.workKey, cover: r.cover || null, progress: progress(r.workKey) }));
   },
   async remove(path) {
     memory.delete(path);
@@ -204,8 +281,8 @@ window.cbxWeb = {
   },
   async catalogue() {
     try {
-      const res = await fetch("./comics/catalogo.json");
-      return res.ok ? await res.json() : [];
+      const items = await fetchFile("./comics/catalogo.json", 2500, "json");
+      return Array.isArray(items) ? items : [];
     } catch {
       return [];
     }

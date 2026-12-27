@@ -81,6 +81,9 @@ test("guardar en web no pisa un avance más reciente", async () => {
   await assert.rejects(save({ revision: 1, beatIndex: 1 }), /CONFLICT:2/);
   assert.equal(JSON.parse(mem.get("cbx_progress_w")).beatIndex, 7);
   assert.equal(await save({ revision: 1, beatIndex: 1 }, true), 3);
+  mem.set("cbx_progress_w", JSON.stringify({ revision: "?", beatIndex: 4 }));
+  assert.equal(await save({ revision: "?", beatIndex: 5 }), 1);
+  assert.equal(JSON.parse(mem.get("cbx_progress_w")).revision, 1);
   delete globalThis.localStorage;
 });
 

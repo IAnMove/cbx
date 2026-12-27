@@ -34,6 +34,7 @@ import {
   planAdvance,
   planStepBack,
   resetTemporarySessionState,
+  restoreReadingPosition,
   resolveBeatIndexByIdOrClamp,
   visiblePanelsInBeat,
   visiblePanelsInPage,
@@ -475,7 +476,20 @@ async function handlePendingCbxlOpen(cbxlPath) {
   });
 }
 
-async function openPathAsTab(path) {
+// Comparte la apertura hasta que la pestaña esté lista. Dos toques rápidos
+// en una portada no deben descargar dos copias ni competir al guardar.
+const opening = new Map();
+let requestedPath = null;
+function openPathAsTab(path) {
+  if (!isCbxlPath(path)) requestedPath = path;
+  if (!opening.has(path)) {
+    const task = loadPathAsTab(path).finally(() => opening.delete(path));
+    opening.set(path, task);
+  }
+  return opening.get(path);
+}
+
+async function loadPathAsTab(path) {
   if (isCbxlPath(path)) {
     await handlePendingCbxlOpen(path);
     return;
@@ -483,15 +497,13 @@ async function openPathAsTab(path) {
   // Un cómic ya abierto se recupera: dos pestañas de la misma obra chocan al guardar.
   const already = store.state.tabs.find((t) => t.path === path);
   if (already) {
-    store.state.activeTabId = already.tabId;
-    store.state.openPopover = null;
-    syncAudio(already);
-    renderAll();
+    activateTab(already);
     return;
   }
+  let dto;
   try {
-    const dto = await openComicTab(path);
-    const saved = dto.savedProgress;
+    dto = await openComicTab(path);
+    const { saved, beatIndex, pageIndex, narrativeState, currentStep } = restoreReadingPosition(dto);
     const fallbackLocalePack = await loadTabLocale(
       dto.tabId, dto.manifest.reading.defaultLocale
     ).catch(() => ({ strings: {} }));
@@ -501,21 +513,17 @@ async function openPathAsTab(path) {
     const defaultView = saved?.viewMode ||
       (window.innerWidth < 768 && preferredView !== "scroll" ? "stage" : preferredView);
 
-    const restoredBeatIndex = resolveBeatIndexByIdOrClamp(
-      dto.timeline,
-      saved?.beatId,
-      saved?.beatIndex ?? 0
-    );
-    const restoredPageIndex =
-      dto.timeline.beats[restoredBeatIndex]?.pageIndex ??
-      Math.min(saved?.pageIndex ?? 0, Math.max(0, dto.timeline.pages.length - 1));
-
+    // La última portada pulsada gana aunque otra descarga termine después.
+    if (window.cbxWeb && requestedPath !== path) {
+      await closeComicTab(dto.tabId);
+      return;
+    }
     const popupState = new Map(Object.entries(saved?.popupState || {}));
-    const visited = new Set([restoredBeatIndex]);
+    const visited = new Set([beatIndex]);
     for (const h of saved?.history || []) {
       if (typeof h.beatIndex === "number") visited.add(h.beatIndex);
     }
-    for (let i = 0; i <= restoredBeatIndex; i++) {
+    for (let i = 0; i <= beatIndex; i++) {
       if (!saved?.history?.length) visited.add(i);
     }
 
@@ -530,9 +538,9 @@ async function openPathAsTab(path) {
       locales: dto.locales,
       validation: dto.validation || null,
       viewMode: defaultView,
-      beatIndex: restoredBeatIndex,
-      pageIndex: restoredPageIndex,
-      currentStep: saved?.currentStep ?? 0,
+      beatIndex,
+      pageIndex,
+      currentStep,
       revealedHotspotIds: new Set(saved?.revealedHotspots || []),
       revealedBalloonIds: new Set(saved?.revealedBalloons || []),
       popupState,
@@ -545,21 +553,20 @@ async function openPathAsTab(path) {
       secondaryLocale: null,
       secondaryLocaleExplicit: true,
       fallbackLocalePack,
-      narrativeState: {
-        ...(dto.manifest.initialState || {}),
-        ...(saved?.narrativeState || {}),
-      },
+      narrativeState,
       sessionEpoch: 1,
       tempSessionBackup: null,
       tempSessionKind: null,
       inspectorSandboxActive: false,
       exploringMode: false,
       bookmarks: saved?.bookmarks || [],
-      progressRevision: dto.progressRevision ?? saved?.revision ?? 0,
+      progressRevision: Number.isSafeInteger(dto.progressRevision) && dto.progressRevision >= 0
+        ? dto.progressRevision : saved?.revision ?? 0,
       saveChain: Promise.resolve(),
       saveError: null,
     };
 
+    leaveCurrentTab();
     store.state.tabs.push(tab);
     store.state.activeTabId = tab.tabId;
     store.state.openPopover = null;
@@ -633,6 +640,17 @@ async function openPathAsTab(path) {
 
     showToast(tab.localePack?.metadata?.title || tab.manifest.metadata.title);
   } catch (err) {
+    if (dto) {
+      store.state.tabs = store.state.tabs.filter(t => t.tabId !== dto.tabId);
+      if (store.state.activeTabId === dto.tabId) store.state.activeTabId = null;
+      removeTabCustomFonts(dto.tabId);
+      audio.stopTab(dto.tabId);
+      await closeComicTab(dto.tabId).catch(() => {});
+    }
+    if (window.cbxWeb && requestedPath !== path) return;
+    if (!store.getActiveTab()) {
+      store.state.recents = await listRecentComics().catch(() => store.state.recents);
+    }
     renderAll();
     showStatusBanner(t("openError") + " " + err, { kind: "error" });
   }
@@ -674,7 +692,8 @@ async function switchLocale(source, code, persist = true) {
     tab.fallbackLocalePack = fallback;
     Object.assign(tab, active);
     syncTabCustomFonts(tab);
-    persistTabProgress(tab);
+    // El idioma ya está guardado en el lector. Escribir todas las partidas
+    // aquí provocaría conflictos al cambiarlo desde otra ventana.
   }
   renderAll();
   if (source && source.locale !== code) showToast(t("missingLang"));
@@ -834,7 +853,7 @@ function advance(tab) {
       pageIndex: plan.pageIndex,
     });
   } else if (plan.action === "goto_beat") {
-    navigateToBeat(tab, plan.beatIndex, 0, { pushHistory: true, executeActions: true });
+    navigateToBeat(tab, plan.beatIndex, 0, { pushHistory: tab.viewMode !== "scroll", executeActions: true });
   } else if (plan.action === "end_of_comic") {
     showToast(t("end"));
   }
@@ -897,20 +916,42 @@ function restartComic(tab) {
   showToast(temporary ? t("explore") : t("restart"));
 }
 
+function leaveCurrentTab() {
+  const tab = store.getActiveTab();
+  if (!tab) return;
+  elViewport.querySelector(".scroll-mode")?.flushPosition?.();
+  if (store.state.cinema) toggleCinema(false);
+  if (tab.tempSessionBackup) exitTemporarySession(tab);
+  closeModal();
+  store.state.inspectorOpen = false;
+  hideStatusBanner();
+}
+
+function activateTab(tab) {
+  requestedPath = tab.path;
+  if (tab !== store.getActiveTab()) leaveCurrentTab();
+  store.state.activeTabId = tab.tabId;
+  store.state.openPopover = null;
+  syncAudio(tab);
+  renderAll();
+  if (tab.collisionPending) tab.askCollision?.();
+}
+
 async function goHome() {
   const tab = store.getActiveTab();
-  elViewport.querySelector(".scroll-mode")?.flushPosition?.();
+  requestedPath = null;
+  leaveCurrentTab();
   await tab?.saveChain;
+  if (requestedPath !== null || tab !== store.getActiveTab()) return;
   if (window.cbxDemo && tab?.saveError &&
       !window.confirm(t("unsaved"))) return;
   if (window.cbxDemo) return window.cbxDemo.home();
-  if (store.state.cinema) toggleCinema(false);
   store.state.activeTabId = null;
   store.state.openPopover = null;
   audio.stopAll();
   hideStatusBanner();
   store.state.recents = await listRecentComics().catch(() => store.state.recents);
-  renderAll();
+  if (!store.getActiveTab()) renderAll();
 }
 
 function renderTabbar() {
@@ -931,17 +972,12 @@ function renderTabbar() {
       <span class="tab-badge${tab.isLiveDir ? " live" : ""}">${tab.isLiveDir ? "LIVE" : tab.isLegacyCbz ? "CBZ" : "CBX"}</span>
       <button type="button" class="tab-close" title="${t("closeTab")}">×</button>
     `;
-    item.addEventListener("click", () => {
-      store.state.activeTabId = tab.tabId;
-      if (store.state.inspectorOpen && !tab.exploringMode && !tab.inspectorSandboxActive) {
-        enterTemporarySession(tab, "inspector");
-      }
-      syncAudio(tab);
-      renderAll();
-    });
+    item.addEventListener("click", () => activateTab(tab));
     item.querySelector(".tab-close").addEventListener("click", async (ev) => {
       ev.stopPropagation();
       if (window.cbxDemo) return goHome();
+      if (store.getActiveTab() === tab) leaveCurrentTab();
+      await tab.saveChain;
       audio.stopTab(tab.tabId);
       removeTabCustomFonts(tab.tabId);
       await closeComicTab(tab.tabId);
@@ -1033,7 +1069,9 @@ function renderToolbar() {
       ${
         pendingSteps
           ? `<button type="button" class="btn primary" id="btn-next-step"><span class="wide-only">${t("progress", t("nextDialogue"), tab.currentStep + 1, maxStep)}</span><span class="narrow-only">${t("next")} 💬</span></button>`
-          : stage && next.action === "goto_beat"
+          : tab.viewMode === "scroll" && next.action === "blocked_by_choice"
+            ? `<button type="button" class="btn primary" id="btn-next-step">${t("choice")} ↓</button>`
+          : next.action === "goto_beat"
             ? `<button type="button" class="btn primary" id="btn-next-step"><span class="wide-only">${t("nextPanel")}</span><span class="narrow-only">${t("next")}</span> →</button>`
           : pageTurnAvailable
             ? `<button type="button" class="btn primary" id="btn-next-page"><span class="wide-only">${t("nextPage")}</span><span class="narrow-only">${t("page")}</span> ${rtl ? "←" : "→"}</button>`
@@ -1398,6 +1436,7 @@ function renderTimelineStrip() {
     const mark = bookmarkedSet.has(idx) ? " 🔖" : "";
     chip.textContent = `${idx + 1}. ${visited ? label : `${t("step")} ${idx + 1}`}${mark}`;
     chip.addEventListener("click", () => {
+      if (!visiblePanelsInBeat(beat, tab.narrativeState).length) return;
       if (visited) {
         navigateToBeat(tab, idx, 0, { pushHistory: true, executeActions: false });
       } else {
@@ -1468,9 +1507,9 @@ function renderHomeScreen() {
     }</div>`;
   } else {
     for (const r of store.state.recents) {
-      const total = r.progress?.totalBeats || 1;
+      const total = r.progress?.totalBeats || r.totalBeats || 1;
       const cur = (r.progress?.beatIndex ?? 0) + 1;
-      const pct = Math.min(100, Math.round((cur / total) * 100));
+      const pct = r.progress ? Math.min(100, Math.round((cur / total) * 100)) : 0;
       const card = document.createElement("div");
       card.className = "recent-card";
       card.tabIndex = 0;
@@ -1578,6 +1617,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
   const layerId = focused?.closest("[data-layer-id]")?.dataset.layerId;
   cleanupViewport();
   cleanupInspectorCoords();
+  cleanupViewport = cleanupInspectorCoords = () => {};
 
   const tab = store.getActiveTab();
   if (playingSheet && (playingSheet.tab !== tab || playingSheet.viewMode !== tab.viewMode ||
@@ -1588,6 +1628,13 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
     return;
   }
 
+  // Una pista puede desbloquear o retirar viñetas del recorrido.
+  const refreshStory = () => {
+    syncAudio(tab);
+    renderToolbar();
+    renderTimelineStrip();
+    renderViewportAndInspector({ animateBeat: false });
+  };
   const capturedEpoch = tab.sessionEpoch;
   const callbacks = {
     animateBeat,
@@ -1645,8 +1692,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
             tab.narrativeState[k] = v;
             recordRevealedBalloonsForBeat(tab);
             persistTabProgress(tab);
-            syncAudio(tab);
-            renderViewportAndInspector({ animateBeat: false });
+            refreshStory();
           },
           onPlaySfx: (src, vol) => {
             if (tab.sessionEpoch !== modalEpoch) return;
@@ -1695,9 +1741,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
         navigateToTargetId(tab, hs.goto);
         return;
       }
-      syncAudio(tab);
-      renderToolbar();
-      renderViewportAndInspector({ animateBeat: false });
+      refreshStory();
     },
     onPlaySfx: (src, vol) => {
       if (tab.sessionEpoch !== capturedEpoch) return;
@@ -1709,8 +1753,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
       if (applyActions(acts, tab.narrativeState)) {
         recordRevealedBalloonsForBeat(tab);
         persistTabProgress(tab);
-        syncAudio(tab);
-        renderViewportAndInspector({ animateBeat: false });
+        refreshStory();
       }
     },
     onSetState: (key, val) => {
@@ -1718,8 +1761,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
       tab.narrativeState[key] = val;
       recordRevealedBalloonsForBeat(tab);
       persistTabProgress(tab);
-      syncAudio(tab);
-      renderViewportAndInspector({ animateBeat: false });
+      refreshStory();
     },
     onPopupStateChange: (layerId, val) => {
       if (tab.sessionEpoch !== capturedEpoch) return;
@@ -1864,6 +1906,7 @@ function renderAll({ animateBeat = false } = {}) {
   elViewport.lang = store.getActiveTab()?.locale || getLanguage();
   elTabbar.setAttribute("aria-label", t("tabs"));
   const active = store.getActiveTab();
+  window.cbxWeb?.setCurrent(active);
   document.title = active ? (active.localePack?.metadata?.title || active.manifest.metadata.title) + " · CBX" : "CBX Reader";
   document.documentElement.classList.toggle("cinema", Boolean(store.state.cinema && store.getActiveTab()));
   document.documentElement.classList.toggle("reduced-motion", store.state.reducedMotion);
@@ -2068,11 +2111,18 @@ onHotReload(async (payload) => {
 
 async function boot() {
   audio.output = await getAudioOutput().catch(() => "silent");
-  store.state.recents = await listRecentComics().catch(() => []);
   const startup = await getStartupFiles().catch(() => []);
   if (startup.length > 0) {
+    if (window.cbxWeb) {
+      // Un primer acceso con mala cobertura debe permitir volver a la biblioteca.
+      showStatusBanner(t("opening") + "…", {
+        kind: "info", actions: [{ label: t("home"), onClick: goHome }],
+      });
+      renderTabbar();
+    } else showToast(t("opening") + "…");
     for (const p of startup) {
       await openPathAsTab(p);
+      if (window.cbxWeb && requestedPath !== p) return;
     }
     const params = new URLSearchParams(window.location.search);
     const tab = store.getActiveTab();
@@ -2095,14 +2145,15 @@ async function boot() {
       if (params.get("beat") !== null) {
         const bIdx = Number(params.get("beat"));
         const st = Number(params.get("step") || 0);
-        if (Number.isFinite(bIdx)) {
-          navigateToBeat(tab, bIdx, st, { pushHistory: false, executeActions: false });
+        if (Number.isInteger(bIdx) && visiblePanelsInBeat(tab.timeline.beats[bIdx], tab.narrativeState).length) {
+          navigateToBeat(tab, bIdx, Number.isInteger(st) && st >= 0 ? st : 0, { pushHistory: false, executeActions: false });
         }
-      } else {
+      } else if (["view", "sketch", "showAll", "inspector", "hotspot", "unlock"].some(k => params.has(k))) {
         renderAll();
       }
     }
   } else {
+    store.state.recents = await listRecentComics().catch(() => []);
     renderAll();
   }
   // E1 guarantee: if all startup opens failed, ensure Biblioteca is visible
