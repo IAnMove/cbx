@@ -24,9 +24,12 @@ def lector(destino):
         shutil.copytree(UI / sub, destino / sub)
     for f in ("index.html", "app.webmanifest"):
         shutil.copy(WEB / f, destino / f)
+    for f in ("pliegue.svg", "pliegue-entero.svg"):
+        shutil.copy(UI / f, destino / f)
     (destino / "iconos").mkdir()
+    icono = (WEB / "icono.svg").read_text().replace("<!-- PLIEGUE -->", (UI / "pliegue.svg").read_text())
     for n in (180, 192, 512):
-        subprocess.run(["rsvg-convert", "-w", str(n), WEB / "icono.svg", "-o", destino / f"iconos/{n}.png"], check=True)
+        subprocess.run(["rsvg-convert", "-w", str(n), "-o", destino / f"iconos/{n}.png"], input=icono.encode(), check=True)
     libros = destino / "comics"
     libros.mkdir()
     catalogo = []

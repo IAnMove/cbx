@@ -83,6 +83,7 @@ def main():
                         '<script type="application/json" id="coleccion">' + safe_json(books)
                         + '</script><script type="application/json" id="laminas">' + safe_json(shared)
                         + '</script><script type="module">' + (DESIGN / "portada.js").read_text() + '</script>')
+    html = html.replace("./pliegue.svg", "data:image/svg+xml;base64," + b64((UI / "pliegue.svg").read_bytes()))
     out = DIST / "demos.html"
     out.write_text(html)
     print(f"{out} · {len(books)} historias · {out.stat().st_size/1048576:.1f} MiB")

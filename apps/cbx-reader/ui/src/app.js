@@ -52,7 +52,10 @@ import { createWidgetLayerElement } from "./widget-bridge.js";
 import { LANGUAGE_KEY, catalogEntry, getLanguage, initLanguage, languages, localeForBook, setLanguage, supportedLanguage } from "./language.js";
 import { t } from "./strings.js";
 
+import { bindAppearance, icon, initAppearance, palettes } from "./appearance.js";
+
 initLanguage();
+initAppearance();
 const store = createStore();
 store.state.reducedMotion =
   typeof window !== "undefined" &&
@@ -959,7 +962,7 @@ function renderTabbar() {
   const homeTab = document.createElement("button");
   homeTab.type = "button";
   homeTab.className = `tab-item${store.state.activeTabId === null ? " active" : ""}`;
-  homeTab.textContent = window.cbxDemo ? "← " + t("demos") : "🏠 " + t("home");
+  homeTab.innerHTML = icon("library") + (window.cbxDemo ? t("demos") : t("home"));
   homeTab.addEventListener("click", () => goHome());
   elTabbar.appendChild(homeTab);
 
@@ -970,8 +973,18 @@ function renderTabbar() {
     item.innerHTML = `
       <span>${escapeHtml(title)}</span>
       <span class="tab-badge${tab.isLiveDir ? " live" : ""}">${tab.isLiveDir ? "LIVE" : tab.isLegacyCbz ? "CBZ" : "CBX"}</span>
-      <button type="button" class="tab-close" title="${t("closeTab")}">×</button>
+      <button type="button" class="tab-close" aria-label="${t("closeTab")}" title="${t("closeTab")}">×</button>
     `;
+    const tabName = item.firstElementChild;
+    tabName.tabIndex = 0;
+    tabName.setAttribute("role", "button");
+    tabName.title = title;
+    tabName.addEventListener("keydown", ev => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        activateTab(tab);
+      }
+    });
     item.addEventListener("click", () => activateTab(tab));
     item.querySelector(".tab-close").addEventListener("click", async (ev) => {
       ev.stopPropagation();
@@ -1056,40 +1069,40 @@ function renderToolbar() {
   const pageTurnAvailable = next.action === "goto_page";
   const rtl = !stage && tab.manifest.reading?.direction === "rtl";
 
+  const audioLabel = t(store.state.audio.muted ? "mute" : audio.output === "effects" ? "basic" : audio.output === "silent" ? "silent" : "audio");
+  const nextButton = (id, name, glyph) => `<button type="button" class="btn primary" id="${id}" aria-label="${name}" title="${name}"><span>${t("next")}</span>${icon(glyph)}</button>`;
   elToolbar.innerHTML = `
     <div class="toolbar-group">
-      <button type="button" class="btn narrow-only" id="btn-home" aria-label="${window.cbxDemo ? t("demos") : t("home")}">⌂</button>
-      ${!stage && pageCount === 1 ? "" : `<button type="button" class="btn" id="btn-back" title="${t("back")}" aria-label="${t("back")}">${rtl ? "→" : "←"}<span class="wide-only"> ${t("back")}</span></button>`}
-      <span class="toolbar-title"><span>${escapeHtml(sceneTitle)}</span><span class="wide-only"> · </span><small>${progress}</small></span>
+      <button type="button" class="btn narrow-only" id="btn-home" aria-label="${window.cbxDemo ? t("demos") : t("home")}">${icon("library")}</button>
+      ${!stage && pageCount === 1 ? "" : `<button type="button" class="btn" id="btn-back" title="${t("back")}" aria-label="${t("back")}">${icon(rtl ? "next" : "back")}<span class="action-label">${t("back")}</span></button>`}
+      <span class="toolbar-title"><span>${escapeHtml(sceneTitle)}</span><small>${progress}</small></span>
       ${
         tab.exploringMode
-          ? `<button type="button" class="btn primary" id="btn-exit-explore" aria-label="${t("myStory")}">↩<span class="wide-only"> ${t("myStory")}</span></button>`
+          ? `<button type="button" class="btn primary" id="btn-exit-explore" aria-label="${t("myStory")}">${icon("restore")}<span class="action-label">${t("myStory")}</span></button>`
           : ""
       }
       ${
         pendingSteps
-          ? `<button type="button" class="btn primary" id="btn-next-step"><span class="wide-only">${t("progress", t("nextDialogue"), tab.currentStep + 1, maxStep)}</span><span class="narrow-only">${t("next")} 💬</span></button>`
+          ? nextButton("btn-next-step", t("progress", t("nextDialogue"), tab.currentStep + 1, maxStep), "dialogue")
           : tab.viewMode === "scroll" && next.action === "blocked_by_choice"
-            ? `<button type="button" class="btn primary" id="btn-next-step">${t("choice")} ↓</button>`
+            ? `<button type="button" class="btn primary" id="btn-next-step" aria-label="${t("choice")}"><span>${t("choice")}</span>${icon("down")}</button>`
           : next.action === "goto_beat"
-            ? `<button type="button" class="btn primary" id="btn-next-step"><span class="wide-only">${t("nextPanel")}</span><span class="narrow-only">${t("next")}</span> →</button>`
+            ? nextButton("btn-next-step", t("nextPanel"), "next")
           : pageTurnAvailable
-            ? `<button type="button" class="btn primary" id="btn-next-page"><span class="wide-only">${t("nextPage")}</span><span class="narrow-only">${t("page")}</span> ${rtl ? "←" : "→"}</button>`
+            ? nextButton("btn-next-page", t("nextPage"), rtl ? "back" : "next")
             : ""
       }
-      ${singleSheet ? `<button type="button" class="btn" id="btn-sheet-view">${stage ? t("sheet") : t("panels")}</button>` : ""}
+      ${singleSheet ? `<button type="button" class="btn" id="btn-sheet-view" title="${stage ? t("sheet") : t("panels")}" aria-label="${stage ? t("sheet") : t("panels")}">${icon(stage ? "book" : "layers")}<span class="action-label">${stage ? t("sheet") : t("panels")}</span></button>` : ""}
     </div>
     <div class="toolbar-group toolbar-tools">
-      <button type="button" class="btn ${store.state.cinema ? "active" : "wide-only"}" id="btn-cine" aria-label="${t(store.state.cinema ? "pause" : "cine")}" aria-pressed="${Boolean(store.state.cinema)}" title="${t("auto")}">${store.state.cinema ? `⏸<span class="wide-only"> ${t("pause")}</span>` : "▶ " + t("cine")}</button>
+      <button type="button" class="btn ${store.state.cinema ? "active" : "wide-only"}" id="btn-cine" aria-label="${t(store.state.cinema ? "pause" : "cine")}" aria-pressed="${Boolean(store.state.cinema)}" title="${t("auto")}">${icon(store.state.cinema ? "pause" : "play")}<span class="action-label">${t(store.state.cinema ? "pause" : "cine")}</span></button>
       <select class="select wide-only" id="sel-locale"></select>
-      <button type="button" class="btn wide-only ${store.state.audio.activeTrackIds.length && !store.state.audio.muted ? "active" : ""}" id="btn-audio">
-        ${store.state.audio.muted ? t("mute") : audio.output === "effects" ? t("basic") : audio.output === "silent" ? t("silent") : t("audio")}
+      <button type="button" class="btn wide-only ${store.state.audio.activeTrackIds.length && !store.state.audio.muted ? "active" : ""}" id="btn-audio" title="${audioLabel}" aria-label="${audioLabel}">
+        ${icon(store.state.audio.muted || audio.output === "silent" ? "mute" : "sound")}
       </button>
-      <button type="button" class="btn wide-only ${store.state.showAllDialogues ? "active" : ""}" id="btn-show-all" title="${t("allLines")}">
-        💬 ${t("allLines")}
-      </button>
-      <button type="button" class="btn wide-only ${store.state.openPopover === "search" ? "active" : ""}" id="btn-search" title="${t("searchLines")} (Ctrl+F)">🔍</button>
-      <button type="button" class="btn ${store.state.openPopover === "more" ? "active" : ""}" id="btn-more">${t("more")} ▾</button>
+      <button type="button" class="btn wide-only ${store.state.showAllDialogues ? "active" : ""}" id="btn-show-all" title="${t("allLines")}" aria-label="${t("allLines")}" aria-pressed="${Boolean(store.state.showAllDialogues)}">${icon("dialogue")}</button>
+      <button type="button" class="btn wide-only" id="btn-search" title="${t("searchLines")} (Ctrl+F)" aria-label="${t("search")}">${icon("search")}</button>
+      <button type="button" class="btn" id="btn-more" aria-label="${t("more")}" title="${t("options")}">${icon("more")}<span class="action-label">${t("more")}</span></button>
     </div>
   `;
 
@@ -1129,6 +1142,12 @@ function renderToolbar() {
 function renderPopover() {
   const tab = store.getActiveTab();
   const kind = store.state.openPopover;
+  for (const [id, value] of [["btn-more","more"], ["btn-search","search"], ["btn-audio","audio"]]) {
+    const button = elToolbar.querySelector("#" + id);
+    if (!button) continue;
+    button.setAttribute("aria-expanded", String(kind === value));
+    button.classList.toggle("open", kind === value);
+  }
   if (!tab || !kind) {
     elPopover.classList.add("hidden");
     return;
@@ -1146,12 +1165,15 @@ function renderPopover() {
         <select class="select" id="sel-main-locale"></select>
       </label>
       <div class="narrow-only narrow-tools">
-        <button type="button" class="btn ${store.state.cinema ? "active" : ""}" id="btn-cine-narrow">${store.state.cinema ? "⏸ " + t("pause") : "▶ " + t("cine")}</button>
-        <button type="button" class="btn" data-open="audio">🔊 ${t("audio")}</button>
-        <button type="button" class="btn" data-open="search">🔍 ${t("search")}</button>
-        <button type="button" class="btn ${store.state.showAllDialogues ? "active" : ""}" id="btn-all-narrow">💬 ${t("allLines")}</button>
+        <button type="button" class="btn ${store.state.cinema ? "active" : ""}" id="btn-cine-narrow">${icon(store.state.cinema ? "pause" : "play")} ${t(store.state.cinema ? "pause" : "cine")}</button>
+        <button type="button" class="btn" data-open="audio">${icon("sound")} ${t("audio")}</button>
+        <button type="button" class="btn" data-open="search">${icon("search")} ${t("search")}</button>
+        <button type="button" class="btn ${store.state.showAllDialogues ? "active" : ""}" id="btn-all-narrow">${icon("dialogue")} ${t("allLines")}</button>
       </div>
-      <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">${t("view")}</div>
+      <div class="setting-title">${t("theme")}</div>
+      ${palettes()}
+      <label class="slider-row ambient-option"><input type="checkbox" id="chk-ambient"> ${t("ambientLight")}</label>
+      <div class="setting-title">${t("view")}</div>
       <div class="segmented" style="margin-bottom:10px;width:100%;justify-content:space-between;">
         <button type="button" class="btn ${tab.viewMode === "stage" ? "active" : ""}" data-view="stage">${t("stage")}</button>
         <button type="button" class="btn ${tab.viewMode === "paged" ? "active" : ""}" data-view="paged">${t("page")}</button>
@@ -1163,27 +1185,28 @@ function renderPopover() {
           ? `<div class="slider-row"><span>${t("zoomView")}</span><button type="button" class="btn" id="btn-zoom-out">−</button><button type="button" class="btn" id="btn-zoom-in">+</button></div>`
           : ""
       }
-      <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+      <div class="option-list">
         ${
           canPickFiles()
-            ? `<button type="button" class="btn" id="btn-add-cbxl">🌍 ${t("addLang")} (.cbxl)</button>`
+            ? `<button type="button" class="btn" id="btn-add-cbxl">${icon("globe")} ${t("addLang")} (.cbxl)</button>`
             : ""
         }
-        <button type="button" class="btn ${isBookmarked ? "active" : ""}" id="btn-bookmark">🔖 ${isBookmarked ? t("removeMark") : t("addMark") + " (Ctrl+D)"}</button>
-        <button type="button" class="btn ${store.state.artLayerMode !== "final" ? "active" : ""}" id="btn-dc" ${modes.length < 2 ? "disabled" : ""}>✏️ ${t(nextMode)}</button>
+        <button type="button" class="btn ${isBookmarked ? "active" : ""}" id="btn-bookmark">${icon("bookmark")} ${isBookmarked ? t("removeMark") : t("addMark")}</button>
+        <button type="button" class="btn ${store.state.artLayerMode !== "final" ? "active" : ""}" id="btn-dc" ${modes.length < 2 ? "hidden disabled" : ""}>${icon("layers")} ${t(nextMode)}</button>
         <label class="slider-row" style="margin:4px 0;"><input type="checkbox" id="chk-reduced" ${store.state.reducedMotion ? "checked" : ""}> ${t("reduced")}</label>
         ${
           isTauriEnv()
-            ? `<button type="button" class="btn" id="btn-open-export">🖨️ ${t("export")} PDF / CBZ</button>`
-            : `<div style="font-size:11px;color:#64748b;">${t("desktop")}</div>`
+            ? `<button type="button" class="btn" id="btn-open-export">${icon("export")} ${t("export")} PDF / CBZ</button>`
+            : `<div style="font-size:11px;color:var(--muted);">${t("desktop")}</div>`
         }
-        <button type="button" class="btn ${store.state.inspectorOpen ? "active" : ""}" id="btn-inspector">🛠️ ${t("tools")} (F12)</button>
+        <button type="button" class="btn ${store.state.inspectorOpen ? "active" : ""}" id="btn-inspector">${icon("tools")} ${t("tools")}</button>
       </div>
     `;
     elPopover.querySelector("#pop-close").addEventListener("click", () => {
       store.state.openPopover = null;
       renderPopover();
     });
+    bindAppearance(elPopover);
     languageMenu(elPopover.querySelector("#sel-main-locale"), tab);
     elPopover.querySelectorAll("[data-open]").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -1258,7 +1281,7 @@ function renderPopover() {
     });
   } else if (kind === "audio") {
     elPopover.innerHTML = `
-      <h3>${t("audio")} <button type="button" class="tab-close" id="pop-close">×</button></h3>
+      <h3>${t("audio")} <button type="button" class="tab-close" id="pop-close" aria-label="${t("close")}">×</button></h3>
       ${audio.output === "effects" ? `<p>${t("linux")}</p>` : ""}
       ${audio.output === "silent" ? `<p>${t("noAudio")}</p>` : ""}
       <div class="slider-row"><span>${t("master")}</span><input type="range" id="vol-master" min="0" max="1" step="0.05" value="${store.state.audio.master}"></div>
@@ -1292,7 +1315,7 @@ function renderPopover() {
     });
   } else if (kind === "search") {
     elPopover.innerHTML = `
-      <h3>${t("searchLines")} (Ctrl+F) <button type="button" class="tab-close" id="pop-close">×</button></h3>
+      <h3>${t("searchLines")} (Ctrl+F) <button type="button" class="tab-close" id="pop-close" aria-label="${t("close")}">×</button></h3>
       <input type="text" class="search-input" id="search-box" placeholder="${t("query")}" value="${escapeHtml(store.state.searchQuery)}" />
       <div class="segmented" style="margin-bottom:8px;width:100%;">
         <button type="button" class="btn ${store.state.searchScope === "read" ? "active" : ""}" id="scope-read" style="flex:1;justify-content:center;">${t("readOnly")}</button>
@@ -1300,7 +1323,7 @@ function renderPopover() {
       </div>
       ${
         store.state.searchScope === "all"
-          ? `<div style="font-size:11px;color:#fbbf24;margin-bottom:8px;">⚠️ ${t("spoilers")}</div>`
+          ? `<div style="font-size:11px;color:var(--accent-amber);margin-bottom:8px;">⚠️ ${t("spoilers")}</div>`
           : ""
       }
       <div id="search-results"></div>
@@ -1319,11 +1342,11 @@ function renderPopover() {
       const hits = searchComicDialogues(tab, box.value, { scope: store.state.searchScope });
       resDiv.innerHTML = "";
       if (!box.value.trim()) {
-        resDiv.innerHTML = `<div style="color:#64748b;font-size:12px;">${t("query")}</div>`;
+        resDiv.innerHTML = `<div style="color:var(--muted);font-size:12px;">${t("query")}</div>`;
         return;
       }
       if (hits.length === 0) {
-        resDiv.innerHTML = `<div style="color:#64748b;font-size:12px;">${t("noHits")}</div>`;
+        resDiv.innerHTML = `<div style="color:var(--muted);font-size:12px;">${t("noHits")}</div>`;
         return;
       }
       for (const h of hits) {
@@ -1337,7 +1360,7 @@ function renderPopover() {
         const tags = [];
         if (h.isLocked) tags.push("🔒 " + t("locked"));
         card.innerHTML = `
-          <div style="color:#38bdf8;font-weight:600;margin-bottom:2px;">${t("step")} ${h.beatIndex + 1} ${h.speaker ? `· ${escapeHtml(h.speaker)}` : ""} ${tags.length ? `· ${escapeHtml(tags.join(" · "))}` : ""}</div>
+          <div style="color:var(--ink);font-weight:600;margin-bottom:2px;">${t("step")} ${h.beatIndex + 1} ${h.speaker ? `· ${escapeHtml(h.speaker)}` : ""} ${tags.length ? `· ${escapeHtml(tags.join(" · "))}` : ""}</div>
           <div>${escapeHtml(h.text)}</div>
         `;
         card.addEventListener("click", () => {
@@ -1379,8 +1402,8 @@ function renderPopover() {
     runQuery();
   } else if (kind === "export") {
     elPopover.innerHTML = `
-      <h3>${t("export")} <button type="button" class="tab-close" id="pop-close">×</button></h3>
-      <p style="font-size:12px;color:#94a3b8;margin-top:0;">
+      <h3>${t("export")} <button type="button" class="tab-close" id="pop-close" aria-label="${t("close")}">×</button></h3>
+      <p style="font-size:12px;color:var(--muted);margin-top:0;">
         <strong>${escapeHtml(tab.localePack?.label || tab.locale)}</strong> · ${t("exportNote")}
       </p>
       <div style="display:flex;gap:8px;">
@@ -1433,8 +1456,12 @@ function renderTimelineStrip() {
       chip.title = t("otherPath");
     }
     const label = getBeatDisplayTitle(tab, beat);
-    const mark = bookmarkedSet.has(idx) ? " 🔖" : "";
-    chip.textContent = `${idx + 1}. ${visited ? label : `${t("step")} ${idx + 1}`}${mark}`;
+    const name = visited ? label : t("step") + " " + (idx + 1);
+    chip.classList.toggle("visited", visited);
+    chip.classList.toggle("marked", bookmarkedSet.has(idx));
+    if (reachable) chip.title = name;
+    chip.setAttribute("aria-label", (idx + 1) + " · " + chip.title);
+    chip.textContent = idx + 1;
     chip.addEventListener("click", () => {
       if (!visiblePanelsInBeat(beat, tab.narrativeState).length) return;
       if (visited) {
@@ -1459,25 +1486,31 @@ function renderHomeScreen() {
   const firstRecent = store.state.recents[0];
   elViewport.innerHTML = `
     <div class="home-screen">
-      <div class="home-hero">
+      <div class="home-settings">
+        <div class="wordmark"><b>CBX</b> Reader</div>
+        ${palettes()}
         <label class="language-row">
-          <span>${t("language")}<small>${t("apply")}</small></span>
-          <select class="select" id="home-locale"></select>
+          ${icon("globe")}<select class="select" id="home-locale" title="${t("language")}"></select>
         </label>
-        <h1>CBX Reader</h1>
-        <p>${t("intro")}</p>
+      </div>
+      <div class="home-hero">
+        <img src="./pliegue-entero.svg" class="mascot" width="720" height="532" alt="${t("mascot")}" />
+        <div class="library-info">
+        <h1>${t("home")}</h1>
+        <p>${window.cbxWeb ? t("privateFiles") : t("intro")}</p>
         <div class="home-actions">
           ${
             firstRecent
-              ? `<button type="button" class="btn primary" id="home-continue">▶ ${t("resume")} «${escapeHtml(recentTitle(firstRecent))}» (${t("step")} ${(firstRecent.progress?.beatIndex ?? 0) + 1})</button>`
+              ? `<button type="button" class="btn primary" id="home-continue">${icon("play")} ${t("resume")} «${escapeHtml(recentTitle(firstRecent))}» (${t("step")} ${(firstRecent.progress?.beatIndex ?? 0) + 1})</button>`
               : ""
           }
           ${
             canPickFiles()
-              ? `<button type="button" class="btn ${firstRecent ? "" : "primary"}" id="home-open-file">📂 ${t("open")} (.cbx / .cbz)</button>
-                 ${isTauriEnv() ? `<button type="button" class="btn" id="home-open-folder">🛠️ ${t("creator")}</button>` : ""}`
-              : `<div style="color:#94a3b8;font-size:13px;">${t("open")} · <code>cbx serve comic.cbx</code></div>`
+              ? `<button type="button" class="btn ${firstRecent ? "" : "primary"}" id="home-open-file">${icon("folder")} ${t("open")} (.cbx / .cbz)</button>
+                 ${isTauriEnv() ? `<button type="button" class="btn" id="home-open-folder">${icon("tools")} ${t("creator")}</button>` : ""}`
+              : `<div style="color:var(--muted);font-size:13px;">${t("open")} · <code>cbx serve comic.cbx</code></div>`
           }
+        </div>
         </div>
       </div>
       <div class="recents-section">
@@ -1491,6 +1524,7 @@ function renderHomeScreen() {
     </div>
   `;
 
+  bindAppearance(elViewport);
   languageMenu(elViewport.querySelector("#home-locale"));
   elViewport.querySelector("#home-continue")?.addEventListener("click", () => {
     openPathAsTab(firstRecent.path);
@@ -1502,9 +1536,7 @@ function renderHomeScreen() {
   renderCatalogue();
   const grid = elViewport.querySelector("#recents-grid");
   if (store.state.recents.length === 0) {
-    grid.innerHTML = `<div style="color:#94a3b8;font-size:13px;">${t("empty")} ${
-      window.cbxWeb ? t("privateFiles") : "<code>dist/las-diez-y-diez.cbx</code>"
-    }</div>`;
+    grid.parentElement.hidden = true;
   } else {
     for (const r of store.state.recents) {
       const total = r.progress?.totalBeats || r.totalBeats || 1;
@@ -1514,11 +1546,11 @@ function renderHomeScreen() {
       card.className = "recent-card";
       card.tabIndex = 0;
       const relocateNote = r.needsRelocate
-        ? `<div style="font-size:11px;color:#fbbf24;">⚠️ ${t("locate")}</div>`
+        ? `<div style="font-size:11px;color:var(--accent-amber);">⚠️ ${t("locate")}</div>`
         : "";
       card.innerHTML = `
         <div class="recent-title">${escapeHtml(recentTitle(r))}</div>
-        <div style="font-size:12px;color:#7dd3fc;">${t("progress", t("step"), cur, total)}</div>
+        <div class="recent-meta">${t("progress", t("step"), cur, total)}</div>
         ${relocateNote}
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
       `;
@@ -1590,9 +1622,9 @@ async function renderCatalogue() {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "recent-card";
-      card.innerHTML = `<div class="recent-title">${escapeHtml(it.titulo)}</div>
-        <div style="font-size:12px;color:#7dd3fc;">${escapeHtml(it.genero)}</div>
-        <div style="font-size:13px;color:#cbd5e1;line-height:1.45;">${escapeHtml(it.resumen)}</div>`;
+      card.innerHTML = `<div class="genre">${escapeHtml(it.genero)}</div>
+        <div class="recent-title">${escapeHtml(it.titulo)}</div>
+        <div class="synopsis">${escapeHtml(it.resumen)}</div>`;
       const image = coverImage(`./comics/${it.portada}`);
       image.style.objectPosition = it.encuadre || "center";
       card.prepend(image);
@@ -1902,6 +1934,7 @@ setInterval(() => {
 }, CINEMA_TICK);
 
 function renderAll({ animateBeat = false } = {}) {
+  elTabbar.classList.toggle("empty", !store.state.tabs.length);
   document.documentElement.lang = getLanguage();
   elViewport.lang = store.getActiveTab()?.locale || getLanguage();
   elTabbar.setAttribute("aria-label", t("tabs"));

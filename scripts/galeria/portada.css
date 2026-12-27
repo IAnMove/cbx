@@ -4,7 +4,6 @@
 .cabecera,.titular,.acciones {display:flex;align-items:center;justify-content:space-between;gap:14px}
 .cabecera{padding:0 0 17px;border-bottom:1px solid #444557;text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:650;color:#ccc6bd}
 .marca {font-size:23px;font-weight:950;letter-spacing:-.03em;color:#ffca76;display:flex;align-items:center;gap:12px}
-.marca i {width:27px;height:24px;transform:skew(-10deg);background:linear-gradient(90deg,currentColor 0 37%,transparent 37% 46%,currentColor 46% 65%,transparent 65% 74%,currentColor 74%);display:block}
 .nombre-formato {margin-right:auto}
 .idioma-lectura {display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:normal;text-transform:none}
 #idioma-sala {padding:8px 12px;border:1px solid #777583;border-radius:20px;background:#0d101b;color:#fff6e2;font:600 14px system-ui,sans-serif;cursor:pointer}

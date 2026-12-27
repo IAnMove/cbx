@@ -1,4 +1,4 @@
-import { buildChoicesBar, buildEndBar, label } from "./reading-controls.js";
+import { buildChoicesBar, buildEndBar, fitChoicesToArt, label } from "./reading-controls.js";
 import {
   findNextVisibleBeatIndex,
   findPrevVisibleBeatIndex,
@@ -220,7 +220,12 @@ export function renderStageView(viewport, tab, appState, callbacks) {
 
   const ready = appState.showAllDialogues || tab.currentStep >= maxStepForBeat(beat, tab.narrativeState);
   if (activeChoices && ready) {
-    stage.appendChild(buildChoicesBar(activeChoices, tab, callbacks, visiblePanels));
+    const tray = buildChoicesBar(activeChoices, tab, callbacks, visiblePanels);
+    stage.appendChild(tray);
+    if (activeBeatEl.style.getPropertyValue("--panel-ratio")) {
+      activeBeatEl.classList.add("choice-art");
+      cleanups.push(fitChoicesToArt(tray, activeBeatEl.firstElementChild));
+    }
   } else if (isEndOfComic && !tab.exploringMode && !tab.inspectorSandboxActive) {
     stage.appendChild(buildEndBar(tab, callbacks, visiblePanels));
   }

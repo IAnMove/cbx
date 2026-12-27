@@ -1,6 +1,10 @@
+<img align="right" width="154" src="apps/cbx-reader/ui/pliegue-entero.svg" alt="Pliegue, la mascota de CBX">
+
 # CBX · Comic Book Extended
 
 CBX es un formato abierto de cómic digital. Un archivo `.cbx` reúne ilustraciones, textos traducibles, sonido y decisiones que pueden cambiar el desenlace. Una traducción adicional se distribuye como archivo `.cbxl`.
+
+Pliegue, el zorro de origami de [PDF Arena](https://cbx.iaen.es/leer/?abrir=comics/pdf-arena.cbx), es la mascota de CBX.
 
 **[Leer los once cómics](https://cbx.iaen.es/)** · [Cómo funciona el formato](https://cbx.iaen.es/formato/) · [Especificación v1.0](SPEC_CBX_V1.md) · [Licencia](LICENSE)
 
@@ -89,6 +93,10 @@ En Linux, `./scripts/install_linux_desktop.sh` registra el lector compilado y la
 Los once cómics incluyen español, inglés, francés, alemán, italiano, portugués de Brasil, japonés y chino simplificado. La web y el lector usan la primera lengua compatible del navegador. Si ninguna coincide, empiezan en español.
 
 Elige **Idioma de lectura** en la biblioteca, en la barra del lector o en **Más**. La selección se guarda en el dispositivo y se aplica a todos los cómics abiertos y a los que abras después. Si una obra externa carece de esa traducción, verás su idioma original y conservarás tu preferencia para las demás. Los títulos dibujados en las portadas forman parte del arte original.
+
+Los tres círculos de la biblioteca cambian el aspecto del lector entre **Grafito**, **Papel** y **Negro**. El botón de ajustes de la esquina inferior derecha abre **Más → Aspecto**. Ahí también puedes apagar la luz ambiental y dejar un fondo liso. Ambas preferencias se guardan en el dispositivo y se mantienen al pasar de un libro a otro.
+
+Cuando tengas que decidir, toca una opción bajo la ilustración o interactúa con la propia viñeta si la historia lo permite. Las opciones con candado requieren una acción previa. La barra inferior permite avanzar, retroceder y consultar el progreso.
 
 Abre **Más** para elegir la vista o las herramientas de autor. Al reanudar una lectura, el lector puede recuperar la vista que usabas. Elige **Más → Escenario** para volver a la lectura por viñetas.
 

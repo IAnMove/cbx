@@ -29,7 +29,7 @@ export function renderInspectorSidebar(sidebarEl, tab, callbacks) {
     </div>
     <div class="inspector-section">
       <h4>${diagnostic("testState")}</h4>
-      <div style="font-size:11px;color:#fbbf24;margin-bottom:8px;">
+      <div style="font-size:11px;color:var(--accent-amber);margin-bottom:8px;">
         ${tab.inspectorSandboxActive ? "⚠️ " + diagnostic("testing") : diagnostic("testHint")}
       </div>
       <div id="inspector-state-list"></div>
@@ -41,7 +41,7 @@ export function renderInspectorSidebar(sidebarEl, tab, callbacks) {
     </div>
     <div class="inspector-section">
       <h4>${diagnostic("source")}</h4>
-      <div style="color:#94a3b8;word-break:break-all;">
+      <div style="color:var(--muted);word-break:break-all;">
         ${tab.isLiveDir ? "🟢 " + diagnostic("live") : "📦 " + diagnostic(tab.isLegacyCbz ? "cbzFile" : "cbxFile")}<br/>
         ${escapeText(tab.path)}
       </div>
@@ -51,7 +51,7 @@ export function renderInspectorSidebar(sidebarEl, tab, callbacks) {
   const stateList = sidebarEl.querySelector("#inspector-state-list");
   const keys = Object.keys(tab.narrativeState || {});
   if (keys.length === 0) {
-    stateList.innerHTML = `<div style="color:#64748b">${diagnostic("emptyState")}</div>`;
+    stateList.innerHTML = `<div style="color:var(--muted)">${diagnostic("emptyState")}</div>`;
   } else {
     for (const key of keys) {
       const val = tab.narrativeState[key];
@@ -95,20 +95,20 @@ export function renderInspectorSidebar(sidebarEl, tab, callbacks) {
 
   const valList = sidebarEl.querySelector("#inspector-val-list");
   if (!hasValidation) {
-    valList.innerHTML = `<div style="color:#94a3b8">${diagnostic("webUnchecked")}</div>`;
+    valList.innerHTML = `<div style="color:var(--muted)">${diagnostic("webUnchecked")}</div>`;
   } else if (errors.length === 0 && warnings.length === 0) {
-    valList.innerHTML = `<div style="color:#4ade80">✓ ${diagnostic("clean")}</div>`;
+    valList.innerHTML = `<div style="color:var(--accent-green)">✓ ${diagnostic("clean")}</div>`;
   } else {
     for (const e of errors) {
       const div = document.createElement("div");
-      div.style.color = "#fb7185";
+      div.style.color = "var(--alert)";
       div.style.marginBottom = "4px";
       div.textContent = `[${diagnostic("error")}] ${e.path}: ${e.message}`;
       valList.appendChild(div);
     }
     for (const w of warnings) {
       const div = document.createElement("div");
-      div.style.color = "#fbbf24";
+      div.style.color = "var(--accent-amber)";
       div.style.marginBottom = "4px";
       div.textContent = `[${diagnostic("warning")}] ${w.path}: ${w.message}`;
       valList.appendChild(div);
@@ -128,7 +128,7 @@ export function attachInspectorCoordinateTracker(viewport, sidebarEl, onToast) {
     coordsEl.innerHTML = `
       ${diagnostic("panel")}: <strong>${escapeText(panelEl.dataset.panelId)}</strong><br/>
       x: <strong>${x}%</strong> | y: <strong>${y}%</strong><br/>
-      <span style="color:#64748b">${diagnostic("copyJson", diagnostic("shortcut"))}</span>
+      <span style="color:var(--muted)">${diagnostic("copyJson", diagnostic("shortcut"))}</span>
     `;
   };
 

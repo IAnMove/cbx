@@ -355,7 +355,7 @@
   height: 40px;
   border-radius: 99px;
   border: 1px solid var(--border-subtle);
-  background: rgba(9, 13, 24, 0.78);
+  background: var(--surface);
   color: var(--text-main);
   font-size: 18px;
   cursor: pointer;
@@ -557,3 +557,6 @@
 .cinema .tabbar, .cinema .timeline-strip, .cinema .stage-peek { display: none; }
 .cinema .stage-active-beat { width: 98vw; height: 90vh; max-height: calc(100% - 12px); }
 .cinema .stage-container:has(> :is(.choices-bar, .end-comic-bar)) .stage-active-beat { flex: 0 1 90vh; }
+
+/* Los gestos y la barra inferior dejan libre el dibujo en táctil. */
+@media (pointer:coarse) { .stage-nav-btn { display: none; } }
