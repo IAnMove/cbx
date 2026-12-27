@@ -3,8 +3,10 @@
 python3 scripts/construir_web.py
 Se puede subir tal cual a cualquier alojamiento con HTTPS. Requiere rsvg-convert para los iconos.
 """
+import base64
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -22,7 +24,7 @@ def lector(destino):
     """Copia el lector y su catálogo. Android empaqueta esta misma carpeta."""
     for sub in ("src", "styles"):
         shutil.copytree(UI / sub, destino / sub)
-    for f in ("index.html", "app.webmanifest"):
+    for f in ("index.html", "app.webmanifest", "updates.js"):
         shutil.copy(WEB / f, destino / f)
     for f in ("pliegue.svg", "pliegue-entero.svg"):
         shutil.copy(UI / f, destino / f)
@@ -72,13 +74,28 @@ def lector(destino):
 
 
 def servicio(destino):
-    ficheros = sorted(p for p in destino.rglob("*") if p.is_file() and p.suffix not in {".cbx", ".cbxl"})
-    lista = json.dumps(["./" if p == destino / "index.html" else "./" + p.relative_to(destino).as_posix() for p in ficheros])
-    servicio_js = (WEB / "sw.js").read_text(encoding="utf-8").replace("__FILES__", lista)
+    """Una revisión reproducible. El HTML y el trabajador deben anunciar la misma."""
+    servicio_js = (WEB / "sw.js").read_text(encoding="utf-8")
+    indice = destino / "index.html"
+    html = re.sub(r'(<meta name="cbx-version" content=")[^"]+', r'\g<1>__VERSION__',
+                  indice.read_text(encoding="utf-8"))
+    recursos = {}
+    for fichero in sorted(destino.rglob("*")):
+        if (fichero.is_file() and fichero not in (indice, destino / "sw.js")
+                and fichero.suffix not in {".cbx", ".cbxl"}):
+            recursos["./" + fichero.relative_to(destino).as_posix()] = fichero.read_bytes()
     huella = hashlib.sha256(servicio_js.encode("utf-8"))
-    for fichero in ficheros:
-        huella.update(fichero.read_bytes())
-    (destino / "sw.js").write_text(servicio_js.replace("__VERSION__", huella.hexdigest()[:12]), encoding="utf-8")
+    huella.update(html.encode("utf-8"))
+    for nombre, contenido in recursos.items():
+        huella.update(nombre.encode("utf-8"))
+        huella.update(hashlib.sha256(contenido).digest())
+    version = huella.hexdigest()[:16]
+    html = html.replace("__VERSION__", version)
+    indice.write_text(html, encoding="utf-8")
+    archivos = {nombre: "sha256-" + base64.b64encode(hashlib.sha256(contenido).digest()).decode("ascii")
+                for nombre, contenido in recursos.items()}
+    script = servicio_js.replace("__FILES__", json.dumps(archivos)).replace("__VERSION__", version)
+    (destino / "sw.js").write_text(script.replace("__INDEX__", json.dumps(html)), encoding="utf-8")
 
 
 def main():

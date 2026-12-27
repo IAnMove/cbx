@@ -53,6 +53,7 @@ import { LANGUAGE_KEY, catalogEntry, getLanguage, initLanguage, languages, local
 import { t } from "./strings.js";
 
 import { bindAppearance, icon, initAppearance, palettes } from "./appearance.js";
+import { createPageFit } from "./viewport-fit.js";
 
 initLanguage();
 initAppearance();
@@ -76,6 +77,7 @@ const elTimeline = document.getElementById("timeline");
 const elPopover = document.getElementById("popover");
 const elModal = document.getElementById("modal-overlay");
 const elToast = document.getElementById("toast");
+const fitPage = createPageFit(document.getElementById("app"));
 
 let cleanupViewport = () => {};
 let cleanupInspectorCoords = () => {};
@@ -333,6 +335,16 @@ function persistTabProgress(tab, { force = false } = {}) {
   });
   return tab.saveChain;
 }
+
+// Solo se recarga a petición del lector y con su última posición a salvo.
+if (window.cbxWeb) window.cbxWeb.prepareUpdate = async () => {
+  elViewport.querySelector(".scroll-mode")?.flushPosition?.();
+  await Promise.all(store.state.tabs.map(tab => tab.saveChain));
+  if (opening.size || store.state.tabs.some(tab => tab.saveError || tab.tempSessionBackup || tab.collisionPending)) {
+    return false;
+  }
+  return window.cbxWeb.canReload();
+};
 
 // Sólo una entrada o un nuevo diálogo crea un disparo. Si el mismo paso
 // se repinta antes de tiempo, su nueva vista recoge el disparo pendiente.
@@ -1487,7 +1499,7 @@ function renderHomeScreen() {
   elViewport.innerHTML = `
     <div class="home-screen">
       <div class="home-settings">
-        <div class="wordmark"><b>CBX</b> Reader</div>
+        <div class="wordmark"><img src="./pliegue.svg" alt="" width="42" height="42" /><b>CBX</b> Reader</div>
         ${palettes()}
         <label class="language-row">
           ${icon("globe")}<select class="select" id="home-locale" title="${t("language")}"></select>
@@ -1652,6 +1664,7 @@ function renderViewportAndInspector({ animateBeat = false } = {}) {
   cleanupViewport = cleanupInspectorCoords = () => {};
 
   const tab = store.getActiveTab();
+  fitPage(tab, store.state);
   if (playingSheet && (playingSheet.tab !== tab || playingSheet.viewMode !== tab.viewMode ||
       playingSheet.pageIndex !== tab.pageIndex)) clearSheetSfx();
   if (tab?.viewMode !== "stage") stageCue = null;
@@ -1960,7 +1973,10 @@ window.cbxAtras = () => {
   else return false;
   return true;
 };
-if (window.cbxWeb) window.cbxAbrir = (url) => openPathAsTab(url);
+if (window.cbxWeb) {
+  window.cbxAbrir = (url) => openPathAsTab(url);
+  window.cbxWeb.listenForNavigation(goHome, openPathAsTab);
+}
 
 // Global keyboard shortcuts respecting focused buttons/inputs & Escape from search (C3, D3)
 window.addEventListener("keydown", (ev) => {
@@ -2067,7 +2083,7 @@ window.addEventListener("keydown", (ev) => {
   let from = null;
   elViewport.addEventListener("touchstart", (ev) => {
     const t = ev.touches[0];
-    const own = ev.target.closest?.(".popup-slider,.popup-flashlight,.scrub-overlay,.choices-bar,.end-comic-bar,input");
+    const own = ev.target.closest?.("[data-magnified],.popup-slider,.popup-flashlight,.scrub-overlay,.choices-bar,.end-comic-bar,input");
     from = ev.touches.length === 1 && !own ? { x: t.clientX, y: t.clientY } : null;
   }, { passive: true });
   elViewport.addEventListener("touchend", (ev) => {

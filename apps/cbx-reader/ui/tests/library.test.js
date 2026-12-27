@@ -20,9 +20,10 @@ test("reabrir usa la versión guardada, conserva la copia válida y actualiza la
     }
   });
   let version = "1", calls = 0, broken = false;
-  t.mock.method(globalThis, "fetch", async url => {
+  t.mock.method(globalThis, "fetch", async (url, options) => {
     if (url === "./comics/catalogo.json") return Response.json([{ archivo:"pdf-arena.cbx", version }]);
     assert.equal(url, path);
+    assert.equal(options.cache, "reload");
     calls++;
     return new Response(broken ? "<html>Error</html>" : book);
   });
@@ -50,6 +51,11 @@ test("reabrir usa la versión guardada, conserva la copia válida y actualiza la
   await visit();
   assert.equal(calls, 3);
   assert.equal((await library.recents()).length, 1);
+  assert.equal(library.canReload(), true);
   library.setCurrent({ path: "local/photo.cbz", workKey: "local" });
   assert.equal(page.search, "");
+  assert.ok(!library.canReload(), "sin almacenamiento de sesión, no puede reanudarse un archivo local");
+  library.setCurrent(null);
+  await library.importFile(new File([book], "importado.cbx"));
+  assert.equal(library.canReload(), false, "sin IndexedDB, recargar perdería el libro importado");
 });

@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" fill="#fff1d2"/>
-  <g transform="translate(16 16)"><!-- PLIEGUE --></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132">
+  <rect width="132" height="132" fill="#fff1d2"/>
+  <!-- Las orejas y la punta del hocico quedan dentro del círculo seguro del icono adaptable. -->
+  <g transform="translate(20 24)"><!-- PLIEGUE --></g>
 </svg>

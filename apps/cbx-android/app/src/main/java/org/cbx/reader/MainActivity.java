@@ -211,6 +211,7 @@ public class MainActivity extends Activity {
         if (r.endsWith(".css")) return "text/css";
         if (r.endsWith(".json") || r.endsWith(".webmanifest")) return "application/json";
         if (r.endsWith(".png")) return "image/png";
+        if (r.endsWith(".svg")) return "image/svg+xml";
         if (r.endsWith(".jpg")) return "image/jpeg";
         return "application/octet-stream";
     }

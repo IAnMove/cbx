@@ -99,7 +99,9 @@ async function fetchFile(url, timeout, format = "blob") {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    // Los libros vigentes ya se leen de IndexedDB. Al cambiar una edición,
+    // evitar que la caché HTTP devuelva el archivo anterior con el mismo nombre.
+    const res = await fetch(url, { signal: controller.signal, cache: "reload" });
     if (!res.ok) throw new Error(diagnostic("httpError", res.status));
     return await res[format]();
   } finally {
@@ -180,6 +182,35 @@ async function bundledLocales(record, pkg, entry) {
 let lastKey;
 try { lastKey = localStorage.getItem("cbx.lastRead"); } catch {}
 let activePath;
+let sessionBook;
+
+// Conservar Adelante y recarga también para un archivo importado. En la
+// dirección y en el historial del navegador nunca se escribe su nombre.
+function localBook() {
+  if (!history.state?.cbxLocal) return;
+  try { sessionBook ||= sessionStorage.getItem("cbx.localBook"); } catch {}
+  return sessionBook?.startsWith("local/") ? sessionBook : undefined;
+}
+
+// Una sola entrada por sesión de lectura. El navegador ya conserva la
+// portada cuando llegamos a través de un enlace directo desde la web.
+function updateReaderUrl(previous, path, href) {
+  const inside = history.state?.cbxReader;
+  const fromLibrary = previous === null && path && inside !== "book";
+  const state = { ...history.state, cbxReader: path ? "book" : "library", cbxLocal: Boolean(path?.startsWith("local/")) };
+  if (state.cbxLocal) {
+    sessionBook = path;
+    try { sessionStorage.setItem("cbx.localBook", path); } catch {}
+  }
+  if (fromLibrary && typeof history.pushState === "function" && window.top === window) {
+    history.pushState({ ...state, cbxFromLibrary: true }, "", href);
+  } else if (previous && !path && inside === "book" && history.state?.cbxFromLibrary) {
+    // También al usar el botón de la casita: no dejar dos bibliotecas seguidas.
+    history.back();
+  } else if (href !== location.href || inside !== state.cbxReader || state.cbxLocal !== history.state?.cbxLocal) {
+    history.replaceState(state, "", href);
+  }
+}
 
 window.cbxWeb = {
   // Si la biblioteca se abrió con un enlace directo, actualizarlo al cambiar
@@ -204,20 +235,46 @@ window.cbxWeb = {
     if (previous !== undefined) {
       for (const k of ["beat", "step", "view", "showAll", "hotspot", "unlock", "inspector", "sketch"]) url.searchParams.delete(k);
     }
-    if (url.href !== location.href) {
-      try { history.replaceState(history.state, "", url.href.replace("abrir=comics%2F", "abrir=comics/")); }
-      catch { /* Un iframe restringido puede impedir cambiar la URL. */ }
-    }
+    try { updateReaderUrl(previous, path, url.href.replace("abrir=comics%2F", "abrir=comics/")); }
+    catch { /* Un iframe restringido puede impedir cambiar la URL. */ }
+  },
+
+  listenForNavigation(home, open) {
+    if (location.hostname === "cbx.local" || window.top !== window) return;
+    window.addEventListener("popstate", event => {
+      if (event.state?.cbxReader === "library") {
+        // También invalida una apertura pendiente si Adelante y Atrás
+        // llegan antes de que IndexedDB haya entregado la obra.
+        home();
+      } else if (event.state?.cbxReader === "book") {
+        const url = new URL(location.href);
+        const target = url.searchParams.get("abrir");
+        if (target && /^comics\/[\w.-]+\.cbx$/i.test(target)) open(new URL(target, url).href);
+        else if (localBook()) open(localBook());
+      }
+    });
   },
 
   extensions: ["cbx", "cbz", "cbxl"],
   importFile,
   pickFile: (filters) => pick(filters?.flatMap((f) => f.extensions) || ["cbx", "cbz", "cbxl"]),
 
+  canReload() {
+    // Los archivos que solo existen en memoria no sobrevivirían a una recarga.
+    if ([...memory.values()].some(book => book.path.startsWith("local/"))) return false;
+    if (activePath?.startsWith("local/")) {
+      try { return history.state?.cbxLocal && sessionStorage.getItem("cbx.localBook") === activePath; }
+      catch { return false; }
+    }
+    return true;
+  },
+
   async startup() {
     const q = new URLSearchParams(location.search);
     const url = q.get("abrir");
-    return url ? [new URL(url, location.href).href] : [];
+    if (url) return [new URL(url, location.href).href];
+    const local = localBook();
+    return local ? [local] : [];
   },
 
   async openTab(path) {

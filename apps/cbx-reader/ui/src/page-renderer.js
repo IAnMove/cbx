@@ -168,6 +168,7 @@ export function renderPagedView(viewport, tab, appState, callbacks) {
   const container = document.createElement("div");
   container.className = `paged-viewport${tab.viewMode === "scroll" ? " scroll-mode" : ""}`;
   container.dataset.sheet = sheetKey;
+  if (appState.zoom > 1) container.classList.add("zoomed");
   container.style.setProperty("--sheet-zoom", String(appState.zoom || 1));
   if (appState.inspectorOpen) container.classList.add("inspector-active");
 

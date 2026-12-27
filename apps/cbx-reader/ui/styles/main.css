@@ -63,6 +63,8 @@ html, body {
   -webkit-font-smoothing: antialiased;
   accent-color: var(--accent);
 }
+/* Con la página ampliada, el dedo debe poder explorar la zona fuera de pantalla. */
+body:has(#app[data-magnified]) { overscroll-behavior: auto; }
 #app { display: flex; flex-direction: column; width: 100%; height: 100%; position: relative; }
 button, .select { color: inherit; font: inherit; touch-action: manipulation; }
 button:focus-visible, .select:focus-visible, .recent-card:focus-visible, .tab-item span:focus-visible {
@@ -189,6 +191,7 @@ button:focus-visible, .select:focus-visible, .recent-card:focus-visible, .tab-it
 }
 .home-settings { gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .wordmark { font-weight: 500; margin-right: auto; color: var(--muted); gap: 6px; font-size: 15px; }
+.wordmark img { flex: none; margin-right: 3px; }
 .wordmark b { color: var(--ink); font-size: 24px; font-weight: 950; letter-spacing: -.08em; transform: skew(-9deg); }
 .language-row { gap: 8px; font-size: 14px; font-weight: 600; justify-content: space-between; }
 .language-row small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 400; }
@@ -671,12 +674,15 @@ button:focus-visible, .select:focus-visible, .recent-card:focus-visible, .tab-it
 @media (max-width: 600px) {
   .home-settings { gap: 8px; }
   .wordmark { font-size: 0; gap:0; }
+  .wordmark img { width: 35px; height: 35px; margin-right: 6px; }
   .home-settings .ui-icon { display: none; }
   .home-settings .language-row .select { max-width: 112px; }
-  .home-hero { position: relative; display: block; }
-  .mascot { width: clamp(105px,26vw,148px); position: absolute; top: 16px; right: 0; }
-  .library-info p, .library-info h1 { width: 65%; }
-  .library-info p { font-size: 13px; }
+  .home-hero { display: grid; grid-template-columns: minmax(0,1fr) clamp(100px,26vw,148px); gap: 0 12px; }
+  .library-info { display: contents; }
+  .mascot { grid-column: 2; grid-row: 1 / 3; width: 100%; }
+  .library-info h1 { align-self: end; }
+  .library-info p { align-self: start; font-size: 13px; margin-bottom: 0; }
+  .home-actions { grid-column: 1 / -1; margin-top: 17px; }
   .home-actions .btn { width: 100%; }
   .recents-grid { gap: 24px 14px; }
   .popover { padding: 10px 12px; }
@@ -686,6 +692,8 @@ button:focus-visible, .select:focus-visible, .recent-card:focus-visible, .tab-it
   .cinema .toolbar #btn-next-step span { display: none; }
 }
 @media (max-width: 385px) {
+  .wordmark img { width: 30px; height: 30px; margin-right: 4px; }
+  .wordmark b { font-size: 18px; }
   .toolbar .btn.primary span { display: none; }
   .toolbar .btn.primary { padding-inline: 8px; }
   .home-settings .palette button { width: 34px; }
